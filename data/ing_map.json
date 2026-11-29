@@ -1,164 +1,185 @@
 {
-"SP Kosher Salt": {
-"fdc": "173468",
-"score": 1.0,
-"desc": "Salt, table",
-"count": 404,
-"curated": true
-},
 "Water": {
 "fdc": "__zero__",
 "score": 1.0,
 "desc": "(water / no nutrients)",
-"count": 398,
+"count": 453,
+"curated": true
+},
+"SP Kosher Salt": {
+"fdc": "173468",
+"score": 1.0,
+"desc": "Salt, table",
+"count": 443,
 "curated": true
 },
 "Garlic Clove Peeled": {
 "fdc": "169230",
 "score": 0.685,
 "desc": "Garlic, raw",
-"count": 265,
+"count": 286,
 "full": false
 },
 "Table Grind Black Pepper": {
 "fdc": "170931",
 "score": 0.917,
 "desc": "Spices, pepper, black",
-"count": 233,
+"count": 258,
 "full": true
 },
 "Canola Oil": {
 "fdc": "172336",
 "score": 1.0,
 "desc": "Oil, canola",
-"count": 231,
+"count": 249,
 "curated": true
 },
 "SP Sea Salt": {
 "fdc": "173468",
 "score": 1.0,
 "desc": "Salt, table",
-"count": 127,
+"count": 148,
 "curated": true
 },
 "SP Granulated Sugar": {
 "fdc": "169655",
 "score": 1.0,
 "desc": "Sugars, granulated",
-"count": 120,
+"count": 147,
+"curated": true
+},
+"Olive Oil Blend": {
+"fdc": "171413",
+"score": 1.0,
+"desc": "Oil, olive, salad or cooking",
+"count": 119,
 "curated": true
 },
 "Parsley Italian": {
 "fdc": "170416",
 "score": 0.625,
 "desc": "Parsley, fresh",
-"count": 105,
+"count": 116,
 "full": false
-},
-"Olive Oil Blend": {
-"fdc": "171413",
-"score": 1.0,
-"desc": "Oil, olive, salad or cooking",
-"count": 102,
-"curated": true
 },
 "Extra Virgin Olive Oil": {
 "fdc": "171413",
 "score": 1.0,
 "desc": "Oil, olive, salad or cooking",
-"count": 92,
+"count": 107,
 "curated": true
 },
 "Yeast Dry Red SAF": {
 "fdc": "175043",
 "score": 1.0,
 "desc": "Leavening agents, yeast, baker's, active dry",
-"count": 88,
+"count": 99,
 "curated": true
 },
 "Herb Thyme Fresh": {
 "fdc": "173470",
 "score": 0.625,
 "desc": "Thyme, fresh",
-"count": 86,
+"count": 93,
 "full": false
 },
 "SP Bay Leaf Dry Whole": {
 "fdc": "170917",
 "score": 0.917,
 "desc": "Spices, bay leaf",
-"count": 79,
+"count": 89,
 "full": true
-},
-"High-Gluten Bread Flour": {
-"fdc": "168896",
-"score": 1.0,
-"desc": "Wheat flour, white, bread, enriched",
-"count": 78,
-"curated": true
 },
 "Lemon Juice": {
 "fdc": "167747",
 "score": 1.0,
 "desc": "Lemon juice, raw",
-"count": 76,
+"count": 88,
+"curated": true
+},
+"High-Gluten Bread Flour": {
+"fdc": "168896",
+"score": 1.0,
+"desc": "Wheat flour, white, bread, enriched",
+"count": 85,
 "curated": true
 },
 "Tomato Diced 1/2\"": {
 "fdc": "170051",
 "score": 1.0,
 "desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
-"count": 75,
+"count": 78,
 "curated": true
 },
 "Carrots Diced 1/2\"": {
 "fdc": "170393",
 "score": 1.06,
 "desc": "Carrots, raw",
-"count": 71,
+"count": 77,
 "full": true
 },
 "Yellow Onion Diced 1\"": {
 "fdc": "170000",
 "score": 1.0,
 "desc": "Onions, raw",
-"count": 70,
+"count": 76,
 "curated": true
 },
 "Celery Bias Cut": {
 "fdc": "169988",
 "score": 1.06,
 "desc": "Celery, raw",
-"count": 70,
+"count": 75,
 "full": true
 },
 "Salt": {
 "fdc": "173468",
 "score": 1.0,
 "desc": "Salt, table",
-"count": 68,
+"count": 67,
 "curated": true
-},
-"Ground SP Cumin": {
-"fdc": "170923",
-"score": 0.833,
-"desc": "Spices, cumin seed",
-"count": 51,
-"full": true
 },
 "Dark Brown Sugar Bulk": {
 "fdc": "168833",
 "score": 1.0,
 "desc": "Sugars, brown",
-"count": 50,
+"count": 59,
 "curated": true
 },
 "Whole Wheat Flour": {
 "fdc": "168944",
 "score": 0.875,
 "desc": "Wheat flour, whole-grain, soft wheat",
-"count": 50,
+"count": 58,
 "full": true
+},
+"Ground SP Cumin": {
+"fdc": "170923",
+"score": 0.833,
+"desc": "Spices, cumin seed",
+"count": 57,
+"full": true
+},
+"SP Pepper Red Chili Crushed": {
+"fdc": "170106",
+"score": 0.56,
+"desc": "Peppers, hot chili, red, raw",
+"count": 49,
+"full": false
+},
+"Yellow Onion Diced 1/4\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
+"count": 47,
+"curated": true
+},
+"Sugar": {
+"fdc": "169655",
+"score": 1.0,
+"desc": "Sugars, granulated",
+"count": 47,
+"curated": true
 },
 "All-purpose Flour": {
 "fdc": "168894",
@@ -167,19 +188,12 @@
 "count": 46,
 "curated": true
 },
-"Sugar": {
-"fdc": "169655",
+"Cilantro Fresh": {
+"fdc": "169997",
 "score": 1.0,
-"desc": "Sugars, granulated",
+"desc": "Coriander (cilantro) leaves, raw",
 "count": 46,
 "curated": true
-},
-"SP Pepper Red Chili Crushed": {
-"fdc": "170106",
-"score": 0.56,
-"desc": "Peppers, hot chili, red, raw",
-"count": 45,
-"full": false
 },
 "SP Cayenne Pepper": {
 "fdc": "170932",
@@ -188,39 +202,88 @@
 "count": 44,
 "full": true
 },
-"SP Paprika": {
-"fdc": "171329",
-"score": 0.875,
-"desc": "Spices, paprika",
-"count": 41,
-"full": true
-},
 "Unsalted Butter 36/1#": {
 "fdc": "173430",
 "score": 1.0,
 "desc": "Butter, without salt",
-"count": 40,
+"count": 43,
 "curated": true
 },
 "SP Garlic Granulated": {
 "fdc": "169230",
 "score": 1.06,
 "desc": "Garlic, raw",
-"count": 40,
+"count": 43,
 "full": true
+},
+"5% White Vinegar": {
+"fdc": "172237",
+"score": 1.0,
+"desc": "Vinegar, distilled",
+"count": 39,
+"curated": true
 },
 "SP Garlic Powder": {
 "fdc": "171325",
 "score": 0.917,
 "desc": "Spices, garlic powder",
+"count": 39,
+"full": true
+},
+"Egg Liquid": {
+"fdc": "171287",
+"score": 1.0,
+"desc": "Egg, whole, raw, fresh",
+"count": 39,
+"curated": true
+},
+"Mayonnaise": {
+"fdc": "171009",
+"score": 1.0,
+"desc": "Salad dressing, mayonnaise, regular",
+"count": 37,
+"curated": true
+},
+"SP Paprika": {
+"fdc": "171329",
+"score": 0.875,
+"desc": "Spices, paprika",
 "count": 37,
 "full": true
 },
-"Cilantro Fresh": {
-"fdc": "169997",
+"Mustard Dijon": {
+"fdc": "172234",
 "score": 1.0,
-"desc": "Coriander (cilantro) leaves, raw",
-"count": 34,
+"desc": "Mustard, prepared, yellow",
+"count": 36,
+"curated": true
+},
+"SP Dried Oregano Leaf": {
+"fdc": "171328",
+"score": 1.0,
+"desc": "Spices, oregano, dried",
+"count": 36,
+"curated": true
+},
+"SP Onion Powder": {
+"fdc": "171327",
+"score": 0.917,
+"desc": "Spices, onion powder",
+"count": 35,
+"full": true
+},
+"Honey Strained Light Amber": {
+"fdc": "169640",
+"score": 1.0,
+"desc": "Honey",
+"count": 35,
+"curated": true
+},
+"Corn Starch": {
+"fdc": "169698",
+"score": 1.0,
+"desc": "Cornstarch",
+"count": 35,
 "curated": true
 },
 "Heavy Whipping Cream": {
@@ -230,117 +293,103 @@
 "count": 34,
 "curated": true
 },
-"Egg Liquid": {
-"fdc": "171287",
-"score": 1.0,
-"desc": "Egg, whole, raw, fresh",
-"count": 33,
-"curated": true
-},
-"SP Dried Oregano Leaf": {
-"fdc": "171328",
-"score": 1.0,
-"desc": "Spices, oregano, dried",
-"count": 33,
-"curated": true
-},
-"5% White Vinegar": {
-"fdc": "172237",
-"score": 1.0,
-"desc": "Vinegar, distilled",
-"count": 33,
-"curated": true
-},
-"Yellow Onion Diced 1/4\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 32,
-"curated": true
-},
 "Herb Basil Fresh": {
 "fdc": "172232",
 "score": 0.625,
 "desc": "Basil, fresh",
-"count": 32,
-"full": false
-},
-"Mustard Dijon": {
-"fdc": "172234",
-"score": 1.0,
-"desc": "Mustard, prepared, yellow",
-"count": 31,
-"curated": true
-},
-"SP Onion Powder": {
-"fdc": "171327",
-"score": 0.917,
-"desc": "Spices, onion powder",
-"count": 31,
-"full": true
-},
-"Mayonnaise": {
-"fdc": "171009",
-"score": 1.0,
-"desc": "Salad dressing, mayonnaise, regular",
-"count": 30,
-"curated": true
-},
-"Honey Strained Light Amber": {
-"fdc": "169640",
-"score": 1.0,
-"desc": "Honey",
-"count": 30,
-"curated": true
-},
-"Corn Starch": {
-"fdc": "169698",
-"score": 1.0,
-"desc": "Cornstarch",
-"count": 29,
-"curated": true
-},
-"Lime Juice": {
-"fdc": "168156",
-"score": 1.0,
-"desc": "Lime juice, raw",
-"count": 27,
-"curated": true
-},
-"SP Chili Powder Light/Mild": {
-"fdc": "171319",
-"score": 0.542,
-"desc": "Spices, chili powder",
-"count": 25,
+"count": 34,
 "full": false
 },
 "Fresh Rosemary": {
 "fdc": "173473",
 "score": 1.0,
 "desc": "Rosemary, fresh",
-"count": 24,
+"count": 29,
+"full": true
+},
+"Lime Juice": {
+"fdc": "168156",
+"score": 1.0,
+"desc": "Lime juice, raw",
+"count": 28,
+"curated": true
+},
+"Jalapeno Peppers": {
+"fdc": "168576",
+"score": 1.06,
+"desc": "Peppers, jalapeno, raw",
+"count": 28,
 "full": true
 },
 "Fresh Oregano": {
 "fdc": "171328",
 "score": 0.875,
 "desc": "Spices, oregano, dried",
-"count": 23,
+"count": 27,
 "full": true
+},
+"SP Chili Powder Light/Mild": {
+"fdc": "171319",
+"score": 0.542,
+"desc": "Spices, chili powder",
+"count": 27,
+"full": false
+},
+"SP Paprika Smoked": {
+"fdc": "171329",
+"score": 0.5,
+"desc": "Spices, paprika",
+"count": 26,
+"full": false
+},
+"Tomato Paste": {
+"fdc": "170459",
+"score": 1.0,
+"desc": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+"count": 26,
+"curated": true
 },
 "Peeled Shallots": {
 "fdc": "170499",
 "score": 1.06,
 "desc": "Shallots, raw",
-"count": 23,
+"count": 26,
+"full": true
+},
+"Whole Black Pepper": {
+"fdc": "170931",
+"score": 1.0,
+"desc": "Spices, pepper, black",
+"count": 25,
+"curated": true
+},
+"Soy Sauce Low Sodium 5gal": {
+"fdc": "174277",
+"score": 1.0,
+"desc": "Soy sauce made from soy and wheat (shoyu)",
+"count": 24,
+"curated": true
+},
+"Molasses": {
+"fdc": "168820",
+"score": 1.02,
+"desc": "Molasses",
+"count": 24,
 "full": true
 },
 "Unsalted Butter 55#": {
 "fdc": "173430",
 "score": 1.0,
 "desc": "Butter, without salt",
-"count": 22,
+"count": 23,
 "curated": true
+},
+"Garlic Chopped": {
+"fdc": "169230",
+"score": 1.06,
+"desc": "Garlic, raw",
+"count": 22,
+"full": true
 },
 "Ketchup Volume Pack": {
 "fdc": "168556",
@@ -349,38 +398,31 @@
 "count": 21,
 "curated": true
 },
-"Tomato Paste": {
-"fdc": "170459",
-"score": 1.0,
-"desc": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
-"count": 20,
-"curated": true
-},
-"SP Paprika Smoked": {
-"fdc": "171329",
-"score": 0.5,
-"desc": "Spices, paprika",
-"count": 20,
-"full": false
-},
-"Pure Sesame Oil": {
-"fdc": "171016",
-"score": 1.0,
-"desc": "Oil, sesame, salad or cooking",
-"count": 20,
-"curated": true
-},
-"Garlic Chopped": {
-"fdc": "169230",
+"Serrano Peppers": {
+"fdc": "169395",
 "score": 1.06,
-"desc": "Garlic, raw",
+"desc": "Peppers, serrano, raw",
 "count": 20,
 "full": true
 },
-"Molasses": {
-"fdc": "168820",
-"score": 1.02,
-"desc": "Molasses",
+"Ground SP White Pepper": {
+"fdc": "170933",
+"score": 0.917,
+"desc": "Spices, pepper, white",
+"count": 20,
+"full": true
+},
+"Cider Vinegar": {
+"fdc": "173469",
+"score": 1.0,
+"desc": "Vinegar, cider",
+"count": 20,
+"full": true
+},
+"Ground Cinnamon": {
+"fdc": "171320",
+"score": 0.875,
+"desc": "Spices, cinnamon, ground",
 "count": 20,
 "full": true
 },
@@ -391,26 +433,19 @@
 "count": 20,
 "full": false
 },
-"Soy Sauce Low Sodium 5gal": {
-"fdc": "174277",
+"Yellow Onion Julienne 1/4\"": {
+"fdc": "170000",
 "score": 1.0,
-"desc": "Soy sauce made from soy and wheat (shoyu)",
+"desc": "Onions, raw",
 "count": 19,
 "curated": true
 },
-"Ground SP White Pepper": {
-"fdc": "170933",
-"score": 0.917,
-"desc": "Spices, pepper, white",
-"count": 19,
-"full": true
-},
-"Cider Vinegar": {
-"fdc": "173469",
+"Extra Virgin Olive Oil Aerosol": {
+"fdc": "171413",
 "score": 1.0,
-"desc": "Vinegar, cider",
+"desc": "Oil, olive, salad or cooking",
 "count": 19,
-"full": true
+"curated": true
 },
 "Ground Mustard Powder": {
 "fdc": "170929",
@@ -419,66 +454,45 @@
 "count": 19,
 "curated": true
 },
-"Ground Cinnamon": {
-"fdc": "171320",
-"score": 0.875,
-"desc": "Spices, cinnamon, ground",
-"count": 19,
-"full": true
-},
-"Filtered Water": {
-"fdc": "__zero__",
+"Milk Whole GAL": {
+"fdc": "171265",
 "score": 1.0,
-"desc": "(water / no nutrients)",
-"count": 19,
-"curated": true
-},
-"SP Coriander Ground": {
-"fdc": "169997",
-"score": 0.893,
-"desc": "Coriander (cilantro) leaves, raw",
-"count": 18,
-"full": true
-},
-"Tomato San Marzano Style": {
-"fdc": "170051",
-"score": 1.0,
-"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"desc": "Milk, whole, 3.25% milkfat, with added vitamin D",
 "count": 18,
 "curated": true
 },
-"Yellow Onion Diced 3/8\"": {
+"Yellow Onion Whole Peeled": {
 "fdc": "170000",
 "score": 1.0,
 "desc": "Onions, raw",
 "count": 18,
 "curated": true
 },
-"Jalapeno Peppers": {
-"fdc": "168576",
-"score": 1.06,
-"desc": "Peppers, jalapeno, raw",
-"count": 18,
-"full": true
-},
-"Expeller-Pressed Canola Oil": {
-"fdc": "172336",
+"Filtered Water": {
+"fdc": "__zero__",
 "score": 1.0,
-"desc": "Oil, canola",
+"desc": "(water / no nutrients)",
 "count": 18,
 "curated": true
 },
-"SP Nutmeg Ground": {
-"fdc": "171326",
-"score": 0.875,
-"desc": "Spices, nutmeg, ground",
-"count": 17,
-"full": true
-},
-"Extra Virgin Olive Oil Aerosol": {
-"fdc": "171413",
+"Chipotle Peppers in Adobo": {
+"fdc": "169396",
 "score": 1.0,
-"desc": "Oil, olive, salad or cooking",
+"desc": "Peppers, ancho, dried",
+"count": 17,
+"curated": true
+},
+"Tomato San Marzano Style": {
+"fdc": "170051",
+"score": 1.0,
+"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"count": 17,
+"curated": true
+},
+"Yellow Onion Diced 3/8\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
 "count": 17,
 "curated": true
 },
@@ -488,6 +502,13 @@
 "desc": "Pectin, liquid",
 "count": 17,
 "full": false
+},
+"High Gluten AP Flour": {
+"fdc": "168896",
+"score": 1.0,
+"desc": "Wheat flour, white, bread, enriched",
+"count": 17,
+"curated": true
 },
 "Sea Salt": {
 "fdc": "173468",
@@ -503,40 +524,19 @@
 "count": 17,
 "full": true
 },
-"Milk Whole GAL": {
-"fdc": "171265",
+"Egg Shell Large Grade A": {
+"fdc": "171287",
 "score": 1.0,
-"desc": "Milk, whole, 3.25% milkfat, with added vitamin D",
+"desc": "Egg, whole, raw, fresh",
 "count": 16,
 "curated": true
 },
-"Serrano Peppers": {
-"fdc": "169395",
-"score": 1.06,
-"desc": "Peppers, serrano, raw",
+"Base Sapore Multi Grains Sweet": {
+"fdc": "170008",
+"score": 0.335,
+"desc": "Onions, sweet, raw",
 "count": 16,
-"full": true
-},
-"Yellow Onion Julienne 1/4\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 16,
-"curated": true
-},
-"2% Milk Gallon": {
-"fdc": "171267",
-"score": 1.0,
-"desc": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
-"count": 16,
-"curated": true
-},
-"Whole Black Pepper": {
-"fdc": "170931",
-"score": 1.0,
-"desc": "Spices, pepper, black",
-"count": 16,
-"curated": true
+"full": false
 },
 "Parmesan Cheese Grated": {
 "fdc": "171247",
@@ -545,66 +545,115 @@
 "count": 16,
 "curated": true
 },
-"SP Italian Seasoning": {
-"fdc": "171328",
+"Expeller-Pressed Canola Oil": {
+"fdc": "172336",
 "score": 1.0,
-"desc": "Spices, oregano, dried",
-"count": 14,
+"desc": "Oil, canola",
+"count": 16,
 "curated": true
 },
-"Cucumber": {
-"fdc": "169225",
+"SP Coriander Ground": {
+"fdc": "169997",
+"score": 0.893,
+"desc": "Coriander (cilantro) leaves, raw",
+"count": 15,
+"full": true
+},
+"SP Nutmeg Ground": {
+"fdc": "171326",
+"score": 0.875,
+"desc": "Spices, nutmeg, ground",
+"count": 15,
+"full": true
+},
+"Ginger Root": {
+"fdc": "169231",
 "score": 1.06,
-"desc": "Cucumber, peeled, raw",
-"count": 13,
+"desc": "Ginger root, raw",
+"count": 15,
 "full": true
 },
-"High Gluten AP Flour": {
-"fdc": "168896",
+"2% Milk Gallon": {
+"fdc": "171267",
 "score": 1.0,
-"desc": "Wheat flour, white, bread, enriched",
-"count": 13,
+"desc": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+"count": 15,
 "curated": true
 },
-"Soy Protein": {
-"fdc": "174276",
-"score": 0.937,
-"desc": "Soy protein isolate",
-"count": 13,
+"Pure Sesame Oil": {
+"fdc": "171016",
+"score": 1.0,
+"desc": "Oil, sesame, salad or cooking",
+"count": 15,
+"curated": true
+},
+"Balsamic Vinegar": {
+"fdc": "172241",
+"score": 1.0,
+"desc": "Vinegar, balsamic",
+"count": 14,
 "full": true
 },
-"Egg Shell Large Grade A": {
-"fdc": "171287",
+"White Beans": {
+"fdc": "173749",
+"score": 0.935,
+"desc": "Beans, small white, mature seeds, raw",
+"count": 14,
+"full": true
+},
+"Skinless Boneless Chicken Breast": {
+"fdc": "171052",
 "score": 1.0,
-"desc": "Egg, whole, raw, fresh",
-"count": 12,
+"desc": "Chicken, broilers or fryers, meat only, raw",
+"count": 13,
 "curated": true
 },
 "Baking Powder": {
 "fdc": "172805",
 "score": 0.875,
 "desc": "Leavening agents, baking powder, low-sodium",
-"count": 12,
+"count": 13,
 "full": true
 },
-"Lowfat Greek Yogurt": {
-"fdc": "170903",
+"SP Italian Seasoning": {
+"fdc": "171328",
 "score": 1.0,
-"desc": "Yogurt, Greek, plain, lowfat",
-"count": 12,
+"desc": "Spices, oregano, dried",
+"count": 13,
 "curated": true
 },
-"Base Sapore Multi Grains Sweet": {
-"fdc": "170008",
-"score": 0.335,
-"desc": "Onions, sweet, raw",
-"count": 12,
-"full": false
+"Shortening Crisco All Purpose": {
+"fdc": "173584",
+"score": 1.0,
+"desc": "Shortening, vegetable, household, composite",
+"count": 13,
+"curated": true
 },
 "Soybean Oil": {
 "fdc": "171426",
 "score": 0.917,
 "desc": "Oil, soybean lecithin",
+"count": 13,
+"full": true
+},
+"Cucumber": {
+"fdc": "169225",
+"score": 1.06,
+"desc": "Cucumber, peeled, raw",
+"count": 12,
+"full": true
+},
+"SP Thyme Whole Leaf Dried": {
+"fdc": "173470",
+"score": 0.625,
+"desc": "Thyme, fresh",
+"count": 12,
+"full": false
+},
+"Soy Protein": {
+"fdc": "174276",
+"score": 0.937,
+"desc": "Soy protein isolate",
 "count": 12,
 "full": true
 },
@@ -622,40 +671,26 @@
 "count": 12,
 "full": false
 },
-"Skinless Boneless Chicken Breast": {
-"fdc": "171052",
+"Lowfat Greek Yogurt": {
+"fdc": "170903",
 "score": 1.0,
-"desc": "Chicken, broilers or fryers, meat only, raw",
+"desc": "Yogurt, Greek, plain, lowfat",
 "count": 11,
 "curated": true
 },
-"Balsamic Vinegar": {
-"fdc": "172241",
-"score": 1.0,
-"desc": "Vinegar, balsamic",
-"count": 11,
-"full": true
-},
-"SP Turmeric Ground": {
-"fdc": "172231",
-"score": 0.875,
-"desc": "Spices, turmeric, ground",
-"count": 11,
-"full": true
-},
-"Ginger Root": {
-"fdc": "169231",
+"Celery": {
+"fdc": "169988",
 "score": 1.06,
-"desc": "Ginger root, raw",
+"desc": "Celery, raw",
 "count": 11,
 "full": true
 },
-"White Beans": {
-"fdc": "173749",
-"score": 0.935,
-"desc": "Beans, small white, mature seeds, raw",
+"Orange Juice": {
+"fdc": "169098",
+"score": 1.0,
+"desc": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
 "count": 11,
-"full": true
+"curated": true
 },
 "Mono And Diglycerides": {
 "fdc": "171433",
@@ -664,6 +699,27 @@
 "count": 11,
 "full": false
 },
+"Olive Oil": {
+"fdc": "171413",
+"score": 1.0,
+"desc": "Oil, olive, salad or cooking",
+"count": 11,
+"curated": true
+},
+"Mushroom Powder": {
+"fdc": "171171",
+"score": 0.917,
+"desc": "Gravy, mushroom, dry, powder",
+"count": 11,
+"full": true
+},
+"Black Forest Ham": {
+"fdc": "173863",
+"score": 1.0,
+"desc": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+"count": 10,
+"curated": true
+},
 "Kikoman Soy Sauce": {
 "fdc": "174277",
 "score": 1.0,
@@ -671,19 +727,40 @@
 "count": 10,
 "curated": true
 },
-"Yellow Onion Whole Peeled": {
-"fdc": "170000",
+"Egg Whites Frozen": {
+"fdc": "172183",
 "score": 1.0,
-"desc": "Onions, raw",
+"desc": "Egg, white, raw, fresh",
 "count": 10,
 "curated": true
 },
-"SP Thyme Whole Leaf Dried": {
-"fdc": "173470",
-"score": 0.625,
-"desc": "Thyme, fresh",
+"Creme Cake Mix": {
+"fdc": "172701",
+"score": 0.667,
+"desc": "Cake, gingerbread, dry mix",
 "count": 10,
 "full": false
+},
+"Baking Soda": {
+"fdc": "175040",
+"score": 0.875,
+"desc": "Leavening agents, baking soda",
+"count": 10,
+"full": true
+},
+"Vinegar Rice": {
+"fdc": "172237",
+"score": 1.0,
+"desc": "Vinegar, distilled",
+"count": 10,
+"curated": true
+},
+"Tomato Crushed VOL PK": {
+"fdc": "170051",
+"score": 1.0,
+"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"count": 10,
+"curated": true
 },
 "5% Red Wine Vinegar": {
 "fdc": "172240",
@@ -692,19 +769,26 @@
 "count": 10,
 "full": true
 },
-"Onion Powder": {
-"fdc": "171327",
-"score": 0.917,
-"desc": "Spices, onion powder",
+"Oats Rolled": {
+"fdc": "173904",
+"score": 1.0,
+"desc": "Cereals, oats, regular and quick, not fortified, dry",
 "count": 10,
-"full": true
+"curated": true
 },
-"Garlic Powder": {
-"fdc": "171325",
-"score": 0.917,
-"desc": "Spices, garlic powder",
+"Avocado": {
+"fdc": "171706",
+"score": 1.0,
+"desc": "Avocados, raw, California",
 "count": 10,
-"full": true
+"curated": true
+},
+"Guajillo Chile Pods": {
+"fdc": "169396",
+"score": 1.0,
+"desc": "Peppers, ancho, dried",
+"count": 10,
+"curated": true
 },
 "Cocoa Butter": {
 "fdc": "171421",
@@ -713,13 +797,6 @@
 "count": 10,
 "full": true
 },
-"Olive Oil": {
-"fdc": "171413",
-"score": 1.0,
-"desc": "Oil, olive, salad or cooking",
-"count": 10,
-"curated": true
-},
 "Unsweetened Chocolate": {
 "fdc": "167567",
 "score": 0.875,
@@ -727,38 +804,24 @@
 "count": 10,
 "full": true
 },
-"Mayonnaise Extra Heavy Bulk Ken's": {
-"fdc": "171009",
+"Lemon Juice Concentrate": {
+"fdc": "167747",
 "score": 1.0,
-"desc": "Salad dressing, mayonnaise, regular",
+"desc": "Lemon juice, raw",
+"count": 10,
+"curated": true
+},
+"Yellow Onion Sliced 1/4\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
 "count": 9,
 "curated": true
 },
-"Black Forest Ham": {
-"fdc": "173863",
+"Cream Cheese": {
+"fdc": "173418",
 "score": 1.0,
-"desc": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
-"count": 9,
-"curated": true
-},
-"Dark Brown Sugar": {
-"fdc": "168833",
-"score": 1.0,
-"desc": "Sugars, brown",
-"count": 9,
-"curated": true
-},
-"Creme Cake Mix": {
-"fdc": "172701",
-"score": 0.667,
-"desc": "Cake, gingerbread, dry mix",
-"count": 9,
-"full": false
-},
-"Chipotle Peppers in Adobo": {
-"fdc": "169396",
-"score": 1.0,
-"desc": "Peppers, ancho, dried",
+"desc": "Cheese, cream",
 "count": 9,
 "curated": true
 },
@@ -769,19 +832,26 @@
 "count": 9,
 "full": true
 },
-"Vinegar Rice": {
-"fdc": "172237",
+"Roasted Red Peppers": {
+"fdc": "170108",
 "score": 1.0,
-"desc": "Vinegar, distilled",
+"desc": "Peppers, sweet, red, raw",
 "count": 9,
 "curated": true
 },
-"Tomato Crushed VOL PK": {
-"fdc": "170051",
+"Green Onion": {
+"fdc": "170005",
 "score": 1.0,
-"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"desc": "Onions, spring or scallions (includes tops and bulb), raw",
 "count": 9,
 "curated": true
+},
+"Red Quinoa": {
+"fdc": "169977",
+"score": 0.56,
+"desc": "Cabbage, red, raw",
+"count": 9,
+"full": false
 },
 "Tapioca Pearls": {
 "fdc": "169717",
@@ -797,12 +867,33 @@
 "count": 9,
 "full": false
 },
-"Lemon Juice Concentrate": {
-"fdc": "167747",
+"Black Beans": {
+"fdc": "173735",
 "score": 1.0,
-"desc": "Lemon juice, raw",
+"desc": "Beans, black, mature seeds, cooked, boiled, without salt",
 "count": 9,
 "curated": true
+},
+"SP Onion Granulated": {
+"fdc": "169844",
+"score": 0.875,
+"desc": "DENNY'S, onion rings",
+"count": 9,
+"full": true
+},
+"Onion Powder": {
+"fdc": "171327",
+"score": 0.917,
+"desc": "Spices, onion powder",
+"count": 9,
+"full": true
+},
+"Garlic Powder": {
+"fdc": "171325",
+"score": 0.917,
+"desc": "Spices, garlic powder",
+"count": 9,
+"full": true
 },
 "Brown Rice Syrup": {
 "fdc": "169704",
@@ -818,12 +909,19 @@
 "count": 9,
 "full": false
 },
-"Mushroom Powder": {
-"fdc": "171171",
-"score": 0.917,
-"desc": "Gravy, mushroom, dry, powder",
+"Vegetable Oil Blend Palm Oil": {
+"fdc": "172336",
+"score": 1.0,
+"desc": "Oil, canola",
 "count": 9,
-"full": true
+"curated": true
+},
+"Hydrolyzed Soy Protein Powder": {
+"fdc": "173181",
+"score": 0.713,
+"desc": "Beverages, Protein powder soy based",
+"count": 9,
+"full": false
 },
 "Rice Flour Mochiko": {
 "fdc": "168898",
@@ -831,6 +929,13 @@
 "desc": "Rice flour, brown",
 "count": 8,
 "full": false
+},
+"Mayonnaise Extra Heavy Bulk Ken's": {
+"fdc": "171009",
+"score": 1.0,
+"desc": "Salad dressing, mayonnaise, regular",
+"count": 8,
+"curated": true
 },
 "2% Buttermilk": {
 "fdc": "170874",
@@ -846,12 +951,75 @@
 "count": 8,
 "curated": true
 },
-"Celery": {
-"fdc": "169988",
-"score": 1.06,
-"desc": "Celery, raw",
+"Turkey Breast Oven Roast": {
+"fdc": "172941",
+"score": 1.0,
+"desc": "Turkey breast, sliced, prepackaged",
+"count": 8,
+"curated": true
+},
+"Agave Nectar": {
+"fdc": "169814",
+"score": 0.56,
+"desc": "Agave, raw (Southwest)",
+"count": 8,
+"full": false
+},
+"Dark Brown Sugar": {
+"fdc": "168833",
+"score": 1.0,
+"desc": "Sugars, brown",
+"count": 8,
+"curated": true
+},
+"1/4\" Diced Red Bell Pepper": {
+"fdc": "170108",
+"score": 1.0,
+"desc": "Peppers, sweet, red, raw",
+"count": 8,
+"curated": true
+},
+"SP Turmeric Ground": {
+"fdc": "172231",
+"score": 0.875,
+"desc": "Spices, turmeric, ground",
 "count": 8,
 "full": true
+},
+"Margarine Non-Dairy/Vegan Smart Balance": {
+"fdc": "172372",
+"score": 0.482,
+"desc": "Margarine-like spread, SMART BALANCE Light Buttery Spread",
+"count": 8,
+"full": false
+},
+"Cake Flour": {
+"fdc": "169723",
+"score": 0.85,
+"desc": "Wheat flour, white, cake, enriched",
+"count": 8,
+"full": true
+},
+"Sour Cream": {
+"fdc": "171257",
+"score": 1.0,
+"desc": "Cream, sour, cultured",
+"count": 8,
+"curated": true
+},
+"Tomato 5x6": {
+"fdc": "170457",
+"score": 1.0,
+"desc": "Tomatoes, red, ripe, raw, year round average",
+"count": 8,
+"curated": true
+},
+"Brown Rice Medium Grain": {
+"fdc": "169704",
+"score": 1.0,
+"desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+"count": 8,
+"curated": true
 },
 "Ground Beef Halal": {
 "fdc": "171796",
@@ -860,24 +1028,24 @@
 "count": 8,
 "curated": true
 },
-"Shortening Crisco All Purpose": {
-"fdc": "173584",
+"Worcestershire Sauce": {
+"fdc": "171610",
 "score": 1.0,
-"desc": "Shortening, vegetable, household, composite",
-"count": 8,
-"curated": true
-},
-"Baking Soda": {
-"fdc": "175040",
-"score": 0.875,
-"desc": "Leavening agents, baking soda",
+"desc": "Sauce, worcestershire",
 "count": 8,
 "full": true
 },
-"Roasted Red Peppers": {
-"fdc": "170108",
+"Bacon 18-22 CT": {
+"fdc": "171640",
+"score": 0.875,
+"desc": "Bacon, turkey, low sodium",
+"count": 8,
+"full": true
+},
+"Grape Seed Oil": {
+"fdc": "171028",
 "score": 1.0,
-"desc": "Peppers, sweet, red, raw",
+"desc": "Oil, grapeseed",
 "count": 8,
 "curated": true
 },
@@ -888,24 +1056,17 @@
 "count": 8,
 "full": true
 },
-"Green Onion": {
-"fdc": "170005",
-"score": 1.0,
-"desc": "Onions, spring or scallions (includes tops and bulb), raw",
+"Sesame Seeds Whole Roasted": {
+"fdc": "170151",
+"score": 0.9,
+"desc": "Seeds, sesame seeds, whole, roasted and toasted",
 "count": 8,
-"curated": true
+"full": true
 },
-"Oats Rolled": {
-"fdc": "173904",
+"Tomato Diced 3/8\"": {
+"fdc": "170051",
 "score": 1.0,
-"desc": "Cereals, oats, regular and quick, not fortified, dry",
-"count": 8,
-"curated": true
-},
-"Orange Juice": {
-"fdc": "169098",
-"score": 1.0,
-"desc": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
 "count": 8,
 "curated": true
 },
@@ -915,13 +1076,6 @@
 "desc": "Beverages, coffee, brewed, espresso, restaurant-prepared",
 "count": 8,
 "full": false
-},
-"Vegetable Oil Blend Palm Oil": {
-"fdc": "172336",
-"score": 1.0,
-"desc": "Oil, canola",
-"count": 8,
-"curated": true
 },
 "Hydrolyzed Soy Protein": {
 "fdc": "174279",
@@ -965,20 +1119,6 @@
 "count": 8,
 "full": false
 },
-"Red Onion Diced 1/2\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 7,
-"curated": true
-},
-"Turkey Breast Oven Roast": {
-"fdc": "172941",
-"score": 1.0,
-"desc": "Turkey breast, sliced, prepackaged",
-"count": 7,
-"curated": true
-},
 "Wheat": {
 "fdc": "167533",
 "score": 0.875,
@@ -986,82 +1126,82 @@
 "count": 7,
 "full": true
 },
-"Cake Flour": {
-"fdc": "169723",
-"score": 0.85,
-"desc": "Wheat flour, white, cake, enriched",
-"count": 7,
-"full": true
-},
-"Sour Cream": {
-"fdc": "171257",
-"score": 1.0,
-"desc": "Cream, sour, cultured",
-"count": 7,
-"curated": true
-},
-"Harissa Mild Paste": {
-"fdc": "171631",
-"score": 0.372,
-"desc": "Sausage, Italian, pork, mild, raw",
+"Bourbon Vanilla Extract Bulk": {
+"fdc": "173471",
+"score": 0.77,
+"desc": "Vanilla extract",
 "count": 7,
 "full": false
 },
-"Brown Rice Medium Grain": {
-"fdc": "169704",
-"score": 1.0,
-"desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
-"count": 7,
-"curated": true
-},
-"Worcestershire Sauce": {
-"fdc": "171610",
-"score": 1.0,
-"desc": "Sauce, worcestershire",
-"count": 7,
-"full": true
-},
-"Bacon 18-22 CT": {
-"fdc": "171640",
-"score": 0.875,
-"desc": "Bacon, turkey, low sodium",
-"count": 7,
-"full": true
-},
-"Red Quinoa": {
-"fdc": "169977",
-"score": 0.56,
-"desc": "Cabbage, red, raw",
+"Vanilla Extract Pure": {
+"fdc": "173471",
+"score": 0.77,
+"desc": "Vanilla extract",
 "count": 7,
 "full": false
 },
-"Spinach Washed & Cleaned": {
-"fdc": "168462",
+"Yellow Onion Fresh": {
+"fdc": "170000",
 "score": 1.0,
-"desc": "Spinach, raw",
+"desc": "Onions, raw",
 "count": 7,
 "curated": true
 },
-"Black Beans": {
-"fdc": "173735",
-"score": 1.0,
-"desc": "Beans, black, mature seeds, cooked, boiled, without salt",
-"count": 7,
-"curated": true
-},
-"SP Onion Granulated": {
-"fdc": "169844",
+"Fresh Tarragon": {
+"fdc": "170937",
 "score": 0.875,
-"desc": "DENNY'S, onion rings",
+"desc": "Spices, tarragon, dried",
 "count": 7,
 "full": true
 },
-"Avocado": {
-"fdc": "171706",
+"Orange Juice 5+1 Concentrate": {
+"fdc": "169098",
 "score": 1.0,
-"desc": "Avocados, raw, California",
+"desc": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
 "count": 7,
 "curated": true
+},
+"Chives Fresh": {
+"fdc": "169994",
+"score": 1.06,
+"desc": "Chives, raw",
+"count": 7,
+"full": true
+},
+"Red Bell Pepper": {
+"fdc": "170108",
+"score": 1.0,
+"desc": "Peppers, sweet, red, raw",
+"count": 7,
+"curated": true
+},
+"Kale Chopped": {
+"fdc": "168421",
+"score": 1.06,
+"desc": "Kale, raw",
+"count": 7,
+"full": true
+},
+"Sliced Almonds": {
+"fdc": "170567",
+"score": 0.875,
+"desc": "Nuts, almonds",
+"count": 7,
+"full": true
+},
+"Tomato Roma": {
+"fdc": "170051",
+"score": 1.0,
+"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"count": 7,
+"curated": true
+},
+"Red Wine Vinegar": {
+"fdc": "172240",
+"score": 1.0,
+"desc": "Vinegar, red wine",
+"count": 7,
+"full": true
 },
 "Soy Sauce": {
 "fdc": "174277",
@@ -1077,13 +1217,6 @@
 "count": 7,
 "curated": true
 },
-"Hydrolyzed Soy Protein Powder": {
-"fdc": "173181",
-"score": 0.713,
-"desc": "Beverages, Protein powder soy based",
-"count": 7,
-"full": false
-},
 "Coconut Milk": {
 "fdc": "170172",
 "score": 0.86,
@@ -1091,31 +1224,38 @@
 "count": 6,
 "full": true
 },
-"Cinnamon Stick Whole": {
-"fdc": "171320",
+"Red Onion Whole Washed & Peeled": {
+"fdc": "170000",
 "score": 1.0,
-"desc": "Spices, cinnamon, ground",
+"desc": "Onions, raw",
 "count": 6,
 "curated": true
 },
-"Curry Powder": {
-"fdc": "170924",
-"score": 0.917,
-"desc": "Spices, curry powder",
+"Grain Farro": {
+"fdc": "168884",
+"score": 0.52,
+"desc": "Rye grain",
 "count": 6,
-"full": true
+"full": false
 },
-"Fresh Mint": {
-"fdc": "170663",
-"score": 0.778,
-"desc": "Ice creams, BREYERS, All Natural Light Mint Chocolate Chip",
+"Buttermilk": {
+"fdc": "170874",
+"score": 1.0,
+"desc": "Milk, buttermilk, fluid, cultured, lowfat",
 "count": 6,
-"full": true
+"curated": true
 },
-"Bourbon Vanilla Extract Bulk": {
-"fdc": "173471",
-"score": 0.77,
-"desc": "Vanilla extract",
+"Cocoa Powder Republica del Cacao": {
+"fdc": "169593",
+"score": 0.467,
+"desc": "Cocoa, dry powder, unsweetened",
+"count": 6,
+"full": false
+},
+"Horseradish Pure": {
+"fdc": "171833",
+"score": 0.5,
+"desc": "Sauce, horseradish",
 "count": 6,
 "full": false
 },
@@ -1126,31 +1266,17 @@
 "count": 6,
 "curated": true
 },
-"Yellow Onion Fresh": {
-"fdc": "170000",
+"Avocado Pulp": {
+"fdc": "171706",
 "score": 1.0,
-"desc": "Onions, raw",
+"desc": "Avocados, raw, California",
 "count": 6,
 "curated": true
 },
-"Fresh Tarragon": {
-"fdc": "170937",
-"score": 0.875,
-"desc": "Spices, tarragon, dried",
-"count": 6,
-"full": true
-},
-"Vanilla Extract Pure": {
-"fdc": "173471",
-"score": 0.77,
-"desc": "Vanilla extract",
-"count": 6,
-"full": false
-},
-"Grape Seed Oil": {
-"fdc": "171028",
+"Refried Beans": {
+"fdc": "172438",
 "score": 1.0,
-"desc": "Oil, grapeseed",
+"desc": "Refried beans, canned, traditional style",
 "count": 6,
 "curated": true
 },
@@ -1161,26 +1287,12 @@
 "count": 6,
 "curated": true
 },
-"Margarine Non-Dairy/Vegan Smart Balance": {
-"fdc": "172372",
-"score": 0.482,
-"desc": "Margarine-like spread, SMART BALANCE Light Buttery Spread",
+"Harissa Mild Paste": {
+"fdc": "171631",
+"score": 0.372,
+"desc": "Sausage, Italian, pork, mild, raw",
 "count": 6,
 "full": false
-},
-"Kale Chopped": {
-"fdc": "168421",
-"score": 1.06,
-"desc": "Kale, raw",
-"count": 6,
-"full": true
-},
-"Sliced Almonds": {
-"fdc": "170567",
-"score": 0.875,
-"desc": "Nuts, almonds",
-"count": 6,
-"full": true
 },
 "Sesame Tahini Paste": {
 "fdc": "170191",
@@ -1189,13 +1301,6 @@
 "count": 6,
 "full": false
 },
-"Red Wine Vinegar": {
-"fdc": "172240",
-"score": 1.0,
-"desc": "Vinegar, red wine",
-"count": 6,
-"full": true
-},
 "Half & Half Milk Creamer": {
 "fdc": "170875",
 "score": 0.375,
@@ -1203,19 +1308,12 @@
 "count": 6,
 "full": false
 },
-"Cream Cheese": {
-"fdc": "173418",
-"score": 1.0,
-"desc": "Cheese, cream",
+"Walnuts Pieces & Halves": {
+"fdc": "170186",
+"score": 0.333,
+"desc": "Nuts, walnuts, black, dried",
 "count": 6,
-"curated": true
-},
-"Guajillo Chile Pods": {
-"fdc": "169396",
-"score": 1.0,
-"desc": "Peppers, ancho, dried",
-"count": 6,
-"curated": true
+"full": false
 },
 "Palm Oil": {
 "fdc": "171015",
@@ -1224,6 +1322,27 @@
 "count": 6,
 "full": true
 },
+"Potato Starch": {
+"fdc": "169698",
+"score": 1.0,
+"desc": "Cornstarch",
+"count": 6,
+"curated": true
+},
+"Sweet Relish": {
+"fdc": "168561",
+"score": 0.917,
+"desc": "Pickle relish, sweet",
+"count": 5,
+"full": true
+},
+"Nonpareil Capers": {
+"fdc": "172238",
+"score": 0.5,
+"desc": "Capers, canned",
+"count": 5,
+"full": false
+},
 "Chocolate Muffin Mix": {
 "fdc": "168779",
 "score": 0.625,
@@ -1231,26 +1350,19 @@
 "count": 5,
 "full": false
 },
-"Green Onion Chopped 1/4\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
+"3/4\" Diced Tri-Color Bell Pepper": {
+"fdc": "169394",
+"score": 0.372,
+"desc": "Pepper, banana, raw",
 "count": 5,
-"curated": true
+"full": false
 },
-"1/4\" Diced Red Bell Pepper": {
-"fdc": "170108",
-"score": 1.0,
-"desc": "Peppers, sweet, red, raw",
+"Tofu Firm": {
+"fdc": "172475",
+"score": 0.893,
+"desc": "Tofu, raw, firm, prepared with calcium sulfate",
 "count": 5,
-"curated": true
-},
-"Egg Whites Frozen": {
-"fdc": "172183",
-"score": 1.0,
-"desc": "Egg, white, raw, fresh",
-"count": 5,
-"curated": true
+"full": true
 },
 "White Balsamic Vinegar": {
 "fdc": "172241",
@@ -1266,26 +1378,33 @@
 "count": 5,
 "full": false
 },
-"Tomato 5x6": {
-"fdc": "170457",
-"score": 1.0,
-"desc": "Tomatoes, red, ripe, raw, year round average",
+"Fish Sauce": {
+"fdc": "174531",
+"score": 0.875,
+"desc": "Sauce, fish, ready-to-serve",
 "count": 5,
-"curated": true
+"full": true
 },
-"Horseradish Pure": {
-"fdc": "171833",
-"score": 0.5,
-"desc": "Sauce, horseradish",
+"Fresh Mint": {
+"fdc": "170663",
+"score": 0.778,
+"desc": "Ice creams, BREYERS, All Natural Light Mint Chocolate Chip",
+"count": 5,
+"full": true
+},
+"Sugar Pearl": {
+"fdc": "168175",
+"score": 0.518,
+"desc": "Sugar-apples, (sweetsop), raw",
 "count": 5,
 "full": false
 },
-"Avocado Pulp": {
-"fdc": "171706",
-"score": 1.0,
-"desc": "Avocados, raw, California",
+"Peeled Carrots": {
+"fdc": "170393",
+"score": 1.06,
+"desc": "Carrots, raw",
 "count": 5,
-"curated": true
+"full": true
 },
 "Egg Medium Grade AA": {
 "fdc": "171287",
@@ -1294,24 +1413,24 @@
 "count": 5,
 "full": true
 },
-"Chives Fresh": {
-"fdc": "169994",
-"score": 1.06,
-"desc": "Chives, raw",
+"Red Onion Diced 1/2\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
 "count": 5,
-"full": true
+"curated": true
 },
-"Cocoa Powder Republica del Cacao": {
-"fdc": "169593",
-"score": 0.467,
-"desc": "Cocoa, dry powder, unsweetened",
+"Spinach Washed & Cleaned": {
+"fdc": "168462",
+"score": 1.0,
+"desc": "Spinach, raw",
 "count": 5,
-"full": false
+"curated": true
 },
-"Cabbage Coleslaw Shred 3-Way": {
-"fdc": "169975",
-"score": 0.497,
-"desc": "Cabbage, raw",
+"Worcestershire Sauce Vegan": {
+"fdc": "171610",
+"score": 0.75,
+"desc": "Sauce, worcestershire",
 "count": 5,
 "full": false
 },
@@ -1322,19 +1441,12 @@
 "count": 5,
 "full": true
 },
-"Dill Weed": {
-"fdc": "172233",
-"score": 1.0,
-"desc": "Dill weed, fresh",
+"Miso Paste Red": {
+"fdc": "172442",
+"score": 0.52,
+"desc": "Miso",
 "count": 5,
-"full": true
-},
-"Buttermilk": {
-"fdc": "170874",
-"score": 1.0,
-"desc": "Milk, buttermilk, fluid, cultured, lowfat",
-"count": 5,
-"curated": true
+"full": false
 },
 "Garbanzo Beans Canned": {
 "fdc": "173757",
@@ -1343,26 +1455,33 @@
 "count": 5,
 "curated": true
 },
+"Strawberries": {
+"fdc": "167762",
+"score": 1.06,
+"desc": "Strawberries, raw",
+"count": 5,
+"full": true
+},
+"Corn Cut Frozen": {
+"fdc": "169998",
+"score": 1.0,
+"desc": "Corn, sweet, yellow, raw",
+"count": 5,
+"curated": true
+},
+"Cornmeal Yellow Ground Coarse": {
+"fdc": "168039",
+"score": 0.667,
+"desc": "Cornmeal, yellow (Navajo)",
+"count": 5,
+"full": false
+},
 "Anaheim Peppers": {
 "fdc": "168576",
 "score": 0.56,
 "desc": "Peppers, jalapeno, raw",
 "count": 5,
 "full": false
-},
-"Tomato Diced 3/8\"": {
-"fdc": "170051",
-"score": 1.0,
-"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
-"count": 5,
-"curated": true
-},
-"Apple Juice": {
-"fdc": "170959",
-"score": 0.917,
-"desc": "Babyfood, juice, apple",
-"count": 5,
-"full": true
 },
 "Ground Allspice": {
 "fdc": "171315",
@@ -1378,45 +1497,17 @@
 "count": 5,
 "curated": true
 },
-"Sesame Seeds White": {
-"fdc": "170150",
-"score": 0.75,
-"desc": "Seeds, sesame seeds, whole, dried",
+"Aerosol Cooking Spray": {
+"fdc": "171430",
+"score": 0.6,
+"desc": "Oil, PAM cooking spray, original",
 "count": 5,
 "full": false
 },
-"Egg Large Grade A Pasteurized": {
-"fdc": "170893",
-"score": 0.977,
-"desc": "Egg, whole, raw, frozen, salted, pasteurized",
-"count": 5,
-"full": true
-},
-"Modified Food Starch": {
-"fdc": "169698",
-"score": 1.0,
-"desc": "Cornstarch",
-"count": 5,
-"curated": true
-},
-"Wheat Gluten": {
-"fdc": "168147",
-"score": 0.937,
-"desc": "Vital wheat gluten",
-"count": 5,
-"full": true
-},
-"Potato Starch": {
-"fdc": "169698",
-"score": 1.0,
-"desc": "Cornstarch",
-"count": 5,
-"curated": true
-},
-"Agave Nectar": {
-"fdc": "169814",
-"score": 0.56,
-"desc": "Agave, raw (Southwest)",
+"Chicken Base": {
+"fdc": "171116",
+"score": 0.685,
+"desc": "Chicken, ground, raw",
 "count": 4,
 "full": false
 },
@@ -1434,12 +1525,33 @@
 "count": 4,
 "full": false
 },
+"Creamy Peanut Butter": {
+"fdc": "172471",
+"score": 0.9,
+"desc": "Peanut butter with omega-3, creamy",
+"count": 4,
+"full": true
+},
 "Chili Flakes": {
 "fdc": "169018",
 "score": 0.5,
 "desc": "APPLEBEE'S, chili",
 "count": 4,
 "full": false
+},
+"Hoisin Sauce": {
+"fdc": "172886",
+"score": 0.875,
+"desc": "Sauce, hoisin, ready-to-serve",
+"count": 4,
+"full": true
+},
+"Green Onion Chopped 1/4\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
+"count": 4,
+"curated": true
 },
 "Aji-Mirin Rice Cooking Wine": {
 "fdc": "169070",
@@ -1455,19 +1567,19 @@
 "count": 4,
 "full": true
 },
-"Red Onion Whole Washed & Peeled": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 4,
-"curated": true
-},
-"Ginger": {
-"fdc": "169231",
-"score": 0.935,
-"desc": "Ginger root, raw",
+"Shiitake Mushrooms": {
+"fdc": "169242",
+"score": 1.06,
+"desc": "Mushrooms, shiitake, raw",
 "count": 4,
 "full": true
+},
+"Baby Spinach": {
+"fdc": "168462",
+"score": 0.685,
+"desc": "Spinach, raw",
+"count": 4,
+"full": false
 },
 "salt": {
 "fdc": "173468",
@@ -1476,34 +1588,6 @@
 "count": 4,
 "curated": true
 },
-"Tofu Firm": {
-"fdc": "172475",
-"score": 0.893,
-"desc": "Tofu, raw, firm, prepared with calcium sulfate",
-"count": 4,
-"full": true
-},
-"Lamb Halal Leg BRT": {
-"fdc": "172486",
-"score": 0.61,
-"desc": "Lamb, leg, shank half, separable lean only, trimmed to 1/4\" fat, choice, raw",
-"count": 4,
-"full": false
-},
-"SP Ras El Hanout Moroccan": {
-"fdc": "171182",
-"score": 0.3,
-"desc": "SMART SOUP, Moroccan Chick Pea",
-"count": 4,
-"full": false
-},
-"Sugar Pearl": {
-"fdc": "168175",
-"score": 0.518,
-"desc": "Sugar-apples, (sweetsop), raw",
-"count": 4,
-"full": false
-},
 "Powdered Sugar Bulk": {
 "fdc": "169656",
 "score": 1.0,
@@ -1511,31 +1595,38 @@
 "count": 4,
 "curated": true
 },
-"Grain Farro": {
-"fdc": "168884",
-"score": 0.52,
-"desc": "Rye grain",
+"Broccoli Florets": {
+"fdc": "170379",
+"score": 1.06,
+"desc": "Broccoli, raw",
+"count": 4,
+"full": true
+},
+"Grain Wheat Berry": {
+"fdc": "168944",
+"score": 0.625,
+"desc": "Wheat flour, whole-grain, soft wheat",
 "count": 4,
 "full": false
 },
-"Peeled Carrots": {
-"fdc": "170393",
-"score": 1.06,
-"desc": "Carrots, raw",
+"Red Food Coloring": {
+"fdc": "168201",
+"score": 0.602,
+"desc": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",
 "count": 4,
-"full": true
+"full": false
 },
-"Tabasco Sauce Bulk": {
-"fdc": "174528",
-"score": 0.85,
-"desc": "Sauce, ready-to-serve, pepper, TABASCO",
+"Gelatin Silver Sheets": {
+"fdc": "167639",
+"score": 0.352,
+"desc": "Fish, salmon, coho (silver), raw (Alaska Native)",
 "count": 4,
-"full": true
+"full": false
 },
-"Nonpareil Capers": {
-"fdc": "172238",
-"score": 0.5,
-"desc": "Capers, canned",
+"Bourbon Vanilla Bean Paste": {
+"fdc": "169222",
+"score": 0.372,
+"desc": "Yardlong bean, raw",
 "count": 4,
 "full": false
 },
@@ -1546,12 +1637,12 @@
 "count": 4,
 "full": false
 },
-"Red Bell Pepper": {
-"fdc": "170108",
-"score": 1.0,
-"desc": "Peppers, sweet, red, raw",
+"Oil from Fryer": {
+"fdc": "171015",
+"score": 0.375,
+"desc": "Oil, palm",
 "count": 4,
-"curated": true
+"full": false
 },
 "5% White Wine Vinegar": {
 "fdc": "172240",
@@ -1560,10 +1651,10 @@
 "count": 4,
 "full": false
 },
-"SP Salt Seasoned Lawry's": {
-"fdc": "173468",
-"score": 0.5,
-"desc": "Salt, table",
+"Cabbage Coleslaw Shred 3-Way": {
+"fdc": "169975",
+"score": 0.497,
+"desc": "Cabbage, raw",
 "count": 4,
 "full": false
 },
@@ -1574,19 +1665,19 @@
 "count": 4,
 "curated": true
 },
-"Worcestershire Sauce Vegan": {
-"fdc": "171610",
-"score": 0.75,
-"desc": "Sauce, worcestershire",
+"Egg Large Grade A Pasteurized": {
+"fdc": "170893",
+"score": 0.977,
+"desc": "Egg, whole, raw, frozen, salted, pasteurized",
 "count": 4,
-"full": false
+"full": true
 },
-"Parsley Sprig": {
-"fdc": "170416",
-"score": 0.625,
-"desc": "Parsley, fresh",
+"Dill Weed": {
+"fdc": "172233",
+"score": 1.0,
+"desc": "Dill weed, fresh",
 "count": 4,
-"full": false
+"full": true
 },
 "Legume Black Lentils": {
 "fdc": "172420",
@@ -1602,17 +1693,17 @@
 "count": 4,
 "full": true
 },
-"Sweet Relish": {
-"fdc": "168561",
-"score": 0.917,
-"desc": "Pickle relish, sweet",
+"Boneless Chicken Breast": {
+"fdc": "171052",
+"score": 1.0,
+"desc": "Chicken, broilers or fryers, meat only, raw",
 "count": 4,
-"full": true
+"curated": true
 },
-"Shiitake Mushrooms": {
-"fdc": "169242",
+"Cauliflower Florets": {
+"fdc": "169986",
 "score": 1.06,
-"desc": "Mushrooms, shiitake, raw",
+"desc": "Cauliflower, raw",
 "count": 4,
 "full": true
 },
@@ -1623,12 +1714,12 @@
 "count": 4,
 "curated": true
 },
-"Oil from Fryer": {
-"fdc": "171015",
-"score": 0.375,
-"desc": "Oil, palm",
+"Watermelon": {
+"fdc": "167765",
+"score": 1.06,
+"desc": "Watermelon, raw",
 "count": 4,
-"full": false
+"full": true
 },
 "Tomato Cherry": {
 "fdc": "170461",
@@ -1641,13 +1732,6 @@
 "fdc": "172240",
 "score": 0.458,
 "desc": "Vinegar, red wine",
-"count": 4,
-"full": false
-},
-"Cornmeal Yellow Ground Coarse": {
-"fdc": "168039",
-"score": 0.667,
-"desc": "Cornmeal, yellow (Navajo)",
 "count": 4,
 "full": false
 },
@@ -1665,24 +1749,94 @@
 "count": 4,
 "full": true
 },
-"Goma Kadoya Sesame Oil": {
-"fdc": "171016",
+"Ginger": {
+"fdc": "169231",
+"score": 0.935,
+"desc": "Ginger root, raw",
+"count": 4,
+"full": true
+},
+"De Arbol Chile Pods": {
+"fdc": "169396",
 "score": 1.0,
-"desc": "Oil, sesame, salad or cooking",
+"desc": "Peppers, ancho, dried",
 "count": 4,
 "curated": true
 },
-"Sesame Seeds Whole Roasted": {
-"fdc": "170151",
-"score": 0.9,
-"desc": "Seeds, sesame seeds, whole, roasted and toasted",
+"Quinoa": {
+"fdc": "168874",
+"score": 0.875,
+"desc": "Quinoa, uncooked",
 "count": 4,
 "full": true
+},
+"Balsamic Vinegar 6%": {
+"fdc": "172241",
+"score": 1.0,
+"desc": "Vinegar, balsamic",
+"count": 4,
+"full": true
+},
+"Apple Juice": {
+"fdc": "170959",
+"score": 0.917,
+"desc": "Babyfood, juice, apple",
+"count": 4,
+"full": true
+},
+"Vegetarian Base": {
+"fdc": "169068",
+"score": 0.52,
+"desc": "Vegetarian fillets",
+"count": 4,
+"full": false
+},
+"Unsalted Roasted Cashews": {
+"fdc": "170595",
+"score": 0.333,
+"desc": "Seeds, breadfruit seeds, roasted",
+"count": 4,
+"full": false
+},
+"Green Bell Pepper": {
+"fdc": "170427",
+"score": 1.0,
+"desc": "Peppers, sweet, green, raw",
+"count": 4,
+"curated": true
 },
 "Sherry Vinegar": {
 "fdc": "172237",
 "score": 0.5,
 "desc": "Vinegar, distilled",
+"count": 4,
+"full": false
+},
+"Tomato Roasted Diced 3/4\"": {
+"fdc": "170051",
+"score": 1.0,
+"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"count": 4,
+"curated": true
+},
+"Ground Cloves": {
+"fdc": "171321",
+"score": 0.875,
+"desc": "Spices, cloves, ground",
+"count": 4,
+"full": true
+},
+"Dried Cranberries": {
+"fdc": "171722",
+"score": 1.06,
+"desc": "Cranberries, raw",
+"count": 4,
+"full": true
+},
+"Sesame Seeds White": {
+"fdc": "170150",
+"score": 0.75,
+"desc": "Seeds, sesame seeds, whole, dried",
 "count": 4,
 "full": false
 },
@@ -1693,19 +1847,19 @@
 "count": 4,
 "full": false
 },
-"Aerosol Cooking Spray": {
-"fdc": "171430",
-"score": 0.6,
-"desc": "Oil, PAM cooking spray, original",
+"Modified Food Starch": {
+"fdc": "169698",
+"score": 1.0,
+"desc": "Cornstarch",
 "count": 4,
-"full": false
+"curated": true
 },
-"Sesame Seeds Black": {
-"fdc": "170150",
-"score": 0.75,
-"desc": "Seeds, sesame seeds, whole, dried",
+"Wheat Gluten": {
+"fdc": "168147",
+"score": 0.937,
+"desc": "Vital wheat gluten",
 "count": 4,
-"full": false
+"full": true
 },
 "Vital Wheat Gluten": {
 "fdc": "168147",
@@ -1770,18 +1924,46 @@
 "count": 4,
 "curated": true
 },
-"And Less Than 1% Of Spice": {
-"fdc": "171017",
-"score": 0.475,
-"desc": "Oil, sunflower, linoleic (less than 60%)",
+"White Tamari": {
+"fdc": "174277",
+"score": 1.0,
+"desc": "Soy sauce made from soy and wheat (shoyu)",
+"count": 4,
+"curated": true
+},
+"Dried Shiitake Mushroom": {
+"fdc": "169242",
+"score": 0.56,
+"desc": "Mushrooms, shiitake, raw",
 "count": 4,
 "full": false
 },
-"Sugar Med Brown Golden": {
-"fdc": "170675",
-"score": 0.5,
-"desc": "Sweeteners, sugar substitute, granulated, brown",
-"count": 3,
+"Dried Japanese Radish": {
+"fdc": "169941",
+"score": 0.56,
+"desc": "Persimmons, japanese, raw",
+"count": 4,
+"full": false
+},
+"Kelp": {
+"fdc": "168457",
+"score": 0.935,
+"desc": "Seaweed, kelp, raw",
+"count": 4,
+"full": true
+},
+"Brewed Rice Vinegar": {
+"fdc": "172237",
+"score": 1.0,
+"desc": "Vinegar, distilled",
+"count": 4,
+"curated": true
+},
+"Rice Wine Spirit": {
+"fdc": "169726",
+"score": 0.435,
+"desc": "Wild rice, raw",
+"count": 4,
 "full": false
 },
 "Mozzarella Cheese Shredded": {
@@ -1791,17 +1973,24 @@
 "count": 3,
 "curated": true
 },
-"Yellow Onion Sliced 1/4\"": {
-"fdc": "170000",
+"Oyster Sauce": {
+"fdc": "174529",
+"score": 0.875,
+"desc": "Sauce, oyster, ready-to-serve",
+"count": 3,
+"full": true
+},
+"Cinnamon Stick Whole": {
+"fdc": "171320",
 "score": 1.0,
-"desc": "Onions, raw",
+"desc": "Spices, cinnamon, ground",
 "count": 3,
 "curated": true
 },
-"SP Cumin Seed": {
-"fdc": "170923",
+"Curry Powder": {
+"fdc": "170924",
 "score": 0.917,
-"desc": "Spices, cumin seed",
+"desc": "Spices, curry powder",
 "count": 3,
 "full": true
 },
@@ -1812,12 +2001,19 @@
 "count": 3,
 "full": true
 },
-"Garam Masala": {
-"fdc": "171181",
-"score": 0.425,
-"desc": "SMART SOUP, Indian Bean Masala",
+"Thai Chili Pepper Red": {
+"fdc": "170106",
+"score": 0.56,
+"desc": "Peppers, hot chili, red, raw",
 "count": 3,
 "full": false
+},
+"Lemons": {
+"fdc": "167746",
+"score": 0.893,
+"desc": "Lemons, raw, without peel",
+"count": 3,
+"full": true
 },
 "water": {
 "fdc": "__zero__",
@@ -1833,54 +2029,82 @@
 "count": 3,
 "curated": true
 },
-"Tamarind Paste": {
+"Pecans Medium Pieces": {
+"fdc": "170182",
+"score": 0.5,
+"desc": "Nuts, pecans",
+"count": 3,
+"full": false
+},
+"Leeks": {
+"fdc": "169246",
+"score": 0.852,
+"desc": "Leeks, (bulb and lower leaf-portion), raw",
+"count": 3,
+"full": true
+},
+"Tabasco Sauce Bulk": {
+"fdc": "174528",
+"score": 0.85,
+"desc": "Sauce, ready-to-serve, pepper, TABASCO",
+"count": 3,
+"full": true
+},
+"Beef Fajita Halal": {
+"fdc": "168608",
+"score": 0.518,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 3,
+"full": false
+},
+"Gluten-Free Tamari Soy Sauce": {
 "fdc": "174277",
 "score": 1.0,
 "desc": "Soy sauce made from soy and wheat (shoyu)",
 "count": 3,
 "curated": true
 },
-"Grain Wheat Berry": {
-"fdc": "168944",
-"score": 0.625,
-"desc": "Wheat flour, whole-grain, soft wheat",
-"count": 3,
-"full": false
-},
-"Panko Bread Crumbs": {
-"fdc": "172806",
-"score": 0.625,
-"desc": "Bread, crumbs, dry, grated, seasoned",
-"count": 3,
-"full": false
-},
-"Lemon Zest": {
+"Jalapeno Juice": {
 "fdc": "167747",
 "score": 0.56,
 "desc": "Lemon juice, raw",
 "count": 3,
 "full": false
 },
-"Chicken Thigh 1/2\" x 1/2\" Halal": {
-"fdc": "173627",
-"score": 1.0,
-"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+"Tortilla Chips Corn": {
+"fdc": "168116",
+"score": 0.875,
+"desc": "Snacks, tortilla chips, unsalted, white corn",
 "count": 3,
-"curated": true
+"full": true
 },
-"Milk Whole 6 Gal": {
-"fdc": "171265",
-"score": 1.0,
-"desc": "Milk, whole, 3.25% milkfat, with added vitamin D",
+"Squash Butternut Diced 1/2\"": {
+"fdc": "169295",
+"score": 0.977,
+"desc": "Squash, winter, butternut, raw",
 "count": 3,
-"curated": true
+"full": true
 },
-"Parmesan Cheese Shredded": {
-"fdc": "171247",
-"score": 1.0,
-"desc": "Cheese, parmesan, grated",
+"Hamburger Bun Base Silky": {
+"fdc": "173318",
+"score": 0.411,
+"desc": "Fast foods, hamburger; single, regular patty; double decker bun with condiments and special sauce",
 "count": 3,
-"curated": true
+"full": false
+},
+"Parsley Sprig": {
+"fdc": "170416",
+"score": 0.625,
+"desc": "Parsley, fresh",
+"count": 3,
+"full": false
+},
+"Mushroom Portobello 3\"- 4\"": {
+"fdc": "169376",
+"score": 0.485,
+"desc": "Mushroom, white, exposed to ultraviolet light, raw",
+"count": 3,
+"full": false
 },
 "Cabbage Coleslaw Shredded 3/16\"": {
 "fdc": "169975",
@@ -1896,17 +2120,52 @@
 "count": 3,
 "full": true
 },
-"Boneless Chicken Breast": {
-"fdc": "171052",
+"Lamb Halal Leg BRT": {
+"fdc": "172486",
+"score": 0.61,
+"desc": "Lamb, leg, shank half, separable lean only, trimmed to 1/4\" fat, choice, raw",
+"count": 3,
+"full": false
+},
+"SP Ras El Hanout Moroccan": {
+"fdc": "171182",
+"score": 0.3,
+"desc": "SMART SOUP, Moroccan Chick Pea",
+"count": 3,
+"full": false
+},
+"Parmesan Cheese Shredded": {
+"fdc": "171247",
 "score": 1.0,
-"desc": "Chicken, broilers or fryers, meat only, raw",
+"desc": "Cheese, parmesan, grated",
 "count": 3,
 "curated": true
 },
-"Cauliflower Florets": {
-"fdc": "169986",
+"Sushi Rice": {
+"fdc": "169726",
+"score": 0.56,
+"desc": "Wild rice, raw",
+"count": 3,
+"full": false
+},
+"Shiso leaves": {
+"fdc": "168385",
+"score": 0.56,
+"desc": "Amaranth leaves, raw",
+"count": 3,
+"full": false
+},
+"Tofu Soft": {
+"fdc": "174292",
+"score": 0.875,
+"desc": "MORI-NU, Tofu, silken, soft",
+"count": 3,
+"full": true
+},
+"Wakame Seaweed": {
+"fdc": "170496",
 "score": 1.06,
-"desc": "Cauliflower, raw",
+"desc": "Seaweed, wakame, raw",
 "count": 3,
 "full": true
 },
@@ -1917,17 +2176,38 @@
 "count": 3,
 "full": false
 },
-"Gelatin Silver Sheets": {
-"fdc": "167639",
-"score": 0.352,
-"desc": "Fish, salmon, coho (silver), raw (Alaska Native)",
+"Chopped Romaine Lettuce": {
+"fdc": "169247",
+"score": 1.0,
+"desc": "Lettuce, cos or romaine, raw",
+"count": 3,
+"curated": true
+},
+"Eggs Hard Cooked": {
+"fdc": "173424",
+"score": 0.625,
+"desc": "Egg, whole, cooked, hard-boiled",
 "count": 3,
 "full": false
 },
-"Bourbon Vanilla Bean Paste": {
-"fdc": "169222",
-"score": 0.372,
-"desc": "Yardlong bean, raw",
+"Blueberries": {
+"fdc": "171711",
+"score": 1.06,
+"desc": "Blueberries, raw",
+"count": 3,
+"full": true
+},
+"Apple": {
+"fdc": "169909",
+"score": 0.893,
+"desc": "Mammy-apple, (mamey), raw",
+"count": 3,
+"full": true
+},
+"Blueberry Wild IQF": {
+"fdc": "169726",
+"score": 0.56,
+"desc": "Wild rice, raw",
 "count": 3,
 "full": false
 },
@@ -1952,6 +2232,13 @@
 "count": 3,
 "full": true
 },
+"Rice Sticky CRC": {
+"fdc": "169726",
+"score": 0.435,
+"desc": "Wild rice, raw",
+"count": 3,
+"full": false
+},
 "Niacin": {
 "fdc": "171870",
 "score": 0.767,
@@ -1972,6 +2259,13 @@
 "desc": "Whey, acid, dried",
 "count": 3,
 "full": false
+},
+"Goma Kadoya Sesame Oil": {
+"fdc": "171016",
+"score": 1.0,
+"desc": "Oil, sesame, salad or cooking",
+"count": 3,
+"curated": true
 },
 "Parmesan Cheese Romano Blend": {
 "fdc": "171247",
@@ -1994,10 +2288,17 @@
 "count": 3,
 "full": false
 },
-"Tortilla Chips Corn": {
-"fdc": "168116",
-"score": 0.875,
-"desc": "Snacks, tortilla chips, unsalted, white corn",
+"Habanero Peppers": {
+"fdc": "168576",
+"score": 0.56,
+"desc": "Peppers, jalapeno, raw",
+"count": 3,
+"full": false
+},
+"Red Beans": {
+"fdc": "173744",
+"score": 0.91,
+"desc": "Beans, kidney, red, mature seeds, raw",
 "count": 3,
 "full": true
 },
@@ -2008,33 +2309,33 @@
 "count": 3,
 "curated": true
 },
-"Balsamic Vinegar 6%": {
-"fdc": "172241",
-"score": 1.0,
-"desc": "Vinegar, balsamic",
-"count": 3,
-"full": true
-},
-"Quinoa": {
-"fdc": "168874",
-"score": 0.875,
-"desc": "Quinoa, uncooked",
-"count": 3,
-"full": true
-},
-"Unsalted Roasted Cashews": {
-"fdc": "170595",
-"score": 0.333,
-"desc": "Seeds, breadfruit seeds, roasted",
+"Beets Red Diced": {
+"fdc": "169145",
+"score": 0.685,
+"desc": "Beets, raw",
 "count": 3,
 "full": false
 },
-"Green Bell Pepper": {
-"fdc": "170427",
-"score": 1.0,
-"desc": "Peppers, sweet, green, raw",
+"Yam Diced 1/2\"": {
+"fdc": "170071",
+"score": 1.06,
+"desc": "Yam, raw",
 "count": 3,
-"curated": true
+"full": true
+},
+"Raisins Select": {
+"fdc": "168166",
+"score": 0.5,
+"desc": "Raisins, seeded",
+"count": 3,
+"full": false
+},
+"Beef Top Round Halal": {
+"fdc": "169534",
+"score": 0.893,
+"desc": "Beef, round, top round, separable lean and fat, trimmed to 1/8\" fat, prime, raw",
+"count": 3,
+"full": true
 },
 "Granny Smith Apple": {
 "fdc": "168203",
@@ -2071,13 +2372,6 @@
 "count": 3,
 "curated": true
 },
-"Watermelon": {
-"fdc": "167765",
-"score": 1.06,
-"desc": "Watermelon, raw",
-"count": 3,
-"full": true
-},
 "Coffee Rainforest Bold": {
 "fdc": "175224",
 "score": 0.333,
@@ -2085,17 +2379,52 @@
 "count": 3,
 "full": false
 },
-"Rice Sticky CRC": {
-"fdc": "169726",
-"score": 0.435,
-"desc": "Wild rice, raw",
+"Fries 3/16\" Julienne": {
+"fdc": "167672",
+"score": 0.833,
+"desc": "DENNY'S, french fries",
+"count": 3,
+"full": true
+},
+"Jasmine Rice Broken": {
+"fdc": "169753",
+"score": 1.0,
+"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+"count": 3,
+"curated": true
+},
+"Jackfruit": {
+"fdc": "174687",
+"score": 1.06,
+"desc": "Jackfruit, raw",
+"count": 3,
+"full": true
+},
+"Bacon Applewood Smoked": {
+"fdc": "171640",
+"score": 0.375,
+"desc": "Bacon, turkey, low sodium",
 "count": 3,
 "full": false
 },
-"Walnuts Pieces & Halves": {
-"fdc": "170186",
-"score": 0.333,
-"desc": "Nuts, walnuts, black, dried",
+"Croissant Butter": {
+"fdc": "173410",
+"score": 0.5,
+"desc": "Butter, salted",
+"count": 3,
+"full": false
+},
+"Pumpkin Seeds": {
+"fdc": "170556",
+"score": 0.833,
+"desc": "Seeds, pumpkin and squash seed kernels, dried",
+"count": 3,
+"full": true
+},
+"Orange Zest": {
+"fdc": "169103",
+"score": 0.56,
+"desc": "Orange peel, raw",
 "count": 3,
 "full": false
 },
@@ -2106,10 +2435,10 @@
 "count": 3,
 "full": true
 },
-"SP Ginger Ground": {
-"fdc": "169231",
-"score": 0.935,
-"desc": "Ginger root, raw",
+"Cotija Cheese": {
+"fdc": "170898",
+"score": 0.875,
+"desc": "Cheese, mexican, queso cotija",
 "count": 3,
 "full": true
 },
@@ -2127,26 +2456,12 @@
 "count": 3,
 "curated": true
 },
-"Fish Sauce": {
-"fdc": "174531",
-"score": 0.875,
-"desc": "Sauce, fish, ready-to-serve",
+"Raspberries": {
+"fdc": "167755",
+"score": 1.06,
+"desc": "Raspberries, raw",
 "count": 3,
 "full": true
-},
-"Edamame Shelled": {
-"fdc": "168410",
-"score": 0.5,
-"desc": "Edamame, frozen, unprepared",
-"count": 3,
-"full": false
-},
-"Orange Juice 5+1 Concentrate": {
-"fdc": "169098",
-"score": 1.0,
-"desc": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
-"count": 3,
-"curated": true
 },
 "Bacon": {
 "fdc": "171640",
@@ -2176,6 +2491,13 @@
 "count": 3,
 "full": false
 },
+"And Less Than 1% Of Spice": {
+"fdc": "171017",
+"score": 0.475,
+"desc": "Oil, sunflower, linoleic (less than 60%)",
+"count": 3,
+"full": false
+},
 "Defatted Soy Flour": {
 "fdc": "174275",
 "score": 1.0,
@@ -2189,48 +2511,6 @@
 "desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
 "count": 3,
 "curated": true
-},
-"White Tamari": {
-"fdc": "174277",
-"score": 1.0,
-"desc": "Soy sauce made from soy and wheat (shoyu)",
-"count": 3,
-"curated": true
-},
-"Dried Shiitake Mushroom": {
-"fdc": "169242",
-"score": 0.56,
-"desc": "Mushrooms, shiitake, raw",
-"count": 3,
-"full": false
-},
-"Dried Japanese Radish": {
-"fdc": "169941",
-"score": 0.56,
-"desc": "Persimmons, japanese, raw",
-"count": 3,
-"full": false
-},
-"Kelp": {
-"fdc": "168457",
-"score": 0.935,
-"desc": "Seaweed, kelp, raw",
-"count": 3,
-"full": true
-},
-"Brewed Rice Vinegar": {
-"fdc": "172237",
-"score": 1.0,
-"desc": "Vinegar, distilled",
-"count": 3,
-"curated": true
-},
-"Rice Wine Spirit": {
-"fdc": "169726",
-"score": 0.435,
-"desc": "Wild rice, raw",
-"count": 3,
-"full": false
 },
 "A Blend Of Vegetables": {
 "fdc": "170471",
@@ -2316,41 +2596,6 @@
 "count": 3,
 "full": false
 },
-"Organic Coconut Oil": {
-"fdc": "171412",
-"score": 0.75,
-"desc": "Oil, coconut",
-"count": 3,
-"full": false
-},
-"Potato And Corn Starch": {
-"fdc": "169698",
-"score": 1.0,
-"desc": "Cornstarch",
-"count": 3,
-"curated": true
-},
-"Potato Protein": {
-"fdc": "168446",
-"score": 0.52,
-"desc": "Potato flour",
-"count": 3,
-"full": false
-},
-"Organic Vegan Cane Sugar": {
-"fdc": "169655",
-"score": 1.0,
-"desc": "Sugars, granulated",
-"count": 3,
-"curated": true
-},
-"Organic Vegetable Glycerin": {
-"fdc": "169277",
-"score": 0.393,
-"desc": "Salsify, (vegetable oyster), raw",
-"count": 3,
-"full": false
-},
 "Soy Flour": {
 "fdc": "174273",
 "score": 0.935,
@@ -2393,6 +2638,13 @@
 "count": 3,
 "full": false
 },
+"Spice": {
+"fdc": "171332",
+"score": 0.812,
+"desc": "Spices, pumpkin pie spice",
+"count": 3,
+"full": true
+},
 "Prosciutto Di Parma Imported": {
 "fdc": "172617",
 "score": 0.372,
@@ -2400,26 +2652,12 @@
 "count": 2,
 "full": false
 },
-"Potato Mashed Dehydrated Instant": {
-"fdc": "169305",
-"score": 0.5,
-"desc": "Sweet potato, canned, mashed",
+"Chia Seeds": {
+"fdc": "170554",
+"score": 1.0,
+"desc": "Seeds, chia seeds, dried",
 "count": 2,
-"full": false
-},
-"Dinner Roll Easy Soft'r Mix": {
-"fdc": "167590",
-"score": 0.575,
-"desc": "Andrea's, Gluten Free Soft Dinner Roll",
-"count": 2,
-"full": false
-},
-"Chicken Base": {
-"fdc": "171116",
-"score": 0.685,
-"desc": "Chicken, ground, raw",
-"count": 2,
-"full": false
+"full": true
 },
 "Toasted Coconut": {
 "fdc": "170579",
@@ -2435,13 +2673,6 @@
 "count": 2,
 "curated": true
 },
-"Creamy Peanut Butter": {
-"fdc": "172471",
-"score": 0.9,
-"desc": "Peanut butter with omega-3, creamy",
-"count": 2,
-"full": true
-},
 "Fish Sauce Vegan": {
 "fdc": "174531",
 "score": 0.625,
@@ -2449,12 +2680,12 @@
 "count": 2,
 "full": false
 },
-"Oyster Sauce": {
-"fdc": "174529",
-"score": 0.875,
-"desc": "Sauce, oyster, ready-to-serve",
+"Chinese Five-Spice": {
+"fdc": "169404",
+"score": 0.435,
+"desc": "Broccoli, chinese, raw",
 "count": 2,
-"full": true
+"full": false
 },
 "Induur All-In-1 Sauce": {
 "fdc": "169124",
@@ -2470,12 +2701,26 @@
 "count": 2,
 "full": false
 },
-"Peas Frozen": {
-"fdc": "170419",
-"score": 0.935,
-"desc": "Peas, green, raw",
+"SP Cumin Seed": {
+"fdc": "170923",
+"score": 0.917,
+"desc": "Spices, cumin seed",
 "count": 2,
 "full": true
+},
+"Potato Diced 3/4\"": {
+"fdc": "168446",
+"score": 0.895,
+"desc": "Potato flour",
+"count": 2,
+"full": true
+},
+"Yeast Nutritional": {
+"fdc": "175043",
+"score": 1.0,
+"desc": "Leavening agents, yeast, baker's, active dry",
+"count": 2,
+"curated": true
 },
 "Egg Yolk With Sugar": {
 "fdc": "168832",
@@ -2505,19 +2750,12 @@
 "count": 2,
 "curated": true
 },
-"Lemons": {
-"fdc": "167746",
-"score": 0.893,
-"desc": "Lemons, raw, without peel",
+"Garam Masala": {
+"fdc": "171181",
+"score": 0.425,
+"desc": "SMART SOUP, Indian Bean Masala",
 "count": 2,
-"full": true
-},
-"Whole Yellow Mustard Seed": {
-"fdc": "170929",
-"score": 1.0,
-"desc": "Spices, mustard seed, ground",
-"count": 2,
-"curated": true
+"full": false
 },
 "citric acid": {
 "fdc": "171281",
@@ -2526,13 +2764,6 @@
 "count": 2,
 "full": false
 },
-"Fennel Seed": {
-"fdc": "171323",
-"score": 0.917,
-"desc": "Spices, fennel seed",
-"count": 2,
-"full": true
-},
 "Pumpkin Filling": {
 "fdc": "168448",
 "score": 0.685,
@@ -2540,24 +2771,10 @@
 "count": 2,
 "full": false
 },
-"Pecans Medium Pieces": {
-"fdc": "170182",
-"score": 0.5,
-"desc": "Nuts, pecans",
-"count": 2,
-"full": false
-},
 "Pesto Sauce": {
 "fdc": "171579",
 "score": 0.85,
 "desc": "Sauce, pesto, ready-to-serve, refrigerated",
-"count": 2,
-"full": true
-},
-"Broccoli Florets": {
-"fdc": "170379",
-"score": 1.06,
-"desc": "Broccoli, raw",
 "count": 2,
 "full": true
 },
@@ -2582,13 +2799,6 @@
 "count": 2,
 "full": true
 },
-"Leeks": {
-"fdc": "169246",
-"score": 0.852,
-"desc": "Leeks, (bulb and lower leaf-portion), raw",
-"count": 2,
-"full": true
-},
 "Louisiana Hot Sauce": {
 "fdc": "171186",
 "score": 0.625,
@@ -2596,24 +2806,10 @@
 "count": 2,
 "full": false
 },
-"Halal Chicken Breast Cutlet": {
-"fdc": "171052",
-"score": 1.0,
-"desc": "Chicken, broilers or fryers, meat only, raw",
-"count": 2,
-"curated": true
-},
-"Korean Red Pepper Flakes": {
-"fdc": "170932",
-"score": 0.5,
-"desc": "Spices, pepper, red or cayenne",
-"count": 2,
-"full": false
-},
-"Beef Fajita Halal": {
-"fdc": "168608",
-"score": 0.518,
-"desc": "Beef, grass-fed, ground, raw",
+"Panko Bread Crumbs": {
+"fdc": "172806",
+"score": 0.625,
+"desc": "Bread, crumbs, dry, grated, seasoned",
 "count": 2,
 "full": false
 },
@@ -2624,19 +2820,19 @@
 "count": 2,
 "curated": true
 },
-"3/4\" Diced Tri-Color Bell Pepper": {
-"fdc": "169394",
-"score": 0.372,
-"desc": "Pepper, banana, raw",
-"count": 2,
-"full": false
-},
 "Greek Yogurt": {
 "fdc": "170901",
 "score": 0.935,
 "desc": "Yogurt, Greek, strawberry, nonfat",
 "count": 2,
 "full": true
+},
+"Lemon Zest": {
+"fdc": "167747",
+"score": 0.56,
+"desc": "Lemon juice, raw",
+"count": 2,
+"full": false
 },
 "Farfalle Bowtie Pasta": {
 "fdc": "168927",
@@ -2645,17 +2841,38 @@
 "count": 2,
 "full": false
 },
-"Squash Butternut Diced 1/2\"": {
-"fdc": "169295",
-"score": 0.977,
-"desc": "Squash, winter, butternut, raw",
+"SP Salt Seasoned Lawry's": {
+"fdc": "173468",
+"score": 0.5,
+"desc": "Salt, table",
+"count": 2,
+"full": false
+},
+"Radicchio Red Chicory": {
+"fdc": "168564",
+"score": 0.56,
+"desc": "Radicchio, raw",
+"count": 2,
+"full": false
+},
+"Belgian Endive": {
+"fdc": "168412",
+"score": 0.685,
+"desc": "Endive, raw",
+"count": 2,
+"full": false
+},
+"Ricotta Cheese": {
+"fdc": "170851",
+"score": 0.917,
+"desc": "Cheese, ricotta, whole milk",
 "count": 2,
 "full": true
 },
-"Hamburger Bun Base Silky": {
-"fdc": "173318",
-"score": 0.411,
-"desc": "Fast foods, hamburger; single, regular patty; double decker bun with condiments and special sauce",
+"Parsley Flakes Dry": {
+"fdc": "170416",
+"score": 0.625,
+"desc": "Parsley, fresh",
 "count": 2,
 "full": false
 },
@@ -2673,12 +2890,26 @@
 "count": 2,
 "full": true
 },
-"Mushroom Portobello 3\"- 4\"": {
-"fdc": "169376",
-"score": 0.485,
-"desc": "Mushroom, white, exposed to ultraviolet light, raw",
+"Milk Whole 6 Gal": {
+"fdc": "171265",
+"score": 1.0,
+"desc": "Milk, whole, 3.25% milkfat, with added vitamin D",
 "count": 2,
-"full": false
+"curated": true
+},
+"Soy Sauce Mushroom": {
+"fdc": "174277",
+"score": 1.0,
+"desc": "Soy sauce made from soy and wheat (shoyu)",
+"count": 2,
+"curated": true
+},
+"Limes": {
+"fdc": "168155",
+"score": 1.06,
+"desc": "Limes, raw",
+"count": 2,
+"full": true
 },
 "Olives Kalamata Pitted": {
 "fdc": "168058",
@@ -2693,6 +2924,13 @@
 "desc": "Cabbage, red, raw",
 "count": 2,
 "full": true
+},
+"Beef Tri-Tip Halal": {
+"fdc": "172174",
+"score": 1.0,
+"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
+"count": 2,
+"curated": true
 },
 "Fresno Chili Peppers": {
 "fdc": "170106",
@@ -2715,19 +2953,33 @@
 "count": 2,
 "full": false
 },
-"Baby Spinach": {
-"fdc": "168462",
-"score": 0.685,
-"desc": "Spinach, raw",
+"Hot House Cucumber": {
+"fdc": "169225",
+"score": 0.56,
+"desc": "Cucumber, peeled, raw",
 "count": 2,
 "full": false
 },
-"Chopped Romaine Lettuce": {
-"fdc": "169247",
-"score": 1.0,
-"desc": "Lettuce, cos or romaine, raw",
+"Tomato Grape Red": {
+"fdc": "170051",
+"score": 0.571,
+"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
 "count": 2,
-"curated": true
+"full": false
+},
+"Frisee Lettuce": {
+"fdc": "168431",
+"score": 0.518,
+"desc": "Lettuce, red leaf, raw",
+"count": 2,
+"full": false
+},
+"Chili Sauce": {
+"fdc": "171595",
+"score": 0.833,
+"desc": "Sauce, tomato chili sauce, bottled, with salt",
+"count": 2,
+"full": true
 },
 "SP Cajun Spice": {
 "fdc": "171332",
@@ -2736,31 +2988,31 @@
 "count": 2,
 "full": false
 },
-"Corn Cut Frozen": {
-"fdc": "169998",
-"score": 1.0,
-"desc": "Corn, sweet, yellow, raw",
-"count": 2,
-"curated": true
-},
-"Red Food Coloring": {
-"fdc": "168201",
-"score": 0.602,
-"desc": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",
+"Melon Cantaloupe": {
+"fdc": "169092",
+"score": 0.56,
+"desc": "Melons, cantaloupe, raw",
 "count": 2,
 "full": false
+},
+"Plain Yogurt": {
+"fdc": "171284",
+"score": 0.917,
+"desc": "Yogurt, plain, whole milk",
+"count": 2,
+"full": true
+},
+"Squash Butternut": {
+"fdc": "169295",
+"score": 0.977,
+"desc": "Squash, winter, butternut, raw",
+"count": 2,
+"full": true
 },
 "Dried Shiitake Mushrooms": {
 "fdc": "169242",
 "score": 1.06,
 "desc": "Mushrooms, shiitake, raw",
-"count": 2,
-"full": true
-},
-"Fennel Fresh": {
-"fdc": "169385",
-"score": 0.935,
-"desc": "Fennel, bulb, raw",
 "count": 2,
 "full": true
 },
@@ -2785,19 +3037,40 @@
 "count": 2,
 "full": true
 },
+"Asian Vegetable Mix": {
+"fdc": "169777",
+"score": 0.542,
+"desc": "Spanish rice mix, dry mix, prepared (with canola/vegetable oil blend or diced tomatoes and margarine)",
+"count": 2,
+"full": false
+},
+"Skinless Boneless Chicken Thigh": {
+"fdc": "173627",
+"score": 1.0,
+"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+"count": 2,
+"curated": true
+},
+"White Rice Long Grain": {
+"fdc": "169753",
+"score": 1.0,
+"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+"count": 2,
+"curated": true
+},
+"Tomato Sauce": {
+"fdc": "170054",
+"score": 1.0,
+"desc": "Tomato products, canned, sauce",
+"count": 2,
+"curated": true
+},
 "Papaya Shredded": {
 "fdc": "169107",
 "score": 0.833,
 "desc": "Papaya nectar, canned",
 "count": 2,
 "full": true
-},
-"Achiote Paste": {
-"fdc": "170160",
-"score": 0.458,
-"desc": "Nuts, almond paste",
-"count": 2,
-"full": false
 },
 "Coriander Seed": {
 "fdc": "170922",
@@ -2827,6 +3100,27 @@
 "count": 2,
 "full": false
 },
+"Bean Sprouts": {
+"fdc": "169222",
+"score": 0.56,
+"desc": "Yardlong bean, raw",
+"count": 2,
+"full": false
+},
+"Beef Ribeye Sliced": {
+"fdc": "174699",
+"score": 0.855,
+"desc": "Beef, ribeye cap steak, boneless, separable lean only, trimmed to 0\" fat, choice, raw",
+"count": 2,
+"full": true
+},
+"Grain Bulgur Wheat": {
+"fdc": "168944",
+"score": 0.625,
+"desc": "Wheat flour, whole-grain, soft wheat",
+"count": 2,
+"full": false
+},
 "Squash Butternut Cubes 1'": {
 "fdc": "169295",
 "score": 0.977,
@@ -2834,19 +3128,12 @@
 "count": 2,
 "full": true
 },
-"Refried Beans": {
-"fdc": "172438",
+"Chicken Thigh 1/2\" x 1/2\" Halal": {
+"fdc": "173627",
 "score": 1.0,
-"desc": "Refried beans, canned, traditional style",
+"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
 "count": 2,
 "curated": true
-},
-"Red Beans": {
-"fdc": "173744",
-"score": 0.91,
-"desc": "Beans, kidney, red, mature seeds, raw",
-"count": 2,
-"full": true
 },
 "Lemonade Juice": {
 "fdc": "171878",
@@ -2862,13 +3149,6 @@
 "count": 2,
 "full": true
 },
-"Yam Diced 1/2\"": {
-"fdc": "170071",
-"score": 1.06,
-"desc": "Yam, raw",
-"count": 2,
-"full": true
-},
 "Dextrose Powder": {
 "fdc": "167806",
 "score": 0.52,
@@ -2876,12 +3156,26 @@
 "count": 2,
 "full": false
 },
-"Raisins Select": {
-"fdc": "168166",
-"score": 0.5,
-"desc": "Raisins, seeded",
+"Vegan Tempeh Traditional Organic": {
+"fdc": "174272",
+"score": 0.458,
+"desc": "Tempeh",
 "count": 2,
 "full": false
+},
+"Chipotle Peppers": {
+"fdc": "169396",
+"score": 1.0,
+"desc": "Peppers, ancho, dried",
+"count": 2,
+"curated": true
+},
+"Agar Agar": {
+"fdc": "169280",
+"score": 0.935,
+"desc": "Seaweed, agar, raw",
+"count": 2,
+"full": true
 },
 "Maple Syrup 100%": {
 "fdc": "170276",
@@ -2897,10 +3191,10 @@
 "count": 2,
 "full": true
 },
-"Tomato Roma": {
-"fdc": "170051",
+"Basmati Brown Rice": {
+"fdc": "169704",
 "score": 1.0,
-"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
 "count": 2,
 "curated": true
 },
@@ -2911,19 +3205,19 @@
 "count": 2,
 "full": false
 },
-"Vegetarian Base": {
-"fdc": "169068",
-"score": 0.52,
-"desc": "Vegetarian fillets",
+"Yellow Onion Julienne 3/16\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
 "count": 2,
-"full": false
+"curated": true
 },
-"Fries 3/16\" Julienne": {
-"fdc": "167672",
-"score": 0.833,
-"desc": "DENNY'S, french fries",
+"Tamarind Paste": {
+"fdc": "174277",
+"score": 1.0,
+"desc": "Soy sauce made from soy and wheat (shoyu)",
 "count": 2,
-"full": true
+"curated": true
 },
 "Shrimp White 71-90 P&D Tail Off": {
 "fdc": "168544",
@@ -2931,27 +3225,6 @@
 "desc": "Corn, sweet, white, frozen, kernels cut off cob, unprepared",
 "count": 2,
 "full": false
-},
-"Tomato Roasted Diced 3/4\"": {
-"fdc": "170051",
-"score": 1.0,
-"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
-"count": 2,
-"curated": true
-},
-"Miso Paste Red": {
-"fdc": "172442",
-"score": 0.52,
-"desc": "Miso",
-"count": 2,
-"full": false
-},
-"Tomato Sauce": {
-"fdc": "170054",
-"score": 1.0,
-"desc": "Tomato products, canned, sauce",
-"count": 2,
-"curated": true
 },
 "Canned Tomatillo Crushed": {
 "fdc": "170501",
@@ -2974,6 +3247,55 @@
 "count": 2,
 "full": false
 },
+"Pork Cushion Meat": {
+"fdc": "172246",
+"score": 0.625,
+"desc": "Babyfood, meat, pork, strained",
+"count": 2,
+"full": false
+},
+"Red Onion Sliced 1/8\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
+"count": 2,
+"curated": true
+},
+"Beef Tenderloin Strips": {
+"fdc": "169547",
+"score": 0.873,
+"desc": "Beef, tenderloin, separable lean and fat, trimmed to 1/8\" fat, prime, raw",
+"count": 2,
+"full": true
+},
+"Shortening": {
+"fdc": "173584",
+"score": 1.0,
+"desc": "Shortening, vegetable, household, composite",
+"count": 2,
+"curated": true
+},
+"Cereal Granola Crunchy Clusters": {
+"fdc": "173144",
+"score": 0.438,
+"desc": "Snacks, granola bar, KASHI GOLEAN, crunchy, mixed flavors",
+"count": 2,
+"full": false
+},
+"Corn Syrup Light": {
+"fdc": "169998",
+"score": 1.0,
+"desc": "Corn, sweet, yellow, raw",
+"count": 2,
+"curated": true
+},
+"Apricots Dried": {
+"fdc": "171697",
+"score": 1.06,
+"desc": "Apricots, raw",
+"count": 2,
+"full": true
+},
 "Ground Fennel Seed": {
 "fdc": "171323",
 "score": 0.917,
@@ -2981,54 +3303,12 @@
 "count": 2,
 "full": true
 },
-"Ground Cloves": {
-"fdc": "171321",
-"score": 0.875,
-"desc": "Spices, cloves, ground",
+"SP Ginger Ground": {
+"fdc": "169231",
+"score": 0.935,
+"desc": "Ginger root, raw",
 "count": 2,
 "full": true
-},
-"Croissant Butter": {
-"fdc": "173410",
-"score": 0.5,
-"desc": "Butter, salted",
-"count": 2,
-"full": false
-},
-"Beef Ribeye Sliced": {
-"fdc": "174699",
-"score": 0.855,
-"desc": "Beef, ribeye cap steak, boneless, separable lean only, trimmed to 0\" fat, choice, raw",
-"count": 2,
-"full": true
-},
-"Bean Sprouts": {
-"fdc": "169222",
-"score": 0.56,
-"desc": "Yardlong bean, raw",
-"count": 2,
-"full": false
-},
-"Carrot Sticks": {
-"fdc": "170500",
-"score": 0.5,
-"desc": "Carrot, dehydrated",
-"count": 2,
-"full": false
-},
-"Eggs Hard Cooked": {
-"fdc": "173424",
-"score": 0.625,
-"desc": "Egg, whole, cooked, hard-boiled",
-"count": 2,
-"full": false
-},
-"Bacon Applewood Smoked": {
-"fdc": "171640",
-"score": 0.375,
-"desc": "Bacon, turkey, low sodium",
-"count": 2,
-"full": false
 },
 "Salami Genoa": {
 "fdc": "172935",
@@ -3037,33 +3317,26 @@
 "count": 2,
 "full": false
 },
-"Dried Cranberries": {
-"fdc": "171722",
-"score": 1.06,
-"desc": "Cranberries, raw",
-"count": 2,
-"full": true
-},
-"Pumpkin Seeds": {
-"fdc": "170556",
-"score": 0.833,
-"desc": "Seeds, pumpkin and squash seed kernels, dried",
-"count": 2,
-"full": true
-},
-"Orange Zest": {
-"fdc": "169103",
-"score": 0.56,
-"desc": "Orange peel, raw",
+"Milk Chocolate Chips": {
+"fdc": "167587",
+"score": 0.667,
+"desc": "Candies, milk chocolate",
 "count": 2,
 "full": false
 },
-"Apple": {
-"fdc": "169909",
-"score": 0.893,
-"desc": "Mammy-apple, (mamey), raw",
+"Tortilla Corn 6\"": {
+"fdc": "175036",
+"score": 1.0,
+"desc": "Tortillas, ready-to-bake or -fry, corn",
 "count": 2,
-"full": true
+"curated": true
+},
+"Monterey Jack Cheese Shredded Feather": {
+"fdc": "170844",
+"score": 0.625,
+"desc": "Cheese, monterey",
+"count": 2,
+"full": false
 },
 "Gruyere Cheese King Cut": {
 "fdc": "171242",
@@ -3135,19 +3408,12 @@
 "count": 2,
 "full": false
 },
-"Beets Red Diced": {
-"fdc": "169145",
-"score": 0.685,
-"desc": "Beets, raw",
+"Sesame Seeds Black": {
+"fdc": "170150",
+"score": 0.75,
+"desc": "Seeds, sesame seeds, whole, dried",
 "count": 2,
 "full": false
-},
-"Beets Diced Canned": {
-"fdc": "169966",
-"score": 0.917,
-"desc": "Beets, canned, drained solids",
-"count": 2,
-"full": true
 },
 "Seaweed Salad": {
 "fdc": "168456",
@@ -3156,12 +3422,12 @@
 "count": 2,
 "full": false
 },
-"Jasmine Rice Broken": {
-"fdc": "169753",
-"score": 1.0,
-"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+"Sugar Med Brown Golden": {
+"fdc": "170675",
+"score": 0.5,
+"desc": "Sweeteners, sugar substitute, granulated, brown",
 "count": 2,
-"curated": true
+"full": false
 },
 "Mesclun Lettuce Mix": {
 "fdc": "168431",
@@ -3170,12 +3436,12 @@
 "count": 2,
 "full": false
 },
-"Gluten-Free Tamari Soy Sauce": {
-"fdc": "174277",
-"score": 1.0,
-"desc": "Soy sauce made from soy and wheat (shoyu)",
+"Blackberries": {
+"fdc": "173946",
+"score": 1.06,
+"desc": "Blackberries, raw",
 "count": 2,
-"curated": true
+"full": true
 },
 "Peach Cobbler": {
 "fdc": "171375",
@@ -3190,6 +3456,13 @@
 "desc": "Salad dressing, ranch dressing, regular",
 "count": 2,
 "curated": true
+},
+"Mexican Rice": {
+"fdc": "167665",
+"score": 0.875,
+"desc": "Restaurant, Mexican, spanish rice",
+"count": 2,
+"full": true
 },
 "Garlicky Green Beans": {
 "fdc": "169961",
@@ -3226,13 +3499,6 @@
 "count": 2,
 "full": false
 },
-"Vegetable Tempura": {
-"fdc": "169277",
-"score": 0.518,
-"desc": "Salsify, (vegetable oyster), raw",
-"count": 2,
-"full": false
-},
 "Herbed Rice Pilaf": {
 "fdc": "168951",
 "score": 0.571,
@@ -3254,13 +3520,6 @@
 "count": 2,
 "full": true
 },
-"Quinoa Pilaf": {
-"fdc": "168874",
-"score": 0.5,
-"desc": "Quinoa, uncooked",
-"count": 2,
-"full": false
-},
 "Chicken Caesar Salad": {
 "fdc": "169055",
 "score": 0.625,
@@ -3272,6 +3531,27 @@
 "fdc": "168104",
 "score": 0.5,
 "desc": "Frozen yogurts, chocolate",
+"count": 2,
+"full": false
+},
+"Louie Shrimp & Avocado Salad": {
+"fdc": "175179",
+"score": 0.372,
+"desc": "Crustaceans, shrimp, raw",
+"count": 2,
+"full": false
+},
+"Spiced Apple Caramel Parfait": {
+"fdc": "169909",
+"score": 0.331,
+"desc": "Mammy-apple, (mamey), raw",
+"count": 2,
+"full": false
+},
+"Blueberry Strudel Parfait": {
+"fdc": "175032",
+"score": 0.375,
+"desc": "Strudel, apple",
 "count": 2,
 "full": false
 },
@@ -3310,12 +3590,12 @@
 "count": 2,
 "full": false
 },
-"Espinacas con Garbanzos": {
-"fdc": "173757",
-"score": 1.0,
-"desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+"Pumpkin Muffin": {
+"fdc": "168448",
+"score": 0.685,
+"desc": "Pumpkin, raw",
 "count": 2,
-"curated": true
+"full": false
 },
 "Avocado BLT Sandwich": {
 "fdc": "171706",
@@ -3366,17 +3646,38 @@
 "count": 2,
 "full": false
 },
-"Spicy Soy Garlic Edamame": {
-"fdc": "169230",
-"score": 0.497,
-"desc": "Garlic, raw",
-"count": 2,
-"full": false
-},
 "Scrambled Eggs": {
 "fdc": "169904",
 "score": 0.917,
 "desc": "Eggs, scrambled, frozen mixture",
+"count": 2,
+"full": true
+},
+"Chow Mein Noodles": {
+"fdc": "168905",
+"score": 0.938,
+"desc": "Noodles, chinese, chow mein",
+"count": 2,
+"full": true
+},
+"Young Chow Vegetable Fried Rice": {
+"fdc": "167668",
+"score": 0.383,
+"desc": "Restaurant, Chinese, fried rice, without meat",
+"count": 2,
+"full": false
+},
+"Vegetable Potstickers": {
+"fdc": "169277",
+"score": 0.518,
+"desc": "Salsify, (vegetable oyster), raw",
+"count": 2,
+"full": false
+},
+"Chinese Broccoli": {
+"fdc": "169404",
+"score": 1.06,
+"desc": "Broccoli, chinese, raw",
 "count": 2,
 "full": true
 },
@@ -3408,6 +3709,27 @@
 "count": 2,
 "full": true
 },
+"Pepper Steak Salad": {
+"fdc": "169394",
+"score": 0.435,
+"desc": "Pepper, banana, raw",
+"count": 2,
+"full": false
+},
+"Caprese Sandwich": {
+"fdc": "172226",
+"score": 0.478,
+"desc": "Ice cream sandwich",
+"count": 2,
+"full": false
+},
+"Chipotle Turkey Club Sandwich": {
+"fdc": "169396",
+"score": 1.0,
+"desc": "Peppers, ancho, dried",
+"count": 2,
+"curated": true
+},
 "Pineapple": {
 "fdc": "168193",
 "score": 0.893,
@@ -3436,19 +3758,19 @@
 "count": 2,
 "full": false
 },
-"Sliced Tomatoes": {
-"fdc": "170096",
-"score": 0.935,
-"desc": "Tomatoes, yellow, raw",
-"count": 2,
-"full": true
-},
 "Cinnamon Raisin Bagel": {
 "fdc": "172664",
 "score": 0.667,
 "desc": "Bagels, cinnamon-raisin",
 "count": 2,
 "full": false
+},
+"Sliced Tomatoes": {
+"fdc": "170096",
+"score": 0.935,
+"desc": "Tomatoes, yellow, raw",
+"count": 2,
+"full": true
 },
 "Salad Bar Selection": {
 "fdc": "173477",
@@ -3499,19 +3821,40 @@
 "count": 2,
 "full": false
 },
-"Strawberries": {
-"fdc": "167762",
-"score": 1.06,
-"desc": "Strawberries, raw",
+"Organic Coconut Oil": {
+"fdc": "171412",
+"score": 0.75,
+"desc": "Oil, coconut",
 "count": 2,
-"full": true
+"full": false
 },
-"Spice": {
-"fdc": "171332",
-"score": 0.812,
-"desc": "Spices, pumpkin pie spice",
+"Potato And Corn Starch": {
+"fdc": "169698",
+"score": 1.0,
+"desc": "Cornstarch",
 "count": 2,
-"full": true
+"curated": true
+},
+"Potato Protein": {
+"fdc": "168446",
+"score": 0.52,
+"desc": "Potato flour",
+"count": 2,
+"full": false
+},
+"Organic Vegan Cane Sugar": {
+"fdc": "169655",
+"score": 1.0,
+"desc": "Sugars, granulated",
+"count": 2,
+"curated": true
+},
+"Organic Vegetable Glycerin": {
+"fdc": "169277",
+"score": 0.393,
+"desc": "Salsify, (vegetable oyster), raw",
+"count": 2,
+"full": false
 },
 "Mung Bean Protein Isolate": {
 "fdc": "174276",
@@ -3604,11 +3947,25 @@
 "count": 2,
 "full": true
 },
-"Chia Seeds": {
-"fdc": "170554",
+"Brown Rice Protein": {
+"fdc": "169704",
 "score": 1.0,
-"desc": "Seeds, chia seeds, dried",
-"count": 1,
+"desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+"count": 2,
+"curated": true
+},
+"Potassium Salt": {
+"fdc": "173468",
+"score": 0.625,
+"desc": "Salt, table",
+"count": 2,
+"full": false
+},
+"Vinegar": {
+"fdc": "172237",
+"score": 0.875,
+"desc": "Vinegar, distilled",
+"count": 2,
 "full": true
 },
 "Whipped Topping Non-Dairy": {
@@ -3639,26 +3996,12 @@
 "count": 1,
 "full": true
 },
-"Hoisin Sauce": {
-"fdc": "172886",
-"score": 0.875,
-"desc": "Sauce, hoisin, ready-to-serve",
-"count": 1,
-"full": true
-},
 "Chicken Soup Stock": {
 "fdc": "172884",
 "score": 0.9,
 "desc": "Soup, stock, chicken, home-prepared",
 "count": 1,
 "full": true
-},
-"Chinese Five-Spice": {
-"fdc": "169404",
-"score": 0.435,
-"desc": "Broccoli, chinese, raw",
-"count": 1,
-"full": false
 },
 "Cold Noodle Soup Base": {
 "fdc": "171571",
@@ -3744,12 +4087,26 @@
 "count": 1,
 "full": true
 },
+"Peas Frozen": {
+"fdc": "170419",
+"score": 0.935,
+"desc": "Peas, green, raw",
+"count": 1,
+"full": true
+},
 "Capicola Ham": {
 "fdc": "173865",
 "score": 0.625,
 "desc": "Ham, minced",
 "count": 1,
 "full": false
+},
+"Whole Yellow Mustard Seed": {
+"fdc": "170929",
+"score": 1.0,
+"desc": "Spices, mustard seed, ground",
+"count": 1,
+"curated": true
 },
 "Pork": {
 "fdc": "167902",
@@ -3877,33 +4234,33 @@
 "count": 1,
 "full": false
 },
-"Smoked Gouda Cheese Shredded": {
-"fdc": "171241",
-"score": 0.75,
-"desc": "Cheese, gouda",
-"count": 1,
-"full": false
-},
-"Vegan Chick'n Strips": {
-"fdc": "170303",
-"score": 0.5,
-"desc": "CHICK-FIL-A, Chick-n-Strips",
-"count": 1,
-"full": false
-},
-"Red Onion Julienne 3/16\"": {
-"fdc": "170000",
+"Halal Chicken Breast Cutlet": {
+"fdc": "171052",
 "score": 1.0,
-"desc": "Onions, raw",
+"desc": "Chicken, broilers or fryers, meat only, raw",
 "count": 1,
 "curated": true
 },
-"Jalapeno Juice": {
-"fdc": "167747",
-"score": 0.56,
-"desc": "Lemon juice, raw",
+"Korean Red Pepper Flakes": {
+"fdc": "170932",
+"score": 0.5,
+"desc": "Spices, pepper, red or cayenne",
 "count": 1,
 "full": false
+},
+"Beef Flap": {
+"fdc": "172174",
+"score": 1.0,
+"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
+"count": 1,
+"curated": true
+},
+"Chicken Thigh Diced 1/2\"": {
+"fdc": "173627",
+"score": 1.0,
+"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+"count": 1,
+"curated": true
 },
 "Canadian Bacon": {
 "fdc": "167869",
@@ -3911,20 +4268,6 @@
 "desc": "Canadian bacon, unprepared",
 "count": 1,
 "full": true
-},
-"Radicchio Red Chicory": {
-"fdc": "168564",
-"score": 0.56,
-"desc": "Radicchio, raw",
-"count": 1,
-"full": false
-},
-"Belgian Endive": {
-"fdc": "168412",
-"score": 0.685,
-"desc": "Endive, raw",
-"count": 1,
-"full": false
 },
 "to retain moisture": {
 "fdc": "175130",
@@ -3953,6 +4296,13 @@
 "desc": "Beets, raw",
 "count": 1,
 "full": false
+},
+"Powdered Sugar 1# Box": {
+"fdc": "169656",
+"score": 1.0,
+"desc": "Sugars, powdered",
+"count": 1,
+"curated": true
 },
 "1/2\" Diced Red Bell Pepper": {
 "fdc": "170108",
@@ -4010,12 +4360,19 @@
 "count": 1,
 "curated": true
 },
-"Beef Tri-Tip Halal": {
-"fdc": "172174",
-"score": 1.0,
-"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
+"Tuna Fresh Ground": {
+"fdc": "173706",
+"score": 0.893,
+"desc": "Fish, tuna, fresh, bluefin, raw",
 "count": 1,
-"curated": true
+"full": true
+},
+"Imitation Crabmeat": {
+"fdc": "167730",
+"score": 0.438,
+"desc": "Milk, imitation, non-soy",
+"count": 1,
+"full": false
 },
 "Vanilla Bean Paste": {
 "fdc": "169222",
@@ -4024,12 +4381,26 @@
 "count": 1,
 "full": false
 },
+"Fennel Seed": {
+"fdc": "171323",
+"score": 0.917,
+"desc": "Spices, fennel seed",
+"count": 1,
+"full": true
+},
 "Chickpea Flour": {
 "fdc": "173757",
 "score": 1.0,
 "desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
 "count": 1,
 "curated": true
+},
+"Shaoxing Rice Wine": {
+"fdc": "169726",
+"score": 0.435,
+"desc": "Wild rice, raw",
+"count": 1,
+"full": false
 },
 "Salmon Portion Atlantic": {
 "fdc": "173686",
@@ -4038,33 +4409,40 @@
 "count": 1,
 "full": false
 },
-"Hot House Cucumber": {
-"fdc": "169225",
+"Shrimp Bay": {
+"fdc": "175179",
 "score": 0.56,
-"desc": "Cucumber, peeled, raw",
+"desc": "Crustaceans, shrimp, raw",
 "count": 1,
 "full": false
 },
-"Tomato Grape Red": {
-"fdc": "170051",
-"score": 0.571,
-"desc": "Tomatoes, red, ripe, canned, packed in tomato juice",
+"Everything Flatbread Cracker": {
+"fdc": "172750",
+"score": 0.375,
+"desc": "Cracker, meal",
 "count": 1,
 "full": false
 },
-"Frisee Lettuce": {
-"fdc": "168431",
-"score": 0.518,
-"desc": "Lettuce, red leaf, raw",
+"Red Grapes Emperor": {
+"fdc": "174683",
+"score": 0.623,
+"desc": "Grapes, red or green (European type, such as Thompson seedless), raw",
 "count": 1,
 "full": false
 },
-"Beef Pastrami": {
-"fdc": "170204",
-"score": 0.917,
-"desc": "Beef, cured, pastrami",
+"Seedless Green Grapes": {
+"fdc": "174683",
+"score": 0.904,
+"desc": "Grapes, red or green (European type, such as Thompson seedless), raw",
 "count": 1,
 "full": true
+},
+"Caramel Sauce Topping": {
+"fdc": "171610",
+"score": 0.375,
+"desc": "Sauce, worcestershire",
+"count": 1,
+"full": false
 },
 "Legume Green Lentils": {
 "fdc": "172420",
@@ -4077,13 +4455,6 @@
 "fdc": "171334",
 "score": 0.85,
 "desc": "Babyfood, vegetables, corn, creamed, junior",
-"count": 1,
-"full": true
-},
-"Squash Butternut": {
-"fdc": "169295",
-"score": 0.977,
-"desc": "Squash, winter, butternut, raw",
 "count": 1,
 "full": true
 },
@@ -4157,6 +4528,34 @@
 "count": 1,
 "full": false
 },
+"Battered Chicken Thigh for Stir Fry": {
+"fdc": "173627",
+"score": 1.0,
+"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+"count": 1,
+"curated": true
+},
+"Mushroom Sliced 1/2\"": {
+"fdc": "169376",
+"score": 0.86,
+"desc": "Mushroom, white, exposed to ultraviolet light, raw",
+"count": 1,
+"full": true
+},
+"White Rice Calrose": {
+"fdc": "169753",
+"score": 1.0,
+"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+"count": 1,
+"curated": true
+},
+"Impossible Meat/Beyond": {
+"fdc": "174268",
+"score": 0.395,
+"desc": "Meat extender",
+"count": 1,
+"full": false
+},
 "Oil Chili Chinese": {
 "fdc": "169404",
 "score": 0.435,
@@ -4177,6 +4576,62 @@
 "desc": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, raw",
 "count": 1,
 "full": true
+},
+"Rice Noodle": {
+"fdc": "169726",
+"score": 0.56,
+"desc": "Wild rice, raw",
+"count": 1,
+"full": false
+},
+"Baby Bok Choy": {
+"fdc": "170390",
+"score": 1.0,
+"desc": "Cabbage, chinese (pak-choi), raw",
+"count": 1,
+"curated": true
+},
+"Cabbage Napa": {
+"fdc": "168572",
+"score": 0.917,
+"desc": "Cabbage, napa, cooked",
+"count": 1,
+"full": true
+},
+"Baked Tofu": {
+"fdc": "167722",
+"score": 0.52,
+"desc": "Tofu yogurt",
+"count": 1,
+"full": false
+},
+"Rock Sugar": {
+"fdc": "168175",
+"score": 0.518,
+"desc": "Sugar-apples, (sweetsop), raw",
+"count": 1,
+"full": false
+},
+"Seasoning Pho Vegetable": {
+"fdc": "169277",
+"score": 0.393,
+"desc": "Salsify, (vegetable oyster), raw",
+"count": 1,
+"full": false
+},
+"Seasoning Pho Beef": {
+"fdc": "168608",
+"score": 0.393,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 1,
+"full": false
+},
+"Herb Basil Thai Fresh": {
+"fdc": "172232",
+"score": 0.5,
+"desc": "Basil, fresh",
+"count": 1,
+"full": false
 },
 "Rhubarb Frozen IQF": {
 "fdc": "167758",
@@ -4199,10 +4654,10 @@
 "count": 1,
 "full": true
 },
-"Habanero Peppers": {
-"fdc": "168576",
+"Squash Chayote": {
+"fdc": "170402",
 "score": 0.56,
-"desc": "Peppers, jalapeno, raw",
+"desc": "Chayote, fruit, raw",
 "count": 1,
 "full": false
 },
@@ -4234,17 +4689,17 @@
 "count": 1,
 "curated": true
 },
-"Cheese Sauce": {
-"fdc": "171584",
-"score": 0.917,
-"desc": "Sauce, cheese sauce mix, dry",
+"Beef Chuck Roll": {
+"fdc": "173075",
+"score": 0.885,
+"desc": "Beef, New Zealand, imported, chuck eye roll, separable lean only, raw",
 "count": 1,
 "full": true
 },
-"Monterey Jack Cheese Shredded Feather": {
-"fdc": "170844",
-"score": 0.625,
-"desc": "Cheese, monterey",
+"Jalapeno Pepper Can": {
+"fdc": "168576",
+"score": 0.435,
+"desc": "Peppers, jalapeno, raw",
 "count": 1,
 "full": false
 },
@@ -4318,13 +4773,6 @@
 "count": 1,
 "full": false
 },
-"Basmati Brown Rice": {
-"fdc": "169704",
-"score": 1.0,
-"desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
-"count": 1,
-"curated": true
-},
 "Whole Wheat Penne Rigate Pasta": {
 "fdc": "168915",
 "score": 0.458,
@@ -4338,13 +4786,6 @@
 "desc": "Squash, winter, spaghetti, raw",
 "count": 1,
 "full": true
-},
-"Vegan Tempeh Traditional Organic": {
-"fdc": "174272",
-"score": 0.458,
-"desc": "Tempeh",
-"count": 1,
-"full": false
 },
 "Diced Roasted Almond": {
 "fdc": "171031",
@@ -4388,6 +4829,13 @@
 "count": 1,
 "full": false
 },
+"Mango IQF Large": {
+"fdc": "169091",
+"score": 0.875,
+"desc": "Mango, dried, sweetened",
+"count": 1,
+"full": true
+},
 "Green Garbanzo Beans": {
 "fdc": "173757",
 "score": 1.0,
@@ -4402,26 +4850,12 @@
 "count": 1,
 "full": true
 },
-"Yeast Nutritional": {
-"fdc": "175043",
-"score": 1.0,
-"desc": "Leavening agents, yeast, baker's, active dry",
-"count": 1,
-"curated": true
-},
 "SP Pickling Spices": {
 "fdc": "170918",
 "score": 0.518,
 "desc": "Spices, caraway seed",
 "count": 1,
 "full": false
-},
-"De Arbol Chile Pods": {
-"fdc": "169396",
-"score": 1.0,
-"desc": "Peppers, ancho, dried",
-"count": 1,
-"curated": true
 },
 "Orecchiette Pasta": {
 "fdc": "168927",
@@ -4436,13 +4870,6 @@
 "desc": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
 "count": 1,
 "full": true
-},
-"Melon Cantaloupe": {
-"fdc": "169092",
-"score": 0.56,
-"desc": "Melons, cantaloupe, raw",
-"count": 1,
-"full": false
 },
 "Honeydew Melon": {
 "fdc": "169640",
@@ -4528,13 +4955,6 @@
 "count": 1,
 "full": true
 },
-"Grain Bulgur Wheat": {
-"fdc": "168944",
-"score": 0.625,
-"desc": "Wheat flour, whole-grain, soft wheat",
-"count": 1,
-"full": false
-},
 "SP Chili Powder Dark": {
 "fdc": "171319",
 "score": 0.667,
@@ -4562,20 +4982,6 @@
 "desc": "Celery, raw",
 "count": 1,
 "full": true
-},
-"White Rice Calrose": {
-"fdc": "169753",
-"score": 1.0,
-"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
-"count": 1,
-"curated": true
-},
-"White Onion Sliced 1/2\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 1,
-"curated": true
 },
 "Quick Oats": {
 "fdc": "172989",
@@ -4612,27 +5018,6 @@
 "count": 1,
 "full": false
 },
-"Milk Chocolate Chips": {
-"fdc": "167587",
-"score": 0.667,
-"desc": "Candies, milk chocolate",
-"count": 1,
-"full": false
-},
-"Chili Sauce": {
-"fdc": "171595",
-"score": 0.833,
-"desc": "Sauce, tomato chili sauce, bottled, with salt",
-"count": 1,
-"full": true
-},
-"Blueberry Wild IQF": {
-"fdc": "169726",
-"score": 0.56,
-"desc": "Wild rice, raw",
-"count": 1,
-"full": false
-},
 "Olives Manzanilla Pitted": {
 "fdc": "168058",
 "score": 0.372,
@@ -4647,40 +5032,12 @@
 "count": 1,
 "curated": true
 },
-"Beef Tenderloin Strips": {
-"fdc": "169547",
-"score": 0.873,
-"desc": "Beef, tenderloin, separable lean and fat, trimmed to 1/8\" fat, prime, raw",
-"count": 1,
-"full": true
-},
 "Tomato Sun Dried Julienne": {
 "fdc": "170461",
 "score": 0.52,
 "desc": "Tomato powder",
 "count": 1,
 "full": false
-},
-"Cereal Granola Crunchy Clusters": {
-"fdc": "173144",
-"score": 0.438,
-"desc": "Snacks, granola bar, KASHI GOLEAN, crunchy, mixed flavors",
-"count": 1,
-"full": false
-},
-"Corn Syrup Light": {
-"fdc": "169998",
-"score": 1.0,
-"desc": "Corn, sweet, yellow, raw",
-"count": 1,
-"curated": true
-},
-"Apricots Dried": {
-"fdc": "171697",
-"score": 1.06,
-"desc": "Apricots, raw",
-"count": 1,
-"full": true
 },
 "Ground Thyme": {
 "fdc": "173470",
@@ -4829,20 +5186,6 @@
 "count": 1,
 "full": false
 },
-"SP Herbs De Provence": {
-"fdc": "170057",
-"score": 0.406,
-"desc": "Tomato products, canned, sauce, with herbs and cheese",
-"count": 1,
-"full": false
-},
-"Pork Cushion Meat": {
-"fdc": "172246",
-"score": 0.625,
-"desc": "Babyfood, meat, pork, strained",
-"count": 1,
-"full": false
-},
 "Pork Belly Skin On": {
 "fdc": "167812",
 "score": 0.81,
@@ -4863,20 +5206,6 @@
 "desc": "Cheese, Mexican blend",
 "count": 1,
 "full": true
-},
-"Red Onion Rings Sliced 1/8\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 1,
-"curated": true
-},
-"Yellow Onion Julienne 3/16\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 1,
-"curated": true
 },
 "Coffee Cold Brew": {
 "fdc": "175224",
@@ -4899,47 +5228,19 @@
 "count": 1,
 "curated": true
 },
-"Soy&nbsp;Sauce": {
-"fdc": "174278",
-"score": 0.62,
-"desc": "Soy sauce made from soy (tamari)",
+"Chicken 8 Cut": {
+"fdc": "171116",
+"score": 1.06,
+"desc": "Chicken, ground, raw",
 "count": 1,
-"full": false
+"full": true
 },
-"Yeast Extract}": {
-"fdc": "175043",
-"score": 1.0,
-"desc": "Leavening agents, yeast, baker's, active dry",
+"Wild Rice": {
+"fdc": "169726",
+"score": 1.06,
+"desc": "Wild rice, raw",
 "count": 1,
-"curated": true
-},
-"Sodium Phosphates": {
-"fdc": "168118",
-"score": 0.458,
-"desc": "Beef, bologna, reduced sodium",
-"count": 1,
-"full": false
-},
-"Sweet Cooking Rice Wine": {
-"fdc": "169070",
-"score": 0.5,
-"desc": "Alcoholic beverage, wine, cooking",
-"count": 1,
-"full": false
-},
-"Ginger Puree": {
-"fdc": "169231",
-"score": 0.56,
-"desc": "Ginger root, raw",
-"count": 1,
-"full": false
-},
-"Dehydrated Soy Sauce": {
-"fdc": "174277",
-"score": 1.0,
-"desc": "Soy sauce made from soy and wheat (shoyu)",
-"count": 1,
-"curated": true
+"full": true
 },
 "Breaded Vegan Chicken Tenders": {
 "fdc": "173346",
@@ -4954,20 +5255,6 @@
 "desc": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
 "count": 1,
 "curated": true
-},
-"Ricotta Cheese": {
-"fdc": "170851",
-"score": 0.917,
-"desc": "Cheese, ricotta, whole milk",
-"count": 1,
-"full": true
-},
-"Parsley Flakes Dry": {
-"fdc": "170416",
-"score": 0.625,
-"desc": "Parsley, fresh",
-"count": 1,
-"full": false
 },
 "Yeast Extract": {
 "fdc": "175043",
@@ -5011,10 +5298,10 @@
 "count": 1,
 "full": false
 },
-"Tuna Cubes Poke": {
-"fdc": "170432",
-"score": 0.518,
-"desc": "Pokeberry shoots, (poke), raw",
+"Champagne Vinegar": {
+"fdc": "172237",
+"score": 0.5,
+"desc": "Vinegar, distilled",
 "count": 1,
 "full": false
 },
@@ -5024,13 +5311,6 @@
 "desc": "Cabbage, kimchi",
 "count": 1,
 "full": false
-},
-"White Rice Long Grain": {
-"fdc": "169753",
-"score": 1.0,
-"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
-"count": 1,
-"curated": true
 },
 "Thai Black Soy Sauce": {
 "fdc": "174277",
@@ -5046,10 +5326,31 @@
 "count": 1,
 "full": false
 },
+"Tri Color Quinoa": {
+"fdc": "168874",
+"score": 0.375,
+"desc": "Quinoa, uncooked",
+"count": 1,
+"full": false
+},
+"Dinner Roll Easy Soft'r Mix": {
+"fdc": "167590",
+"score": 0.575,
+"desc": "Andrea's, Gluten Free Soft Dinner Roll",
+"count": 1,
+"full": false
+},
 "Yellow Curry Paste": {
 "fdc": "169130",
 "score": 0.435,
 "desc": "Plantains, yellow, raw",
+"count": 1,
+"full": false
+},
+"Potato Mashed Dehydrated Instant": {
+"fdc": "169305",
+"score": 0.5,
+"desc": "Sweet potato, canned, mashed",
 "count": 1,
 "full": false
 },
@@ -5060,17 +5361,17 @@
 "count": 1,
 "full": false
 },
-"Thai Chili Pepper Red": {
-"fdc": "170106",
-"score": 0.56,
-"desc": "Peppers, hot chili, red, raw",
-"count": 1,
-"full": false
-},
 "Brussel Sprouts Shredded": {
 "fdc": "170383",
 "score": 0.56,
 "desc": "Brussels sprouts, raw",
+"count": 1,
+"full": false
+},
+"Edamame Shelled": {
+"fdc": "168410",
+"score": 0.5,
+"desc": "Edamame, frozen, unprepared",
 "count": 1,
 "full": false
 },
@@ -5081,12 +5382,26 @@
 "count": 1,
 "full": false
 },
+"Beets Diced Canned": {
+"fdc": "169966",
+"score": 0.917,
+"desc": "Beets, canned, drained solids",
+"count": 1,
+"full": true
+},
 "Mushroom Sliced 3/16\"": {
 "fdc": "169376",
 "score": 0.86,
 "desc": "Mushroom, white, exposed to ultraviolet light, raw",
 "count": 1,
 "full": true
+},
+"Pork Link 1oz Collagen Casing Raw Frozen Sausage": {
+"fdc": "173859",
+"score": 0.698,
+"desc": "Sausage, pork, chorizo, link or ground, raw",
+"count": 1,
+"full": false
 },
 "Grain Brown Rice": {
 "fdc": "169704",
@@ -5102,6 +5417,20 @@
 "count": 1,
 "full": false
 },
+"Vitamin B1": {
+"fdc": "170876",
+"score": 0.812,
+"desc": "Milk, dry, whole, with added vitamin D",
+"count": 1,
+"full": true
+},
+"Vitamin B2": {
+"fdc": "170876",
+"score": 0.812,
+"desc": "Milk, dry, whole, with added vitamin D",
+"count": 1,
+"full": true
+},
 "Orange Oil Baking": {
 "fdc": "172369",
 "score": 0.542,
@@ -5115,13 +5444,6 @@
 "desc": "Tomato powder",
 "count": 1,
 "full": false
-},
-"Beef Top Round Halal": {
-"fdc": "169534",
-"score": 0.893,
-"desc": "Beef, round, top round, separable lean and fat, trimmed to 1/8\" fat, prime, raw",
-"count": 1,
-"full": true
 },
 "Vegan Mayonnaise": {
 "fdc": "171009",
@@ -5165,9 +5487,9 @@
 "count": 1,
 "full": false
 },
-"Baja Fish Sandwich": {
+"Nashville Hot Fish Sandwich": {
 "fdc": "170330",
-"score": 0.6,
+"score": 0.475,
 "desc": "BURGER KING, Premium Fish Sandwich",
 "count": 1,
 "full": false
@@ -5207,10 +5529,24 @@
 "count": 1,
 "full": false
 },
-"Lebanese Rice Pudding": {
-"fdc": "168063",
-"score": 0.571,
-"desc": "Restaurant, Latino, arroz con leche (rice pudding)",
+"Turkey, Sausage, & Egg English Muffin Sandwich": {
+"fdc": "172034",
+"score": 0.611,
+"desc": "Fast foods, english muffin, with egg, cheese, and sausage",
+"count": 1,
+"full": false
+},
+"Breakfast Ham, Cheese, & Egg Croissant": {
+"fdc": "173270",
+"score": 0.725,
+"desc": "Fast foods, croissant, with egg, cheese, and ham",
+"count": 1,
+"full": false
+},
+"Strawberry Iced Mocha Coffee": {
+"fdc": "174119",
+"score": 0.656,
+"desc": "Beverages, coffee, ready to drink, iced, mocha, milk based",
 "count": 1,
 "full": false
 },
@@ -5305,6 +5641,20 @@
 "count": 1,
 "full": false
 },
+"Breakfast Skillet Bowl": {
+"fdc": "168278",
+"score": 0.372,
+"desc": "Pork, cured, breakfast strips, raw or unheated",
+"count": 1,
+"full": false
+},
+"Vegetarian Breakfast Skillet": {
+"fdc": "169068",
+"score": 0.395,
+"desc": "Vegetarian fillets",
+"count": 1,
+"full": false
+},
 "Coconut Tapioca w/ Pineapple Lychee": {
 "fdc": "168847",
 "score": 0.475,
@@ -5333,12 +5683,33 @@
 "count": 1,
 "full": false
 },
-"Glazed Salmon": {
-"fdc": "173688",
-"score": 0.518,
-"desc": "Fish, salmon, chinook, raw",
+"Chicken Vegetable Dumplings": {
+"fdc": "171149",
+"score": 0.6,
+"desc": "Soup, chicken vegetable, canned, condensed",
 "count": 1,
 "full": false
+},
+"Vegetable Dumplings": {
+"fdc": "169277",
+"score": 0.518,
+"desc": "Salsify, (vegetable oyster), raw",
+"count": 1,
+"full": false
+},
+"Speical K Berry": {
+"fdc": "167630",
+"score": 0.445,
+"desc": "Chilchen (Red Berry Beverage) (Navajo)",
+"count": 1,
+"full": false
+},
+"Honey Nut Cherrios": {
+"fdc": "169640",
+"score": 1.0,
+"desc": "Honey",
+"count": 1,
+"curated": true
 },
 "Korean Gochujang Chicken Flatbread": {
 "fdc": "171116",
@@ -5410,10 +5781,10 @@
 "count": 1,
 "full": false
 },
-"Braised Lamb Roll": {
-"fdc": "172616",
-"score": 0.583,
-"desc": "Lamb, New Zealand, imported, ground lamb, cooked, braised",
+"Chicken Kathi Roll": {
+"fdc": "174608",
+"score": 0.6,
+"desc": "Chicken breast, roll, oven-roasted",
 "count": 1,
 "full": false
 },
@@ -5493,13 +5864,6 @@
 "desc": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
 "count": 1,
 "curated": true
-},
-"Vegetable Egg Roll": {
-"fdc": "172105",
-"score": 0.625,
-"desc": "Egg rolls, vegetable, frozen, prepared",
-"count": 1,
-"full": false
 },
 "Mixed Grains--Farro, Wheatberry, & Brown Rice": {
 "fdc": "169704",
@@ -5599,6 +5963,13 @@
 "count": 1,
 "full": false
 },
+"Red Velvet Torte w/ Champagne Mousse": {
+"fdc": "169977",
+"score": 0.335,
+"desc": "Cabbage, red, raw",
+"count": 1,
+"full": false
+},
 "Raspberry Ginger Oat Bar": {
 "fdc": "173134",
 "score": 0.431,
@@ -5631,6 +6002,13 @@
 "fdc": "169909",
 "score": 0.393,
 "desc": "Mammy-apple, (mamey), raw",
+"count": 1,
+"full": false
+},
+"Dark Chocolate Loaf": {
+"fdc": "170271",
+"score": 0.625,
+"desc": "Chocolate, dark, 45- 59% cacao solids",
 "count": 1,
 "full": false
 },
@@ -5669,6 +6047,13 @@
 "count": 1,
 "full": false
 },
+"Seafood, Leek & Tomato Chowder": {
+"fdc": "170461",
+"score": 0.333,
+"desc": "Tomato powder",
+"count": 1,
+"full": false
+},
 "Grilled Kale w/ Orange & Crushed Red Chili": {
 "fdc": "168421",
 "score": 0.435,
@@ -5680,6 +6065,27 @@
 "fdc": "170338",
 "score": 0.25,
 "desc": "POPEYES, Spicy Chicken Strips, analyzed 2006",
+"count": 1,
+"full": false
+},
+"Green Bean Stir Fry": {
+"fdc": "167745",
+"score": 0.372,
+"desc": "Turtle, green, raw",
+"count": 1,
+"full": false
+},
+"Chicken": {
+"fdc": "171116",
+"score": 1.06,
+"desc": "Chicken, ground, raw",
+"count": 1,
+"full": true
+},
+"Lemon Poppy Bread": {
+"fdc": "167747",
+"score": 0.435,
+"desc": "Lemon juice, raw",
 "count": 1,
 "full": false
 },
@@ -5718,10 +6124,10 @@
 "count": 1,
 "full": false
 },
-"Sansai Mixed Rice": {
-"fdc": "169726",
-"score": 0.435,
-"desc": "Wild rice, raw",
+"Apricot Almond Bar": {
+"fdc": "167562",
+"score": 0.6,
+"desc": "Candies, ALMOND JOY Candy Bar",
 "count": 1,
 "full": false
 },
@@ -5731,13 +6137,6 @@
 "desc": "Chicken, broilers or fryers, meat only, raw",
 "count": 1,
 "curated": true
-},
-"Stewed Cannellini Beans w/ Tomatoes": {
-"fdc": "169885",
-"score": 0.475,
-"desc": "Beans, liquid from stewed kidney beans",
-"count": 1,
-"full": false
 },
 "Chicken Katsu Cutlet Curry Bowl": {
 "fdc": "171116",
@@ -5760,27 +6159,6 @@
 "count": 1,
 "full": false
 },
-"Japanese Curry": {
-"fdc": "169941",
-"score": 0.56,
-"desc": "Persimmons, japanese, raw",
-"count": 1,
-"full": false
-},
-"BBQ Chicken Quesadilla": {
-"fdc": "170765",
-"score": 0.6,
-"desc": "Fast foods, quesadilla, with chicken",
-"count": 1,
-"full": false
-},
-"Vegetable Yakisoba": {
-"fdc": "169277",
-"score": 0.518,
-"desc": "Salsify, (vegetable oyster), raw",
-"count": 1,
-"full": false
-},
 "French Toast": {
 "fdc": "172763",
 "score": 0.875,
@@ -5799,13 +6177,6 @@
 "fdc": "170500",
 "score": 0.375,
 "desc": "Carrot, dehydrated",
-"count": 1,
-"full": false
-},
-"Smoky Chick'n Quesadilla": {
-"fdc": "170303",
-"score": 0.375,
-"desc": "CHICK-FIL-A, Chick-n-Strips",
 "count": 1,
 "full": false
 },
@@ -5872,17 +6243,24 @@
 "count": 1,
 "full": false
 },
+"Sirloin Steak Quesadilla": {
+"fdc": "172174",
+"score": 1.0,
+"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
+"count": 1,
+"curated": true
+},
+"Cheese Quesadilla": {
+"fdc": "169034",
+"score": 0.875,
+"desc": "ON THE BORDER, cheese quesadilla",
+"count": 1,
+"full": true
+},
 "Baked Cod w/ Tarragon Dijon Sauce": {
 "fdc": "173732",
 "score": 0.363,
 "desc": "Beans, baked, canned, with pork and sweet sauce",
-"count": 1,
-"full": false
-},
-"Vegetable Dumplings": {
-"fdc": "169277",
-"score": 0.518,
-"desc": "Salsify, (vegetable oyster), raw",
 "count": 1,
 "full": false
 },
@@ -5893,10 +6271,10 @@
 "count": 1,
 "full": false
 },
-"Chicken Katsu": {
-"fdc": "171116",
-"score": 0.685,
-"desc": "Chicken, ground, raw",
+"Chicken Pibil Nachos w/ Jalapeno Cheese Sauce": {
+"fdc": "170785",
+"score": 0.443,
+"desc": "Fast foods, crispy chicken in tortilla, with lettuce, cheese, and ranch sauce",
 "count": 1,
 "full": false
 },
@@ -5920,6 +6298,13 @@
 "desc": "Tomatoes, yellow, raw",
 "count": 1,
 "full": false
+},
+"Spinach & Roasted Pepper Bulgur Wheat": {
+"fdc": "168462",
+"score": 1.0,
+"desc": "Spinach, raw",
+"count": 1,
+"curated": true
 },
 "Fiery Spiced Cauliflower": {
 "fdc": "169986",
@@ -5949,13 +6334,6 @@
 "count": 1,
 "curated": true
 },
-"Chicken & Sundried Tomato Pizza": {
-"fdc": "171116",
-"score": 0.497,
-"desc": "Chicken, ground, raw",
-"count": 1,
-"full": false
-},
 "Hummus": {
 "fdc": "174289",
 "score": 0.875,
@@ -5984,13 +6362,6 @@
 "count": 1,
 "full": false
 },
-"Mashed Potatoes": {
-"fdc": "169768",
-"score": 0.875,
-"desc": "Potatoes, mashed, ready-to-eat",
-"count": 1,
-"full": true
-},
 "Grilled Radicchio & Belgian Endive Pizza": {
 "fdc": "168412",
 "score": 0.46,
@@ -6018,6 +6389,13 @@
 "desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
 "count": 1,
 "curated": true
+},
+"Carbonara Pizza": {
+"fdc": "168957",
+"score": 0.458,
+"desc": "Pizza rolls, frozen, unprepared",
+"count": 1,
+"full": false
 },
 "Pancetta & Provolone Burger": {
 "fdc": "170850",
@@ -6061,13 +6439,6 @@
 "count": 1,
 "full": false
 },
-"Basmati Rice": {
-"fdc": "169726",
-"score": 0.56,
-"desc": "Wild rice, raw",
-"count": 1,
-"full": false
-},
 "Garlic Chicken Pizza": {
 "fdc": "170789",
 "score": 0.6,
@@ -6103,6 +6474,13 @@
 "count": 1,
 "full": true
 },
+"Beef & Broccoli": {
+"fdc": "170379",
+"score": 0.685,
+"desc": "Broccoli, raw",
+"count": 1,
+"full": false
+},
 "Brunch Burger": {
 "fdc": "170328",
 "score": 0.458,
@@ -6116,6 +6494,13 @@
 "desc": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
 "count": 1,
 "curated": true
+},
+"Black Eyed Peas & Collard Greens": {
+"fdc": "169226",
+"score": 0.335,
+"desc": "Dandelion greens, raw",
+"count": 1,
+"full": false
 },
 "Chicken Tortilla Soup": {
 "fdc": "171563",
@@ -6229,10 +6614,24 @@
 "count": 1,
 "full": false
 },
+"Orange Chicken": {
+"fdc": "167679",
+"score": 0.875,
+"desc": "Restaurant, Chinese, orange chicken",
+"count": 1,
+"full": true
+},
 "Penne Pasta": {
 "fdc": "168927",
 "score": 0.5,
 "desc": "Pasta, dry, unenriched",
+"count": 1,
+"full": false
+},
+"Spanish Style Trout": {
+"fdc": "170085",
+"score": 0.583,
+"desc": "Tomato products, canned, sauce, spanish style",
 "count": 1,
 "full": false
 },
@@ -6256,6 +6655,13 @@
 "desc": "Spinach, raw",
 "count": 1,
 "full": false
+},
+"Spinach, Arugula, & White Bean Guacamole Wrap": {
+"fdc": "171706",
+"score": 1.0,
+"desc": "Avocados, raw, California",
+"count": 1,
+"curated": true
 },
 "Roasted Beet, Caramelized Onion & Blue Cheese Pizza": {
 "fdc": "172175",
@@ -6324,6 +6730,13 @@
 "fdc": "168193",
 "score": 0.518,
 "desc": "Pineapple, raw, traditional varieties",
+"count": 1,
+"full": false
+},
+"Banana Pecan Buckwheat Pancake": {
+"fdc": "170286",
+"score": 0.458,
+"desc": "Buckwheat",
 "count": 1,
 "full": false
 },
@@ -6432,10 +6845,24 @@
 "count": 1,
 "full": false
 },
+"Pear-Date Compote": {
+"fdc": "168393",
+"score": 0.36,
+"desc": "Balsam-pear (bitter gourd), pods, raw",
+"count": 1,
+"full": false
+},
 "Apple Cranberry Compote": {
 "fdc": "174140",
 "score": 0.583,
 "desc": "Beverages, cranberry-apple juice drink, bottled",
+"count": 1,
+"full": false
+},
+"Quinoa Pilaf": {
+"fdc": "168874",
+"score": 0.5,
+"desc": "Quinoa, uncooked",
 "count": 1,
 "full": false
 },
@@ -6445,6 +6872,13 @@
 "desc": "Martha White Foods, Martha White's Chewy Fudge Brownie Mix, dry",
 "count": 1,
 "full": true
+},
+"Boston Baked Lentils": {
+"fdc": "172420",
+"score": 0.56,
+"desc": "Lentils, raw",
+"count": 1,
+"full": false
 },
 "Fresh Herb Marinated Grilled Chicken Thigh": {
 "fdc": "173627",
@@ -6464,6 +6898,13 @@
 "fdc": "175020",
 "score": 0.375,
 "desc": "Pie, peach",
+"count": 1,
+"full": false
+},
+"Spicy Tuna Roll": {
+"fdc": "173706",
+"score": 0.393,
+"desc": "Fish, tuna, fresh, bluefin, raw",
 "count": 1,
 "full": false
 },
@@ -6488,12 +6929,26 @@
 "count": 1,
 "full": false
 },
+"California Roll": {
+"fdc": "171706",
+"score": 0.56,
+"desc": "Avocados, raw, California",
+"count": 1,
+"full": false
+},
 "Cilantro Jalapeno Marinated Grilled Chicken Thigh": {
 "fdc": "169997",
 "score": 1.0,
 "desc": "Coriander (cilantro) leaves, raw",
 "count": 1,
 "curated": true
+},
+"Cucumber & Avocado Roll": {
+"fdc": "169225",
+"score": 0.56,
+"desc": "Cucumber, peeled, raw",
+"count": 1,
+"full": false
 },
 "Tofu Caprese Stacker": {
 "fdc": "167722",
@@ -6534,13 +6989,6 @@
 "fdc": "169892",
 "score": 0.375,
 "desc": "Eggplant, pickled",
-"count": 1,
-"full": false
-},
-"Spicy Mayo Sauce": {
-"fdc": "171610",
-"score": 0.375,
-"desc": "Sauce, worcestershire",
 "count": 1,
 "full": false
 },
@@ -6593,6 +7041,13 @@
 "count": 1,
 "curated": true
 },
+"Chicken Potsticker": {
+"fdc": "171116",
+"score": 0.685,
+"desc": "Chicken, ground, raw",
+"count": 1,
+"full": false
+},
 "Lebanese Rice": {
 "fdc": "169726",
 "score": 0.56,
@@ -6611,6 +7066,13 @@
 "fdc": "168421",
 "score": 0.417,
 "desc": "Kale, raw",
+"count": 1,
+"full": false
+},
+"Cioppino Flatbread": {
+"fdc": "167945",
+"score": 0.438,
+"desc": "Focaccia, Italian flatbread, plain",
 "count": 1,
 "full": false
 },
@@ -6641,6 +7103,13 @@
 "desc": "Yam, cooked, boiled, drained, or baked, without salt",
 "count": 1,
 "full": true
+},
+"BBQ Roast Pork": {
+"fdc": "168371",
+"score": 0.61,
+"desc": "Pork, Leg sirloin tip roast, boneless, separable lean and fat, raw",
+"count": 1,
+"full": false
 },
 "Mini Apple Danish": {
 "fdc": "172825",
@@ -6698,13 +7167,6 @@
 "count": 1,
 "full": false
 },
-"Pastrami Burger": {
-"fdc": "172927",
-"score": 0.5,
-"desc": "Pastrami, turkey",
-"count": 1,
-"full": false
-},
 "SoCal Burger": {
 "fdc": "170328",
 "score": 0.458,
@@ -6723,6 +7185,13 @@
 "fdc": "172765",
 "score": 0.417,
 "desc": "Muffins, blueberry, commercially prepared (Includes mini-muffins)",
+"count": 1,
+"full": false
+},
+"Fruit Cup": {
+"fdc": "170402",
+"score": 0.56,
+"desc": "Chayote, fruit, raw",
 "count": 1,
 "full": false
 },
@@ -6796,6 +7265,13 @@
 "count": 1,
 "full": false
 },
+"Santa Maria Rubbed Grilled Tofu": {
+"fdc": "167722",
+"score": 0.295,
+"desc": "Tofu yogurt",
+"count": 1,
+"full": false
+},
 "Lemon Poppy Seed Muffin": {
 "fdc": "171330",
 "score": 0.542,
@@ -6866,13 +7342,6 @@
 "count": 1,
 "full": false
 },
-"Fried Calamari, Spinach, & Fennel Pita Sandwich": {
-"fdc": "168462",
-"score": 0.435,
-"desc": "Spinach, raw",
-"count": 1,
-"full": false
-},
 "Southern Braised Collard Greens & Cheddar Grits": {
 "fdc": "173414",
 "score": 1.0,
@@ -6919,13 +7388,6 @@
 "fdc": "170029",
 "score": 0.66,
 "desc": "Potatoes, red, flesh and skin, raw",
-"count": 1,
-"full": false
-},
-"Daube Beef Provençal": {
-"fdc": "168608",
-"score": 0.393,
-"desc": "Beef, grass-fed, ground, raw",
 "count": 1,
 "full": false
 },
@@ -6992,6 +7454,13 @@
 "count": 1,
 "full": false
 },
+"Korean Beef Bulgogi Bento Box": {
+"fdc": "168608",
+"score": 0.293,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 1,
+"full": false
+},
 "Milk Tea Boba": {
 "fdc": "170875",
 "score": 0.375,
@@ -7010,6 +7479,13 @@
 "fdc": "171910",
 "score": 0.475,
 "desc": "Beverages, tea, green, brewed, decaffeinated",
+"count": 1,
+"full": false
+},
+"Rigatoni Noodles": {
+"fdc": "169742",
+"score": 0.5,
+"desc": "Rice noodles, dry",
 "count": 1,
 "full": false
 },
@@ -7062,6 +7538,13 @@
 "count": 1,
 "full": false
 },
+"Impossible Mapo Tofu Bento Box": {
+"fdc": "167722",
+"score": 0.295,
+"desc": "Tofu yogurt",
+"count": 1,
+"full": false
+},
 "Pomegranate & Date Compote": {
 "fdc": "167787",
 "score": 0.333,
@@ -7080,6 +7563,13 @@
 "fdc": "169301",
 "score": 0.56,
 "desc": "Water convolvulus,raw",
+"count": 1,
+"full": false
+},
+"Orange Chicken Bowl": {
+"fdc": "167679",
+"score": 0.625,
+"desc": "Restaurant, Chinese, orange chicken",
 "count": 1,
 "full": false
 },
@@ -7125,6 +7615,13 @@
 "count": 1,
 "full": false
 },
+"Teriyaki Chicken Bowl": {
+"fdc": "173339",
+"score": 0.808,
+"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
+"count": 1,
+"full": true
+},
 "Red Velvet Brownie": {
 "fdc": "169977",
 "score": 0.435,
@@ -7164,6 +7661,13 @@
 "fdc": "170786",
 "score": 0.42,
 "desc": "Fast foods, grilled chicken in tortilla, with lettuce, cheese, and ranch sauce",
+"count": 1,
+"full": false
+},
+"Impossible Bowl": {
+"fdc": "173339",
+"score": 0.394,
+"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
 "count": 1,
 "full": false
 },
@@ -7307,6 +7811,13 @@
 "count": 1,
 "full": false
 },
+"Four Grain Waffles": {
+"fdc": "168012",
+"score": 0.542,
+"desc": "Van's, The Perfect 10, Crispy Six Whole Grain + Four Seed Baked Crackers, Gluten Free",
+"count": 1,
+"full": false
+},
 "Green Chile Rice w/ Black Beans & Egg": {
 "fdc": "173735",
 "score": 1.0,
@@ -7328,10 +7839,10 @@
 "count": 1,
 "full": false
 },
-"Jalapeño Popper Pizza": {
-"fdc": "168957",
-"score": 0.333,
-"desc": "Pizza rolls, frozen, unprepared",
+"Vegetable Pho Noodle Soup": {
+"fdc": "171166",
+"score": 0.5,
+"desc": "Soup, cream of vegetable, dry, powder",
 "count": 1,
 "full": false
 },
@@ -7339,6 +7850,13 @@
 "fdc": "171684",
 "score": 0.446,
 "desc": "Cereals, QUAKER, oatmeal, REAL MEDLEYS, apple walnut, dry",
+"count": 1,
+"full": false
+},
+"Beef Pho": {
+"fdc": "168608",
+"score": 0.518,
+"desc": "Beef, grass-fed, ground, raw",
 "count": 1,
 "full": false
 },
@@ -7419,6 +7937,13 @@
 "count": 1,
 "full": false
 },
+"Orange Chipotle Herb Marinated Grilled Chicken Thigh": {
+"fdc": "169396",
+"score": 1.0,
+"desc": "Peppers, ancho, dried",
+"count": 1,
+"curated": true
+},
 "Spicy Peruvian Chicken": {
 "fdc": "170338",
 "score": 0.625,
@@ -7440,6 +7965,13 @@
 "count": 1,
 "full": false
 },
+"Chayote Squash, Heirloom Bean Stew, & Kale Bowl": {
+"fdc": "168421",
+"score": 0.417,
+"desc": "Kale, raw",
+"count": 1,
+"full": false
+},
 "Green Chile Eggs Benedict": {
 "fdc": "167745",
 "score": 0.372,
@@ -7451,6 +7983,13 @@
 "fdc": "171183",
 "score": 0.525,
 "desc": "SMART SOUP, Thai Coconut Curry",
+"count": 1,
+"full": false
+},
+"Mixed Grain Pita": {
+"fdc": "172671",
+"score": 0.6,
+"desc": "Biscuits, mixed grain, refrigerated dough",
 "count": 1,
 "full": false
 },
@@ -7475,10 +8014,17 @@
 "count": 1,
 "full": false
 },
-"Chicken Tikka": {
-"fdc": "171116",
-"score": 0.685,
-"desc": "Chicken, ground, raw",
+"Cajun Shrimp Flatbread w/ BBQ Sauce": {
+"fdc": "175179",
+"score": 0.335,
+"desc": "Crustaceans, shrimp, raw",
+"count": 1,
+"full": false
+},
+"BBQ Tofu Flatbread": {
+"fdc": "167722",
+"score": 0.395,
+"desc": "Tofu yogurt",
 "count": 1,
 "full": false
 },
@@ -7488,6 +8034,13 @@
 "desc": "Beverages, cranberry-apple juice drink, bottled",
 "count": 1,
 "full": false
+},
+"Malt-O-Meal": {
+"fdc": "171674",
+"score": 0.875,
+"desc": "Cereals, MALT-O-MEAL, chocolate, dry",
+"count": 1,
+"full": true
 },
 "Winter Squash Taco w/ Guajillo Sauce": {
 "fdc": "169396",
@@ -7510,6 +8063,20 @@
 "count": 1,
 "full": true
 },
+"Cranberry Apple Water": {
+"fdc": "174140",
+"score": 0.583,
+"desc": "Beverages, cranberry-apple juice drink, bottled",
+"count": 1,
+"full": false
+},
+"Chayote & Apple Butter": {
+"fdc": "170402",
+"score": 0.435,
+"desc": "Chayote, fruit, raw",
+"count": 1,
+"full": false
+},
 "Savory Grits": {
 "fdc": "170936",
 "score": 0.5,
@@ -7531,17 +8098,17 @@
 "count": 1,
 "curated": true
 },
+"Beef Birria Ramen": {
+"fdc": "171614",
+"score": 0.6,
+"desc": "Soup, ramen noodle, beef flavor, dry",
+"count": 1,
+"full": false
+},
 "Date & Cranberry Bar": {
 "fdc": "173477",
 "score": 0.395,
 "desc": "Clif Z bar",
-"count": 1,
-"full": false
-},
-"Pork Carnitas Nachos w/ Monterrey Jack Cheese Sauce": {
-"fdc": "167902",
-"score": 0.417,
-"desc": "Pork, fresh, ground, raw",
 "count": 1,
 "full": false
 },
@@ -7608,13 +8175,6 @@
 "count": 1,
 "full": false
 },
-"Flaming Hot Cheetos Pizza": {
-"fdc": "170106",
-"score": 0.31,
-"desc": "Peppers, hot chili, red, raw",
-"count": 1,
-"full": false
-},
 "Grapefruit-Ginger Water": {
 "fdc": "173035",
 "score": 0.571,
@@ -7642,6 +8202,13 @@
 "desc": "Beverages, tea, green, brewed, decaffeinated",
 "count": 1,
 "full": false
+},
+"Espinacas con Garbanzos": {
+"fdc": "173757",
+"score": 1.0,
+"desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+"count": 1,
+"curated": true
 },
 "Pear Fennel Butter": {
 "fdc": "169385",
@@ -7706,6 +8273,13 @@
 "count": 1,
 "full": false
 },
+"Albacore Tuna, Beet, Roasted Potato, & Egg Salad": {
+"fdc": "173343",
+"score": 0.529,
+"desc": "Potato salad with egg",
+"count": 1,
+"full": false
+},
 "Mini Almond Bear Claw": {
 "fdc": "173845",
 "score": 0.331,
@@ -7720,10 +8294,10 @@
 "count": 1,
 "full": false
 },
-"Pumpkin Muffin": {
-"fdc": "168448",
-"score": 0.685,
-"desc": "Pumpkin, raw",
+"Farro, White Bean, & Endive Flatbread": {
+"fdc": "168412",
+"score": 0.46,
+"desc": "Endive, raw",
 "count": 1,
 "full": false
 },
@@ -7731,6 +8305,13 @@
 "fdc": "171116",
 "score": 0.435,
 "desc": "Chicken, ground, raw",
+"count": 1,
+"full": false
+},
+"Pan Roasted Brussels Sprouts": {
+"fdc": "170383",
+"score": 0.685,
+"desc": "Brussels sprouts, raw",
 "count": 1,
 "full": false
 },
@@ -7808,6 +8389,13 @@
 "fdc": "171524",
 "score": 0.6,
 "desc": "Chicken, broiler, rotisserie, BBQ, skin",
+"count": 1,
+"full": false
+},
+"Pork Loin, Kale, & Egg on Toast": {
+"fdc": "167902",
+"score": 0.46,
+"desc": "Pork, fresh, ground, raw",
 "count": 1,
 "full": false
 },
@@ -7909,6 +8497,13 @@
 "count": 1,
 "full": false
 },
+"Three Cheese & Tomato Pizza": {
+"fdc": "170774",
+"score": 0.475,
+"desc": "PIZZA HUT 14\" Cheese Pizza, Stuffed Crust",
+"count": 1,
+"full": false
+},
 "Pepper & Mushroom Pizza": {
 "fdc": "169394",
 "score": 0.435,
@@ -7983,6 +8578,13 @@
 "fdc": "168278",
 "score": 0.273,
 "desc": "Pork, cured, breakfast strips, raw or unheated",
+"count": 1,
+"full": false
+},
+"Tempeh Enchilada": {
+"fdc": "174272",
+"score": 0.645,
+"desc": "Tempeh",
 "count": 1,
 "full": false
 },
@@ -8063,17 +8665,17 @@
 "count": 1,
 "curated": true
 },
-"Roasted Summer Squash w/ Caramelized Onions": {
-"fdc": "169289",
-"score": 0.527,
-"desc": "Squash, summer, scallop, raw",
-"count": 1,
-"full": false
-},
 "Chicken Pesto Sandwich": {
 "fdc": "170770",
 "score": 0.625,
 "desc": "WEND'YS, Crispy Chicken Sandwich",
+"count": 1,
+"full": false
+},
+"Chinese Style Spare Ribs": {
+"fdc": "168305",
+"score": 0.497,
+"desc": "Pork, fresh, loin, country-style ribs, separable lean only, raw",
 "count": 1,
 "full": false
 },
@@ -8168,13 +8770,6 @@
 "count": 1,
 "full": false
 },
-"Roasted Kale": {
-"fdc": "168421",
-"score": 0.685,
-"desc": "Kale, raw",
-"count": 1,
-"full": false
-},
 "Arabic Chicken Bowl w/ Red Cabbage & Whole Wheat Pita": {
 "fdc": "169977",
 "score": 0.524,
@@ -8195,6 +8790,13 @@
 "desc": "Ice cream, soft serve, chocolate",
 "count": 1,
 "full": false
+},
+"Tri-Tip, Cardamom Brown Rice, & Poached Egg Bowl": {
+"fdc": "172174",
+"score": 1.0,
+"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
+"count": 1,
+"curated": true
 },
 "Fried Tofu with Vegan Sweet Chili Sauce": {
 "fdc": "172451",
@@ -8329,6 +8931,13 @@
 "count": 1,
 "full": false
 },
+"Beef Lavash": {
+"fdc": "168608",
+"score": 0.518,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 1,
+"full": false
+},
 "Chocolate Protein Donut": {
 "fdc": "168104",
 "score": 0.375,
@@ -8399,12 +9008,33 @@
 "count": 1,
 "full": false
 },
+"Chicken, Sweet Potato, Cauliflower Over Wheatberry Bowl": {
+"fdc": "169303",
+"score": 0.441,
+"desc": "Sweet potato leaves, raw",
+"count": 1,
+"full": false
+},
+"Baked Yam Slices": {
+"fdc": "170072",
+"score": 0.583,
+"desc": "Yam, cooked, boiled, drained, or baked, without salt",
+"count": 1,
+"full": false
+},
 "Asian Chicken Salad": {
 "fdc": "172072",
 "score": 0.591,
 "desc": "McDONALD'S Bacon Ranch Salad with Crispy Chicken",
 "count": 1,
 "full": false
+},
+"Butternut Squash Scramble over Savory Grits & Black Beans": {
+"fdc": "173735",
+"score": 1.0,
+"desc": "Beans, black, mature seeds, cooked, boiled, without salt",
+"count": 1,
+"curated": true
 },
 "Asian Salad Dressing": {
 "fdc": "169056",
@@ -8508,13 +9138,6 @@
 "fdc": "171946",
 "score": 0.438,
 "desc": "Beverages, tea, hibiscus, brewed",
-"count": 1,
-"full": false
-},
-"Induur Roasted Tri-Color Cauliflower": {
-"fdc": "169986",
-"score": 0.46,
-"desc": "Cauliflower, raw",
 "count": 1,
 "full": false
 },
@@ -8721,10 +9344,24 @@
 "count": 1,
 "full": false
 },
+"Korean Garlic Fries": {
+"fdc": "169230",
+"score": 0.56,
+"desc": "Garlic, raw",
+"count": 1,
+"full": false
+},
 "Pumpkin Cheesecake": {
 "fdc": "168448",
 "score": 0.685,
 "desc": "Pumpkin, raw",
+"count": 1,
+"full": false
+},
+"Grilled Kalbi Beef Burger": {
+"fdc": "168720",
+"score": 0.42,
+"desc": "Beef, loin, top loin, separable lean and fat, trimmed to 1/8\" fat, select, cooked, grilled",
 "count": 1,
 "full": false
 },
@@ -8805,12 +9442,26 @@
 "count": 1,
 "full": true
 },
-"Greek Honey Pistachio Cake": {
-"fdc": "169640",
-"score": 0.458,
-"desc": "Honey",
+"Smoked Salmon Bagel": {
+"fdc": "173687",
+"score": 0.625,
+"desc": "Fish, salmon, chinook, smoked",
 "count": 1,
 "full": false
+},
+"Butter Croissant": {
+"fdc": "173410",
+"score": 1.0,
+"desc": "Butter, salted",
+"count": 1,
+"curated": true
+},
+"Cheese Danish": {
+"fdc": "172754",
+"score": 0.917,
+"desc": "Danish pastry, cheese",
+"count": 1,
+"full": true
 },
 "Sliced White Bread": {
 "fdc": "167532",
@@ -8945,10 +9596,10 @@
 "count": 1,
 "full": false
 },
-"Japanese Freestyle Bowl": {
-"fdc": "169941",
+"Chinese Freestyle Bowl": {
+"fdc": "169404",
 "score": 0.435,
-"desc": "Persimmons, japanese, raw",
+"desc": "Broccoli, chinese, raw",
 "count": 1,
 "full": false
 },
@@ -8956,6 +9607,20 @@
 "fdc": "172063",
 "score": 0.271,
 "desc": "McDONALD'S, Sausage Burrito",
+"count": 1,
+"full": false
+},
+"Fish w/ Black Bean Sauce": {
+"fdc": "174531",
+"score": 0.5,
+"desc": "Sauce, fish, ready-to-serve",
+"count": 1,
+"full": false
+},
+"Eggplant & Tofu w/ Spicy Garlic Sauce": {
+"fdc": "169228",
+"score": 0.46,
+"desc": "Eggplant, raw",
 "count": 1,
 "full": false
 },
@@ -9043,13 +9708,6 @@
 "count": 1,
 "full": false
 },
-"Beef Gyudon": {
-"fdc": "168608",
-"score": 0.518,
-"desc": "Beef, grass-fed, ground, raw",
-"count": 1,
-"full": false
-},
 "Belgian Waffles": {
 "fdc": "167516",
 "score": 0.438,
@@ -9063,13 +9721,6 @@
 "desc": "Lentils, raw",
 "count": 1,
 "full": false
-},
-"Balsamic Tomato Sauce": {
-"fdc": "170054",
-"score": 1.0,
-"desc": "Tomato products, canned, sauce",
-"count": 1,
-"curated": true
 },
 "Arrabbiata Sauce": {
 "fdc": "171610",
@@ -9141,31 +9792,10 @@
 "count": 1,
 "full": false
 },
-"Carne Asada Bowl": {
-"fdc": "172097",
-"score": 0.286,
-"desc": "Chili con carne with beans, canned entree",
-"count": 1,
-"full": false
-},
-"Beyond Beef Bowl": {
-"fdc": "168608",
-"score": 0.393,
-"desc": "Beef, grass-fed, ground, raw",
-"count": 1,
-"full": false
-},
 "Roasted Garlic Tomatoes": {
 "fdc": "169230",
 "score": 0.56,
 "desc": "Garlic, raw",
-"count": 1,
-"full": false
-},
-"Wilted Collard Greens": {
-"fdc": "169226",
-"score": 0.435,
-"desc": "Dandelion greens, raw",
 "count": 1,
 "full": false
 },
@@ -9232,13 +9862,6 @@
 "count": 1,
 "full": false
 },
-"Grilled Cheese Spanakopita": {
-"fdc": "170786",
-"score": 0.545,
-"desc": "Fast foods, grilled chicken in tortilla, with lettuce, cheese, and ranch sauce",
-"count": 1,
-"full": false
-},
 "Garlic Basil Fettuccine": {
 "fdc": "169230",
 "score": 0.56,
@@ -9302,10 +9925,17 @@
 "count": 1,
 "full": false
 },
-"Habanero Pickled Red Onions": {
-"fdc": "170000",
-"score": 0.497,
-"desc": "Onions, raw",
+"Pork Torta Ahogada": {
+"fdc": "167902",
+"score": 0.56,
+"desc": "Pork, fresh, ground, raw",
+"count": 1,
+"full": false
+},
+"Jackfruit Torta Ahogada": {
+"fdc": "174687",
+"score": 0.56,
+"desc": "Jackfruit, raw",
 "count": 1,
 "full": false
 },
@@ -9320,6 +9950,41 @@
 "fdc": "170688",
 "score": 0.625,
 "desc": "Bulgur, dry",
+"count": 1,
+"full": false
+},
+"Ham & Swiss Croissant": {
+"fdc": "173863",
+"score": 1.0,
+"desc": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+"count": 1,
+"curated": true
+},
+"Cereal Bircher Muesli": {
+"fdc": "174650",
+"score": 0.333,
+"desc": "Milk and cereal bar",
+"count": 1,
+"full": false
+},
+"Vegan Cereal Muesli": {
+"fdc": "174650",
+"score": 0.333,
+"desc": "Milk and cereal bar",
+"count": 1,
+"full": false
+},
+"Apples & Peanut Butter Box": {
+"fdc": "169869",
+"score": 0.542,
+"desc": "Peanut butter, reduced sodium",
+"count": 1,
+"full": false
+},
+"Protein, Cheese, and Cracker Box": {
+"fdc": "169769",
+"score": 0.544,
+"desc": "Macaroni and cheese, box mix with cheese sauce, unprepared",
 "count": 1,
 "full": false
 },
@@ -9589,6 +10254,13 @@
 "count": 1,
 "full": false
 },
+"Green Pea": {
+"fdc": "171554",
+"score": 0.85,
+"desc": "Soup, pea, green, canned, condensed",
+"count": 1,
+"full": true
+},
 "Turkey & Provolone Sandwich": {
 "fdc": "171505",
 "score": 0.56,
@@ -9673,17 +10345,10 @@
 "count": 1,
 "full": false
 },
-"Bibimbap Bowl": {
-"fdc": "173339",
-"score": 0.394,
-"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
-"count": 1,
-"full": false
-},
-"Vegetarian Bibimbap Bowl": {
-"fdc": "169068",
-"score": 0.395,
-"desc": "Vegetarian fillets",
+"Onion Bagel": {
+"fdc": "169844",
+"score": 0.5,
+"desc": "DENNY'S, onion rings",
 "count": 1,
 "full": false
 },
@@ -9707,6 +10372,13 @@
 "desc": "Toaster pastries, fruit (includes apple, blueberry, cherry, strawberry)",
 "count": 1,
 "full": false
+},
+"Artichokes": {
+"fdc": "169236",
+"score": 0.935,
+"desc": "Jerusalem-artichokes, raw",
+"count": 1,
+"full": true
 },
 "Four Cheese Sauce": {
 "fdc": "171584",
@@ -9736,6 +10408,13 @@
 "count": 1,
 "curated": true
 },
+"Roast Beef Sandwich": {
+"fdc": "170791",
+"score": 0.9,
+"desc": "ARBY'S, roast beef sandwich, classic",
+"count": 1,
+"full": true
+},
 "Ultimate BLT Sandwich": {
 "fdc": "170724",
 "score": 0.6,
@@ -9757,13 +10436,6 @@
 "count": 1,
 "curated": true
 },
-"BBQ Chipotle Chicken Thigh": {
-"fdc": "169396",
-"score": 1.0,
-"desc": "Peppers, ancho, dried",
-"count": 1,
-"curated": true
-},
 "Spicy Braised Lentils with Potato": {
 "fdc": "172420",
 "score": 0.46,
@@ -9782,6 +10454,13 @@
 "fdc": "169024",
 "score": 0.458,
 "desc": "DENNY'S, fish fillet, battered or breaded, fried",
+"count": 1,
+"full": false
+},
+"Hot Dog Beef Olvera": {
+"fdc": "168560",
+"score": 0.5,
+"desc": "Pickle relish, hot dog",
 "count": 1,
 "full": false
 },
@@ -9820,13 +10499,6 @@
 "count": 1,
 "full": false
 },
-"Louie Shrimp & Avocado Salad": {
-"fdc": "175179",
-"score": 0.372,
-"desc": "Crustaceans, shrimp, raw",
-"count": 1,
-"full": false
-},
 "Bircher Muesli w/ Nuts": {
 "fdc": "170157",
 "score": 0.435,
@@ -9841,13 +10513,6 @@
 "count": 1,
 "full": true
 },
-"Blueberry Strudel Parfait": {
-"fdc": "175032",
-"score": 0.375,
-"desc": "Strudel, apple",
-"count": 1,
-"full": false
-},
 "Grated Parmesan Cheese": {
 "fdc": "171247",
 "score": 1.0,
@@ -9861,20 +10526,6 @@
 "desc": "SILK Coffee, soymilk",
 "count": 1,
 "full": false
-},
-"Caprese Sandwich": {
-"fdc": "172226",
-"score": 0.478,
-"desc": "Ice cream sandwich",
-"count": 1,
-"full": false
-},
-"Chipotle Turkey Club Sandwich": {
-"fdc": "169396",
-"score": 1.0,
-"desc": "Peppers, ancho, dried",
-"count": 1,
-"curated": true
 },
 "BBQ Turkey Burger": {
 "fdc": "171505",
@@ -9894,13 +10545,6 @@
 "fdc": "168446",
 "score": 0.52,
 "desc": "Potato flour",
-"count": 1,
-"full": false
-},
-"Pepper Steak Salad": {
-"fdc": "169394",
-"score": 0.435,
-"desc": "Pepper, banana, raw",
 "count": 1,
 "full": false
 },
@@ -9960,10 +10604,10 @@
 "count": 1,
 "full": false
 },
-"Spiced Apple Caramel Parfait": {
-"fdc": "169909",
-"score": 0.331,
-"desc": "Mammy-apple, (mamey), raw",
+"Chicken Tinga Chilaquiles": {
+"fdc": "171116",
+"score": 0.56,
+"desc": "Chicken, ground, raw",
 "count": 1,
 "full": false
 },
@@ -10072,13 +10716,6 @@
 "count": 1,
 "full": false
 },
-"Roasted Carrots": {
-"fdc": "170393",
-"score": 0.685,
-"desc": "Carrots, raw",
-"count": 1,
-"full": false
-},
 "Country Fried Beef Steak": {
 "fdc": "169550",
 "score": 0.62,
@@ -10121,13 +10758,6 @@
 "count": 1,
 "full": false
 },
-"Chicken Teriyaki": {
-"fdc": "170705",
-"score": 0.788,
-"desc": "SUBWAY, sweet onion chicken teriyaki sub on white bread with lettuce, tomato and sweet onion sauce",
-"count": 1,
-"full": true
-},
 "De la Olla Beans": {
 "fdc": "168574",
 "score": 0.518,
@@ -10149,26 +10779,19 @@
 "count": 1,
 "full": false
 },
+"Teriyaki Tofu Bowl": {
+"fdc": "173339",
+"score": 0.538,
+"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
+"count": 1,
+"full": false
+},
 "Marinated Shaking Beef": {
 "fdc": "168608",
 "score": 0.393,
 "desc": "Beef, grass-fed, ground, raw",
 "count": 1,
 "full": false
-},
-"Glazed Pork Adobo": {
-"fdc": "167902",
-"score": 0.56,
-"desc": "Pork, fresh, ground, raw",
-"count": 1,
-"full": false
-},
-"Italian Sausage": {
-"fdc": "171631",
-"score": 0.935,
-"desc": "Sausage, Italian, pork, mild, raw",
-"count": 1,
-"full": true
 },
 "Garden Vegetable Soup": {
 "fdc": "172900",
@@ -10198,7 +10821,7 @@
 "count": 1,
 "full": false
 },
-"Halal Herbs de Provencal Chicken Thigh": {
+"Halal Garlic Chicken Thigh": {
 "fdc": "173627",
 "score": 1.0,
 "desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
@@ -10254,13 +10877,6 @@
 "count": 1,
 "full": false
 },
-"Koshari Lentil, Chickpea, and Saute Rice": {
-"fdc": "173757",
-"score": 1.0,
-"desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
-"count": 1,
-"curated": true
-},
 "Pork Sausage, Peppers, and Polenta": {
 "fdc": "174579",
 "score": 0.6,
@@ -10293,13 +10909,6 @@
 "fdc": "171881",
 "score": 0.6,
 "desc": "Beverages, coffee, brewed, breakfast blend",
-"count": 1,
-"full": false
-},
-"Channa Chaat Masala": {
-"fdc": "171181",
-"score": 0.3,
-"desc": "SMART SOUP, Indian Bean Masala",
 "count": 1,
 "full": false
 },
@@ -10359,6 +10968,20 @@
 "count": 1,
 "full": false
 },
+"Mojito Chicken Bowl": {
+"fdc": "171116",
+"score": 0.56,
+"desc": "Chicken, ground, raw",
+"count": 1,
+"full": false
+},
+"Chimichurri Tofu Bowl": {
+"fdc": "167722",
+"score": 0.395,
+"desc": "Tofu yogurt",
+"count": 1,
+"full": false
+},
 "Gluten Free Turkey & Provolone Sandwich": {
 "fdc": "167597",
 "score": 0.557,
@@ -10415,6 +11038,13 @@
 "count": 1,
 "full": false
 },
+"Butternut Squash Wild Rice W/ Scallops": {
+"fdc": "169726",
+"score": 0.61,
+"desc": "Wild rice, raw",
+"count": 1,
+"full": false
+},
 "Frozen Yogurt Bar": {
 "fdc": "174802",
 "score": 0.8,
@@ -10450,10 +11080,10 @@
 "count": 1,
 "full": false
 },
-"Japanese Karaage Popcorn Chicken": {
-"fdc": "170737",
-"score": 0.542,
-"desc": "KFC, Popcorn Chicken",
+"Jackfruit Birria Ramen": {
+"fdc": "174687",
+"score": 0.56,
+"desc": "Jackfruit, raw",
 "count": 1,
 "full": false
 },
@@ -10527,6 +11157,13 @@
 "count": 1,
 "full": false
 },
+"Mixed Vegetable Fritto": {
+"fdc": "172281",
+"score": 0.6,
+"desc": "Babyfood, dinner, mixed vegetable, junior",
+"count": 1,
+"full": false
+},
 "Chocolate Tres Leches Cake": {
 "fdc": "174935",
 "score": 0.475,
@@ -10547,13 +11184,6 @@
 "desc": "Soup, beef barley, ready to serve",
 "count": 1,
 "full": true
-},
-"Spicy Pork Okonomiyaki": {
-"fdc": "167902",
-"score": 0.56,
-"desc": "Pork, fresh, ground, raw",
-"count": 1,
-"full": false
 },
 "Bulgogi Grilled Cheese Sandwich": {
 "fdc": "170752",
@@ -10576,13 +11206,6 @@
 "count": 1,
 "full": false
 },
-"Fried Egg": {
-"fdc": "173423",
-"score": 0.917,
-"desc": "Egg, whole, cooked, fried",
-"count": 1,
-"full": true
-},
 "Garlic Oil": {
 "fdc": "169230",
 "score": 0.685,
@@ -10594,6 +11217,20 @@
 "fdc": "169277",
 "score": 0.518,
 "desc": "Salsify, (vegetable oyster), raw",
+"count": 1,
+"full": false
+},
+"Avocado Spring Roll": {
+"fdc": "171706",
+"score": 1.0,
+"desc": "Avocados, raw, California",
+"count": 1,
+"curated": true
+},
+"Shrimp Spring Roll": {
+"fdc": "175179",
+"score": 0.435,
+"desc": "Crustaceans, shrimp, raw",
 "count": 1,
 "full": false
 },
@@ -10615,6 +11252,13 @@
 "fdc": "168561",
 "score": 0.333,
 "desc": "Pickle relish, sweet",
+"count": 1,
+"full": false
+},
+"Lemon Pepper Chicken Wings": {
+"fdc": "167674",
+"score": 0.5,
+"desc": "Restaurant, Chinese, lemon chicken",
 "count": 1,
 "full": false
 },
@@ -10702,6 +11346,13 @@
 "count": 1,
 "full": false
 },
+"Blueberry & Roasted Red Grape Marmalade": {
+"fdc": "167805",
+"score": 0.338,
+"desc": "Ruby Red grapefruit juice blend (grapefruit, grape, apple), OCEAN SPRAY, bottled, with added vitamin C",
+"count": 1,
+"full": false
+},
 "Curly Fries": {
 "fdc": "167672",
 "score": 0.458,
@@ -10709,19 +11360,12 @@
 "count": 1,
 "full": false
 },
-"Tuna Poke Tostada": {
-"fdc": "170432",
-"score": 0.393,
-"desc": "Pokeberry shoots, (poke), raw",
+"Lemon Cream Cheese Pancake": {
+"fdc": "173418",
+"score": 1.0,
+"desc": "Cheese, cream",
 "count": 1,
-"full": false
-},
-"Beet Poke Tostada": {
-"fdc": "170375",
-"score": 0.435,
-"desc": "Beet greens, raw",
-"count": 1,
-"full": false
+"curated": true
 },
 "Imogene's Black Bean & Potato Saute": {
 "fdc": "168068",
@@ -10729,6 +11373,20 @@
 "desc": "Restaurant, Latino, black bean soup",
 "count": 1,
 "full": false
+},
+"Greek Lemon Herb Potatoes": {
+"fdc": "171310",
+"score": 0.458,
+"desc": "Yogurt, Greek, nonfat, lemon blend, CHOBANI",
+"count": 1,
+"full": false
+},
+"Brown Jasmine Rice": {
+"fdc": "169753",
+"score": 1.0,
+"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+"count": 1,
+"curated": true
 },
 "White Chocolate Chip Matcha Cookie": {
 "fdc": "167571",
@@ -10751,17 +11409,17 @@
 "count": 1,
 "full": false
 },
-"Egg and Tomato Salad": {
-"fdc": "167704",
-"score": 0.713,
-"desc": "Salad dressing, bacon and tomato",
-"count": 1,
-"full": false
-},
 "Roasted Herbed Chicken": {
 "fdc": "174608",
 "score": 0.6,
 "desc": "Chicken breast, roll, oven-roasted",
+"count": 1,
+"full": false
+},
+"Korean Egg Sandwich": {
+"fdc": "171287",
+"score": 0.56,
+"desc": "Egg, whole, raw, fresh",
 "count": 1,
 "full": false
 },
@@ -10776,6 +11434,13 @@
 "fdc": "172232",
 "score": 0.438,
 "desc": "Basil, fresh",
+"count": 1,
+"full": false
+},
+"Green Bean, Quinoa, & Kabocha Squash Salad": {
+"fdc": "169057",
+"score": 0.35,
+"desc": "Salad dressing, green goddess, regular",
 "count": 1,
 "full": false
 },
@@ -10821,6 +11486,13 @@
 "count": 1,
 "full": false
 },
+"Seaweed Soup": {
+"fdc": "168456",
+"score": 0.56,
+"desc": "Seaweed, irishmoss, raw",
+"count": 1,
+"full": false
+},
 "Thai Coconut Chicken Soup": {
 "fdc": "171183",
 "score": 0.713,
@@ -10828,10 +11500,10 @@
 "count": 1,
 "full": false
 },
-"Chicken Sinigang": {
-"fdc": "171116",
-"score": 0.685,
-"desc": "Chicken, ground, raw",
+"Green Jade Delight": {
+"fdc": "167745",
+"score": 0.435,
+"desc": "Turtle, green, raw",
 "count": 1,
 "full": false
 },
@@ -10874,6 +11546,20 @@
 "fdc": "169394",
 "score": 0.435,
 "desc": "Pepper, banana, raw",
+"count": 1,
+"full": false
+},
+"Japanese Beef Bowl": {
+"fdc": "169941",
+"score": 0.435,
+"desc": "Persimmons, japanese, raw",
+"count": 1,
+"full": false
+},
+"Spicy Chicken Booldak": {
+"fdc": "170338",
+"score": 0.625,
+"desc": "POPEYES, Spicy Chicken Strips, analyzed 2006",
 "count": 1,
 "full": false
 },
@@ -10954,13 +11640,6 @@
 "count": 1,
 "full": false
 },
-"Naan Bread": {
-"fdc": "171845",
-"score": 0.833,
-"desc": "Bread, naan, plain, commercially prepared, refrigerated",
-"count": 1,
-"full": true
-},
 "Marinated Roma Tomato Pizza": {
 "fdc": "170461",
 "score": 0.333,
@@ -10988,6 +11667,13 @@
 "desc": "Peppers, sweet, red, raw",
 "count": 1,
 "curated": true
+},
+"Sausage & Pancakes": {
+"fdc": "174617",
+"score": 0.56,
+"desc": "Sausage, turkey, fresh, raw",
+"count": 1,
+"full": false
 },
 "Fresno Chili Shrimp": {
 "fdc": "175179",
@@ -11021,6 +11707,27 @@
 "fdc": "167533",
 "score": 0.312,
 "desc": "Bagels, wheat",
+"count": 1,
+"full": false
+},
+"Jackfruit Tinga Chilaquiles": {
+"fdc": "174687",
+"score": 0.56,
+"desc": "Jackfruit, raw",
+"count": 1,
+"full": false
+},
+"Turkey Sausage Breakfast Burrito": {
+"fdc": "174600",
+"score": 0.772,
+"desc": "Sausage, turkey, breakfast links, mild, raw",
+"count": 1,
+"full": false
+},
+"Yogurt & Egg Protein Box": {
+"fdc": "171287",
+"score": 0.497,
+"desc": "Egg, whole, raw, fresh",
 "count": 1,
 "full": false
 },
@@ -11066,6 +11773,20 @@
 "count": 1,
 "curated": true
 },
+"Chicken Salad Protein Box": {
+"fdc": "171116",
+"score": 0.497,
+"desc": "Chicken, ground, raw",
+"count": 1,
+"full": false
+},
+"Chorizo Breakfast Burrito": {
+"fdc": "170787",
+"score": 0.556,
+"desc": "Fast foods, breakfast burrito, with egg, cheese, and sausage",
+"count": 1,
+"full": false
+},
 "Oat & Whole Wheat Waffle": {
 "fdc": "168872",
 "score": 0.435,
@@ -11091,6 +11812,13 @@
 "fdc": "175035",
 "score": 0.466,
 "desc": "Toaster pastries, fruit (includes apple, blueberry, cherry, strawberry)",
+"count": 1,
+"full": false
+},
+"Pre-Workout Protein Box": {
+"fdc": "174276",
+"score": 0.291,
+"desc": "Soy protein isolate",
 "count": 1,
 "full": false
 },
@@ -11143,26 +11871,12 @@
 "count": 1,
 "full": true
 },
-"Vegetable Potstickers": {
-"fdc": "169277",
-"score": 0.518,
-"desc": "Salsify, (vegetable oyster), raw",
-"count": 1,
-"full": false
-},
 "Sirloin Steak": {
 "fdc": "172174",
 "score": 1.0,
 "desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
 "count": 1,
 "curated": true
-},
-"Mexican Rice": {
-"fdc": "167665",
-"score": 0.875,
-"desc": "Restaurant, Mexican, spanish rice",
-"count": 1,
-"full": true
 },
 "Herbed Artichokes": {
 "fdc": "169236",
@@ -11206,26 +11920,12 @@
 "count": 1,
 "curated": true
 },
-"Udon Noodles": {
-"fdc": "169742",
-"score": 0.5,
-"desc": "Rice noodles, dry",
+"Jasmine Rice": {
+"fdc": "169753",
+"score": 1.0,
+"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
 "count": 1,
-"full": false
-},
-"Gyudon Beef": {
-"fdc": "168608",
-"score": 0.518,
-"desc": "Beef, grass-fed, ground, raw",
-"count": 1,
-"full": false
-},
-"Teriyaki Grilled Salmon": {
-"fdc": "173688",
-"score": 0.393,
-"desc": "Fish, salmon, chinook, raw",
-"count": 1,
-"full": false
+"curated": true
 },
 "Roasted Golden Beets": {
 "fdc": "169145",
@@ -11332,6 +12032,13 @@
 "count": 1,
 "full": false
 },
+"Eggplant & Tofu W/ Spicy Garlic Sauce": {
+"fdc": "169228",
+"score": 0.46,
+"desc": "Eggplant, raw",
+"count": 1,
+"full": false
+},
 "Barbecue Shreds": {
 "fdc": "174523",
 "score": 0.5,
@@ -11378,13 +12085,6 @@
 "fdc": "171610",
 "score": 0.5,
 "desc": "Sauce, worcestershire",
-"count": 1,
-"full": false
-},
-"Rigatoni Noodles": {
-"fdc": "169742",
-"score": 0.5,
-"desc": "Rice noodles, dry",
 "count": 1,
 "full": false
 },
@@ -11448,6 +12148,13 @@
 "fdc": "172684",
 "score": 0.75,
 "desc": "Bread, rye",
+"count": 1,
+"full": false
+},
+"Roasted Kale": {
+"fdc": "168421",
+"score": 0.685,
+"desc": "Kale, raw",
 "count": 1,
 "full": false
 },
@@ -11549,6 +12256,13 @@
 "count": 1,
 "full": false
 },
+"Balsamic Tomato Sauce": {
+"fdc": "170054",
+"score": 1.0,
+"desc": "Tomato products, canned, sauce",
+"count": 1,
+"curated": true
+},
 "Roasted Broccolini": {
 "fdc": "170595",
 "score": 0.458,
@@ -11609,20 +12323,6 @@
 "fdc": "168538",
 "score": 0.518,
 "desc": "Corn, sweet, white, raw",
-"count": 1,
-"full": false
-},
-"Green Pea": {
-"fdc": "171554",
-"score": 0.85,
-"desc": "Soup, pea, green, canned, condensed",
-"count": 1,
-"full": true
-},
-"Onion Bagel": {
-"fdc": "169844",
-"score": 0.5,
-"desc": "DENNY'S, onion rings",
 "count": 1,
 "full": false
 },
@@ -11812,6 +12512,13 @@
 "fdc": "168558",
 "score": 0.833,
 "desc": "Pickles, cucumber, dill or kosher dill",
+"count": 1,
+"full": true
+},
+"Italian Sausage": {
+"fdc": "171631",
+"score": 0.935,
+"desc": "Sausage, Italian, pork, mild, raw",
 "count": 1,
 "full": true
 },
@@ -12158,13 +12865,6 @@
 "count": 1,
 "full": false
 },
-"Raspberries": {
-"fdc": "167755",
-"score": 1.06,
-"desc": "Raspberries, raw",
-"count": 1,
-"full": true
-},
 "Strawberry Syrup": {
 "fdc": "168758",
 "score": 0.56,
@@ -12340,27 +13040,6 @@
 "count": 1,
 "curated": true
 },
-"Brown Rice Protein": {
-"fdc": "169704",
-"score": 1.0,
-"desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
-"count": 1,
-"curated": true
-},
-"Potassium Salt": {
-"fdc": "173468",
-"score": 0.625,
-"desc": "Salt, table",
-"count": 1,
-"full": false
-},
-"Vinegar": {
-"fdc": "172237",
-"score": 0.875,
-"desc": "Vinegar, distilled",
-"count": 1,
-"full": true
-},
 "Yellow Pea Protein Avocado": {
 "fdc": "174276",
 "score": 1.0,
@@ -12438,33 +13117,551 @@
 "count": 1,
 "full": false
 },
-"Sushi Rice": {
+"Yellow Pea Protein": {
+"fdc": "174276",
+"score": 1.0,
+"desc": "Soy protein isolate",
+"count": 1,
+"curated": true
+},
+"Avocado Oil": {
+"fdc": "171706",
+"score": 1.0,
+"desc": "Avocados, raw, California",
+"count": 1,
+"curated": true
+},
+"Red Lentil Protein": {
+"fdc": "169977",
+"score": 0.435,
+"desc": "Cabbage, red, raw",
+"count": 1,
+"full": false
+},
+"2% Or Less Of Methylcellulose": {
+"fdc": "171017",
+"score": 0.425,
+"desc": "Oil, sunflower, linoleic (less than 60%)",
+"count": 1,
+"full": false
+},
+"Pea Starch": {
+"fdc": "167989",
+"score": 0.425,
+"desc": "Candies, gumdrops, starch jelly pieces",
+"count": 1,
+"full": false
+},
+"Fennel Fresh": {
+"fdc": "169385",
+"score": 0.935,
+"desc": "Fennel, bulb, raw",
+"count": 0,
+"full": true
+},
+"Achiote Paste": {
+"fdc": "170160",
+"score": 0.458,
+"desc": "Nuts, almond paste",
+"count": 0,
+"full": false
+},
+"Carrot Sticks": {
+"fdc": "170500",
+"score": 0.5,
+"desc": "Carrot, dehydrated",
+"count": 0,
+"full": false
+},
+"Vegetable Tempura": {
+"fdc": "169277",
+"score": 0.518,
+"desc": "Salsify, (vegetable oyster), raw",
+"count": 0,
+"full": false
+},
+"Spicy Soy Garlic Edamame": {
+"fdc": "169230",
+"score": 0.497,
+"desc": "Garlic, raw",
+"count": 0,
+"full": false
+},
+"Smoked Gouda Cheese Shredded": {
+"fdc": "171241",
+"score": 0.75,
+"desc": "Cheese, gouda",
+"count": 0,
+"full": false
+},
+"Vegan Chick'n Strips": {
+"fdc": "170303",
+"score": 0.5,
+"desc": "CHICK-FIL-A, Chick-n-Strips",
+"count": 0,
+"full": false
+},
+"Red Onion Julienne 3/16\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
+"count": 0,
+"curated": true
+},
+"Beef Pastrami": {
+"fdc": "170204",
+"score": 0.917,
+"desc": "Beef, cured, pastrami",
+"count": 0,
+"full": true
+},
+"Cheese Sauce": {
+"fdc": "171584",
+"score": 0.917,
+"desc": "Sauce, cheese sauce mix, dry",
+"count": 0,
+"full": true
+},
+"White Onion Sliced 1/2\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
+"count": 0,
+"curated": true
+},
+"SP Herbs De Provence": {
+"fdc": "170057",
+"score": 0.406,
+"desc": "Tomato products, canned, sauce, with herbs and cheese",
+"count": 0,
+"full": false
+},
+"Red Onion Rings Sliced 1/8\"": {
+"fdc": "170000",
+"score": 1.0,
+"desc": "Onions, raw",
+"count": 0,
+"curated": true
+},
+"Soy&nbsp;Sauce": {
+"fdc": "174278",
+"score": 0.62,
+"desc": "Soy sauce made from soy (tamari)",
+"count": 0,
+"full": false
+},
+"Yeast Extract}": {
+"fdc": "175043",
+"score": 1.0,
+"desc": "Leavening agents, yeast, baker's, active dry",
+"count": 0,
+"curated": true
+},
+"Sodium Phosphates": {
+"fdc": "168118",
+"score": 0.458,
+"desc": "Beef, bologna, reduced sodium",
+"count": 0,
+"full": false
+},
+"Sweet Cooking Rice Wine": {
+"fdc": "169070",
+"score": 0.5,
+"desc": "Alcoholic beverage, wine, cooking",
+"count": 0,
+"full": false
+},
+"Ginger Puree": {
+"fdc": "169231",
+"score": 0.56,
+"desc": "Ginger root, raw",
+"count": 0,
+"full": false
+},
+"Dehydrated Soy Sauce": {
+"fdc": "174277",
+"score": 1.0,
+"desc": "Soy sauce made from soy and wheat (shoyu)",
+"count": 0,
+"curated": true
+},
+"Tuna Cubes Poke": {
+"fdc": "170432",
+"score": 0.518,
+"desc": "Pokeberry shoots, (poke), raw",
+"count": 0,
+"full": false
+},
+"Baja Fish Sandwich": {
+"fdc": "170330",
+"score": 0.6,
+"desc": "BURGER KING, Premium Fish Sandwich",
+"count": 0,
+"full": false
+},
+"Lebanese Rice Pudding": {
+"fdc": "168063",
+"score": 0.571,
+"desc": "Restaurant, Latino, arroz con leche (rice pudding)",
+"count": 0,
+"full": false
+},
+"Glazed Salmon": {
+"fdc": "173688",
+"score": 0.518,
+"desc": "Fish, salmon, chinook, raw",
+"count": 0,
+"full": false
+},
+"Braised Lamb Roll": {
+"fdc": "172616",
+"score": 0.583,
+"desc": "Lamb, New Zealand, imported, ground lamb, cooked, braised",
+"count": 0,
+"full": false
+},
+"Vegetable Egg Roll": {
+"fdc": "172105",
+"score": 0.625,
+"desc": "Egg rolls, vegetable, frozen, prepared",
+"count": 0,
+"full": false
+},
+"Sansai Mixed Rice": {
+"fdc": "169726",
+"score": 0.435,
+"desc": "Wild rice, raw",
+"count": 0,
+"full": false
+},
+"Stewed Cannellini Beans w/ Tomatoes": {
+"fdc": "169885",
+"score": 0.475,
+"desc": "Beans, liquid from stewed kidney beans",
+"count": 0,
+"full": false
+},
+"Japanese Curry": {
+"fdc": "169941",
+"score": 0.56,
+"desc": "Persimmons, japanese, raw",
+"count": 0,
+"full": false
+},
+"BBQ Chicken Quesadilla": {
+"fdc": "170765",
+"score": 0.6,
+"desc": "Fast foods, quesadilla, with chicken",
+"count": 0,
+"full": false
+},
+"Vegetable Yakisoba": {
+"fdc": "169277",
+"score": 0.518,
+"desc": "Salsify, (vegetable oyster), raw",
+"count": 0,
+"full": false
+},
+"Smoky Chick'n Quesadilla": {
+"fdc": "170303",
+"score": 0.375,
+"desc": "CHICK-FIL-A, Chick-n-Strips",
+"count": 0,
+"full": false
+},
+"Chicken Katsu": {
+"fdc": "171116",
+"score": 0.685,
+"desc": "Chicken, ground, raw",
+"count": 0,
+"full": false
+},
+"Chicken & Sundried Tomato Pizza": {
+"fdc": "171116",
+"score": 0.497,
+"desc": "Chicken, ground, raw",
+"count": 0,
+"full": false
+},
+"Mashed Potatoes": {
+"fdc": "169768",
+"score": 0.875,
+"desc": "Potatoes, mashed, ready-to-eat",
+"count": 0,
+"full": true
+},
+"Basmati Rice": {
 "fdc": "169726",
 "score": 0.56,
 "desc": "Wild rice, raw",
 "count": 0,
 "full": false
 },
-"Shiso leaves": {
-"fdc": "168385",
-"score": 0.56,
-"desc": "Amaranth leaves, raw",
+"Spicy Mayo Sauce": {
+"fdc": "171610",
+"score": 0.375,
+"desc": "Sauce, worcestershire",
 "count": 0,
 "full": false
 },
-"Tofu Soft": {
-"fdc": "174292",
-"score": 0.875,
-"desc": "MORI-NU, Tofu, silken, soft",
+"Pastrami Burger": {
+"fdc": "172927",
+"score": 0.5,
+"desc": "Pastrami, turkey",
+"count": 0,
+"full": false
+},
+"Fried Calamari, Spinach, & Fennel Pita Sandwich": {
+"fdc": "168462",
+"score": 0.435,
+"desc": "Spinach, raw",
+"count": 0,
+"full": false
+},
+"Daube Beef Provençal": {
+"fdc": "168608",
+"score": 0.393,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 0,
+"full": false
+},
+"Jalapeño Popper Pizza": {
+"fdc": "168957",
+"score": 0.333,
+"desc": "Pizza rolls, frozen, unprepared",
+"count": 0,
+"full": false
+},
+"Chicken Tikka": {
+"fdc": "171116",
+"score": 0.685,
+"desc": "Chicken, ground, raw",
+"count": 0,
+"full": false
+},
+"Pork Carnitas Nachos w/ Monterrey Jack Cheese Sauce": {
+"fdc": "167902",
+"score": 0.417,
+"desc": "Pork, fresh, ground, raw",
+"count": 0,
+"full": false
+},
+"Flaming Hot Cheetos Pizza": {
+"fdc": "170106",
+"score": 0.31,
+"desc": "Peppers, hot chili, red, raw",
+"count": 0,
+"full": false
+},
+"Roasted Summer Squash w/ Caramelized Onions": {
+"fdc": "169289",
+"score": 0.527,
+"desc": "Squash, summer, scallop, raw",
+"count": 0,
+"full": false
+},
+"Induur Roasted Tri-Color Cauliflower": {
+"fdc": "169986",
+"score": 0.46,
+"desc": "Cauliflower, raw",
+"count": 0,
+"full": false
+},
+"Greek Honey Pistachio Cake": {
+"fdc": "169640",
+"score": 0.458,
+"desc": "Honey",
+"count": 0,
+"full": false
+},
+"Japanese Freestyle Bowl": {
+"fdc": "169941",
+"score": 0.435,
+"desc": "Persimmons, japanese, raw",
+"count": 0,
+"full": false
+},
+"Beef Gyudon": {
+"fdc": "168608",
+"score": 0.518,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 0,
+"full": false
+},
+"Carne Asada Bowl": {
+"fdc": "172097",
+"score": 0.286,
+"desc": "Chili con carne with beans, canned entree",
+"count": 0,
+"full": false
+},
+"Beyond Beef Bowl": {
+"fdc": "168608",
+"score": 0.393,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 0,
+"full": false
+},
+"Wilted Collard Greens": {
+"fdc": "169226",
+"score": 0.435,
+"desc": "Dandelion greens, raw",
+"count": 0,
+"full": false
+},
+"Grilled Cheese Spanakopita": {
+"fdc": "170786",
+"score": 0.545,
+"desc": "Fast foods, grilled chicken in tortilla, with lettuce, cheese, and ranch sauce",
+"count": 0,
+"full": false
+},
+"Habanero Pickled Red Onions": {
+"fdc": "170000",
+"score": 0.497,
+"desc": "Onions, raw",
+"count": 0,
+"full": false
+},
+"Bibimbap Bowl": {
+"fdc": "173339",
+"score": 0.394,
+"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
+"count": 0,
+"full": false
+},
+"Vegetarian Bibimbap Bowl": {
+"fdc": "169068",
+"score": 0.395,
+"desc": "Vegetarian fillets",
+"count": 0,
+"full": false
+},
+"BBQ Chipotle Chicken Thigh": {
+"fdc": "169396",
+"score": 1.0,
+"desc": "Peppers, ancho, dried",
+"count": 0,
+"curated": true
+},
+"Roasted Carrots": {
+"fdc": "170393",
+"score": 0.685,
+"desc": "Carrots, raw",
+"count": 0,
+"full": false
+},
+"Chicken Teriyaki": {
+"fdc": "170705",
+"score": 0.788,
+"desc": "SUBWAY, sweet onion chicken teriyaki sub on white bread with lettuce, tomato and sweet onion sauce",
 "count": 0,
 "full": true
 },
-"Wakame Seaweed": {
-"fdc": "170496",
-"score": 1.06,
-"desc": "Seaweed, wakame, raw",
+"Glazed Pork Adobo": {
+"fdc": "167902",
+"score": 0.56,
+"desc": "Pork, fresh, ground, raw",
+"count": 0,
+"full": false
+},
+"Halal Herbs de Provencal Chicken Thigh": {
+"fdc": "173627",
+"score": 1.0,
+"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+"count": 0,
+"curated": true
+},
+"Koshari Lentil, Chickpea, and Saute Rice": {
+"fdc": "173757",
+"score": 1.0,
+"desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+"count": 0,
+"curated": true
+},
+"Channa Chaat Masala": {
+"fdc": "171181",
+"score": 0.3,
+"desc": "SMART SOUP, Indian Bean Masala",
+"count": 0,
+"full": false
+},
+"Japanese Karaage Popcorn Chicken": {
+"fdc": "170737",
+"score": 0.542,
+"desc": "KFC, Popcorn Chicken",
+"count": 0,
+"full": false
+},
+"Spicy Pork Okonomiyaki": {
+"fdc": "167902",
+"score": 0.56,
+"desc": "Pork, fresh, ground, raw",
+"count": 0,
+"full": false
+},
+"Fried Egg": {
+"fdc": "173423",
+"score": 0.917,
+"desc": "Egg, whole, cooked, fried",
 "count": 0,
 "full": true
+},
+"Tuna Poke Tostada": {
+"fdc": "170432",
+"score": 0.393,
+"desc": "Pokeberry shoots, (poke), raw",
+"count": 0,
+"full": false
+},
+"Beet Poke Tostada": {
+"fdc": "170375",
+"score": 0.435,
+"desc": "Beet greens, raw",
+"count": 0,
+"full": false
+},
+"Egg and Tomato Salad": {
+"fdc": "167704",
+"score": 0.713,
+"desc": "Salad dressing, bacon and tomato",
+"count": 0,
+"full": false
+},
+"Chicken Sinigang": {
+"fdc": "171116",
+"score": 0.685,
+"desc": "Chicken, ground, raw",
+"count": 0,
+"full": false
+},
+"Naan Bread": {
+"fdc": "171845",
+"score": 0.833,
+"desc": "Bread, naan, plain, commercially prepared, refrigerated",
+"count": 0,
+"full": true
+},
+"Udon Noodles": {
+"fdc": "169742",
+"score": 0.5,
+"desc": "Rice noodles, dry",
+"count": 0,
+"full": false
+},
+"Gyudon Beef": {
+"fdc": "168608",
+"score": 0.518,
+"desc": "Beef, grass-fed, ground, raw",
+"count": 0,
+"full": false
+},
+"Teriyaki Grilled Salmon": {
+"fdc": "173688",
+"score": 0.393,
+"desc": "Fish, salmon, chinook, raw",
+"count": 0,
+"full": false
 },
 "Flour Type 00 Organic Italian Giusto's": {
 "fdc": "168812",
@@ -12472,27 +13669,6 @@
 "desc": "Frozen novelties, ice type, italian, restaurant-prepared",
 "count": 0,
 "full": false
-},
-"Jalapeno Pepper Can": {
-"fdc": "168576",
-"score": 0.435,
-"desc": "Peppers, jalapeno, raw",
-"count": 0,
-"full": false
-},
-"Imitation Crabmeat": {
-"fdc": "167730",
-"score": 0.438,
-"desc": "Milk, imitation, non-soy",
-"count": 0,
-"full": false
-},
-"Blueberries": {
-"fdc": "171711",
-"score": 1.06,
-"desc": "Blueberries, raw",
-"count": 0,
-"full": true
 },
 "Light and Medium Rye Flour": {
 "fdc": "168887",
@@ -12508,75 +13684,12 @@
 "count": 0,
 "full": true
 },
-"Potato Diced 3/4\"": {
-"fdc": "168446",
-"score": 0.895,
-"desc": "Potato flour",
-"count": 0,
-"full": true
-},
-"Cotija Cheese": {
-"fdc": "170898",
-"score": 0.875,
-"desc": "Cheese, mexican, queso cotija",
-"count": 0,
-"full": true
-},
-"Tuna Fresh Ground": {
-"fdc": "173706",
-"score": 0.893,
-"desc": "Fish, tuna, fresh, bluefin, raw",
-"count": 0,
-"full": true
-},
 "Milk": {
 "fdc": "170875",
 "score": 0.875,
 "desc": "Milk, low sodium, fluid",
 "count": 0,
 "full": true
-},
-"Plain Yogurt": {
-"fdc": "171284",
-"score": 0.917,
-"desc": "Yogurt, plain, whole milk",
-"count": 0,
-"full": true
-},
-"Asian Vegetable Mix": {
-"fdc": "169777",
-"score": 0.542,
-"desc": "Spanish rice mix, dry mix, prepared (with canola/vegetable oil blend or diced tomatoes and margarine)",
-"count": 0,
-"full": false
-},
-"Mushroom Sliced 1/2\"": {
-"fdc": "169376",
-"score": 0.86,
-"desc": "Mushroom, white, exposed to ultraviolet light, raw",
-"count": 0,
-"full": true
-},
-"Cabbage Napa": {
-"fdc": "168572",
-"score": 0.917,
-"desc": "Cabbage, napa, cooked",
-"count": 0,
-"full": true
-},
-"Rock Sugar": {
-"fdc": "168175",
-"score": 0.518,
-"desc": "Sugar-apples, (sweetsop), raw",
-"count": 0,
-"full": false
-},
-"Seasoning Pho Vegetable": {
-"fdc": "169277",
-"score": 0.393,
-"desc": "Salsify, (vegetable oyster), raw",
-"count": 0,
-"full": false
 },
 "Sliced Oyster Mushrooms": {
 "fdc": "168580",
@@ -12592,40 +13705,12 @@
 "count": 0,
 "curated": true
 },
-"Shortening": {
-"fdc": "173584",
-"score": 1.0,
-"desc": "Shortening, vegetable, household, composite",
-"count": 0,
-"curated": true
-},
 "Baby Lima Beans": {
 "fdc": "174255",
 "score": 0.917,
 "desc": "Lima beans, thin seeded (baby), mature seeds, raw",
 "count": 0,
 "full": true
-},
-"Blackberries": {
-"fdc": "173946",
-"score": 1.06,
-"desc": "Blackberries, raw",
-"count": 0,
-"full": true
-},
-"Spicy Tuna Roll": {
-"fdc": "173706",
-"score": 0.393,
-"desc": "Fish, tuna, fresh, bluefin, raw",
-"count": 0,
-"full": false
-},
-"California Roll": {
-"fdc": "171706",
-"score": 0.56,
-"desc": "Avocados, raw, California",
-"count": 0,
-"full": false
 },
 "Pepperoni": {
 "fdc": "174593",
@@ -12687,111 +13772,6 @@
 "fdc": "167714",
 "score": 0.435,
 "desc": "Hearts of palm, raw",
-"count": 0,
-"full": false
-},
-"Shrimp Bay": {
-"fdc": "175179",
-"score": 0.56,
-"desc": "Crustaceans, shrimp, raw",
-"count": 0,
-"full": false
-},
-"Everything Flatbread Cracker": {
-"fdc": "172750",
-"score": 0.375,
-"desc": "Cracker, meal",
-"count": 0,
-"full": false
-},
-"Red Grapes Emperor": {
-"fdc": "174683",
-"score": 0.623,
-"desc": "Grapes, red or green (European type, such as Thompson seedless), raw",
-"count": 0,
-"full": false
-},
-"Seedless Green Grapes": {
-"fdc": "174683",
-"score": 0.904,
-"desc": "Grapes, red or green (European type, such as Thompson seedless), raw",
-"count": 0,
-"full": true
-},
-"Caramel Sauce Topping": {
-"fdc": "171610",
-"score": 0.375,
-"desc": "Sauce, worcestershire",
-"count": 0,
-"full": false
-},
-"Battered Chicken Thigh for Stir Fry": {
-"fdc": "173627",
-"score": 1.0,
-"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
-"count": 0,
-"curated": true
-},
-"Skinless Boneless Chicken Thigh": {
-"fdc": "173627",
-"score": 1.0,
-"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
-"count": 0,
-"curated": true
-},
-"Impossible Meat/Beyond": {
-"fdc": "174268",
-"score": 0.395,
-"desc": "Meat extender",
-"count": 0,
-"full": false
-},
-"Beef Flap": {
-"fdc": "172174",
-"score": 1.0,
-"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
-"count": 0,
-"curated": true
-},
-"Rice Noodle": {
-"fdc": "169726",
-"score": 0.56,
-"desc": "Wild rice, raw",
-"count": 0,
-"full": false
-},
-"Baby Bok Choy": {
-"fdc": "170390",
-"score": 1.0,
-"desc": "Cabbage, chinese (pak-choi), raw",
-"count": 0,
-"curated": true
-},
-"Baked Tofu": {
-"fdc": "167722",
-"score": 0.52,
-"desc": "Tofu yogurt",
-"count": 0,
-"full": false
-},
-"Seasoning Pho Beef": {
-"fdc": "168608",
-"score": 0.393,
-"desc": "Beef, grass-fed, ground, raw",
-"count": 0,
-"full": false
-},
-"Limes": {
-"fdc": "168155",
-"score": 1.06,
-"desc": "Limes, raw",
-"count": 0,
-"full": true
-},
-"Herb Basil Thai Fresh": {
-"fdc": "172232",
-"score": 0.5,
-"desc": "Basil, fresh",
 "count": 0,
 "full": false
 },
@@ -12865,13 +13845,6 @@
 "count": 0,
 "full": false
 },
-"Tortilla Corn 6\"": {
-"fdc": "175036",
-"score": 1.0,
-"desc": "Tortillas, ready-to-bake or -fry, corn",
-"count": 0,
-"curated": true
-},
 "Celery Seed": {
 "fdc": "170920",
 "score": 0.917,
@@ -12885,13 +13858,6 @@
 "desc": "Soup, bean with pork, canned, condensed",
 "count": 0,
 "full": false
-},
-"Red Onion Sliced 1/8\"": {
-"fdc": "170000",
-"score": 1.0,
-"desc": "Onions, raw",
-"count": 0,
-"curated": true
 },
 "processed with alkali": {
 "fdc": "169594",
@@ -12970,89 +13936,12 @@
 "count": 0,
 "full": false
 },
-"Pork Link 1oz Collagen Casing Raw Frozen Sausage": {
-"fdc": "173859",
-"score": 0.698,
-"desc": "Sausage, pork, chorizo, link or ground, raw",
-"count": 0,
-"full": false
-},
-"Vitamin B1": {
-"fdc": "170876",
-"score": 0.812,
-"desc": "Milk, dry, whole, with added vitamin D",
-"count": 0,
-"full": true
-},
-"Vitamin B2": {
-"fdc": "170876",
-"score": 0.812,
-"desc": "Milk, dry, whole, with added vitamin D",
-"count": 0,
-"full": true
-},
-"Turkey, Sausage, & Egg English Muffin Sandwich": {
-"fdc": "172034",
-"score": 0.611,
-"desc": "Fast foods, english muffin, with egg, cheese, and sausage",
-"count": 0,
-"full": false
-},
-"Breakfast Ham, Cheese, & Egg Croissant": {
-"fdc": "173270",
-"score": 0.725,
-"desc": "Fast foods, croissant, with egg, cheese, and ham",
-"count": 0,
-"full": false
-},
-"Strawberry Iced Mocha Coffee": {
-"fdc": "174119",
-"score": 0.656,
-"desc": "Beverages, coffee, ready to drink, iced, mocha, milk based",
-"count": 0,
-"full": false
-},
 "Italian Tuna Sandwich": {
 "fdc": "170299",
 "score": 0.545,
 "desc": "Fast foods, submarine sandwich, tuna on white bread with lettuce and tomato",
 "count": 0,
 "full": false
-},
-"Breakfast Skillet Bowl": {
-"fdc": "168278",
-"score": 0.372,
-"desc": "Pork, cured, breakfast strips, raw or unheated",
-"count": 0,
-"full": false
-},
-"Vegetarian Breakfast Skillet": {
-"fdc": "169068",
-"score": 0.395,
-"desc": "Vegetarian fillets",
-"count": 0,
-"full": false
-},
-"Chicken Vegetable Dumplings": {
-"fdc": "171149",
-"score": 0.6,
-"desc": "Soup, chicken vegetable, canned, condensed",
-"count": 0,
-"full": false
-},
-"Speical K Berry": {
-"fdc": "167630",
-"score": 0.445,
-"desc": "Chilchen (Red Berry Beverage) (Navajo)",
-"count": 0,
-"full": false
-},
-"Honey Nut Cherrios": {
-"fdc": "169640",
-"score": 1.0,
-"desc": "Honey",
-"count": 0,
-"curated": true
 },
 "Grilled Chicken": {
 "fdc": "173312",
@@ -13152,13 +14041,6 @@
 "count": 0,
 "full": false
 },
-"Cucumber & Avocado Roll": {
-"fdc": "169225",
-"score": 0.56,
-"desc": "Cucumber, peeled, raw",
-"count": 0,
-"full": false
-},
 "Spicy Pomodoro Gnocchi": {
 "fdc": "170338",
 "score": 0.312,
@@ -13172,13 +14054,6 @@
 "desc": "Cheese, mozzarella, whole milk",
 "count": 0,
 "curated": true
-},
-"Fruit Cup": {
-"fdc": "170402",
-"score": 0.56,
-"desc": "Chayote, fruit, raw",
-"count": 0,
-"full": false
 },
 "Rotini w/ Onions & Blue Cheese": {
 "fdc": "172175",
@@ -13201,20 +14076,6 @@
 "count": 0,
 "full": false
 },
-"Korean Beef Bulgogi Bento Box": {
-"fdc": "168608",
-"score": 0.293,
-"desc": "Beef, grass-fed, ground, raw",
-"count": 0,
-"full": false
-},
-"Impossible Mapo Tofu Bento Box": {
-"fdc": "167722",
-"score": 0.295,
-"desc": "Tofu yogurt",
-"count": 0,
-"full": false
-},
 "Lebanese Beef Pita": {
 "fdc": "168608",
 "score": 0.393,
@@ -13229,45 +14090,10 @@
 "count": 0,
 "full": false
 },
-"Orange Chicken Bowl": {
-"fdc": "167679",
-"score": 0.625,
-"desc": "Restaurant, Chinese, orange chicken",
-"count": 0,
-"full": false
-},
-"Teriyaki Chicken Bowl": {
-"fdc": "173339",
-"score": 0.808,
-"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
-"count": 0,
-"full": true
-},
-"Impossible Bowl": {
-"fdc": "173339",
-"score": 0.394,
-"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
-"count": 0,
-"full": false
-},
 "Bean & Cheese Bowl": {
 "fdc": "173336",
 "score": 0.625,
 "desc": "Burrito, bean and cheese, frozen",
-"count": 0,
-"full": false
-},
-"Vegetable Pho Noodle Soup": {
-"fdc": "171166",
-"score": 0.5,
-"desc": "Soup, cream of vegetable, dry, powder",
-"count": 0,
-"full": false
-},
-"Beef Pho": {
-"fdc": "168608",
-"score": 0.518,
-"desc": "Beef, grass-fed, ground, raw",
 "count": 0,
 "full": false
 },
@@ -13410,27 +14236,6 @@
 "desc": "Cheese, mozzarella, whole milk",
 "count": 0,
 "curated": true
-},
-"Smoked Salmon Bagel": {
-"fdc": "173687",
-"score": 0.625,
-"desc": "Fish, salmon, chinook, smoked",
-"count": 0,
-"full": false
-},
-"Butter Croissant": {
-"fdc": "173410",
-"score": 1.0,
-"desc": "Butter, salted",
-"count": 0,
-"curated": true
-},
-"Cheese Danish": {
-"fdc": "172754",
-"score": 0.917,
-"desc": "Danish pastry, cheese",
-"count": 0,
-"full": true
 },
 "Mexican Sonrisa Lager": {
 "fdc": "171288",
@@ -13579,41 +14384,6 @@
 "count": 0,
 "full": false
 },
-"Ham & Swiss Croissant": {
-"fdc": "173863",
-"score": 1.0,
-"desc": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
-"count": 0,
-"curated": true
-},
-"Cereal Bircher Muesli": {
-"fdc": "174650",
-"score": 0.333,
-"desc": "Milk and cereal bar",
-"count": 0,
-"full": false
-},
-"Vegan Cereal Muesli": {
-"fdc": "174650",
-"score": 0.333,
-"desc": "Milk and cereal bar",
-"count": 0,
-"full": false
-},
-"Apples & Peanut Butter Box": {
-"fdc": "169869",
-"score": 0.542,
-"desc": "Peanut butter, reduced sodium",
-"count": 0,
-"full": false
-},
-"Protein, Cheese, and Cracker Box": {
-"fdc": "169769",
-"score": 0.544,
-"desc": "Macaroni and cheese, box mix with cheese sauce, unprepared",
-"count": 0,
-"full": false
-},
 "Vegetarian Tagliata Salad": {
 "fdc": "169068",
 "score": 0.395,
@@ -13655,13 +14425,6 @@
 "desc": "Tofu yogurt",
 "count": 0,
 "full": false
-},
-"Roast Beef Sandwich": {
-"fdc": "170791",
-"score": 0.9,
-"desc": "ARBY'S, roast beef sandwich, classic",
-"count": 0,
-"full": true
 },
 "Cheerios Cereal": {
 "fdc": "174650",
@@ -13971,27 +14734,6 @@
 "count": 0,
 "full": false
 },
-"Avocado Spring Roll": {
-"fdc": "171706",
-"score": 1.0,
-"desc": "Avocados, raw, California",
-"count": 0,
-"curated": true
-},
-"Shrimp Spring Roll": {
-"fdc": "175179",
-"score": 0.435,
-"desc": "Crustaceans, shrimp, raw",
-"count": 0,
-"full": false
-},
-"Lemon Pepper Chicken Wings": {
-"fdc": "167674",
-"score": 0.5,
-"desc": "Restaurant, Chinese, lemon chicken",
-"count": 0,
-"full": false
-},
 "Mojo Pork Tenderloin": {
 "fdc": "168249",
 "score": 0.643,
@@ -14027,24 +14769,10 @@
 "count": 0,
 "full": false
 },
-"Seaweed Soup": {
-"fdc": "168456",
-"score": 0.56,
-"desc": "Seaweed, irishmoss, raw",
-"count": 0,
-"full": false
-},
 "Korean Pork & Chive Pancake": {
 "fdc": "167902",
 "score": 0.497,
 "desc": "Pork, fresh, ground, raw",
-"count": 0,
-"full": false
-},
-"Japanese Beef Bowl": {
-"fdc": "169941",
-"score": 0.435,
-"desc": "Persimmons, japanese, raw",
 "count": 0,
 "full": false
 },
@@ -14059,13 +14787,6 @@
 "fdc": "170338",
 "score": 0.312,
 "desc": "POPEYES, Spicy Chicken Strips, analyzed 2006",
-"count": 0,
-"full": false
-},
-"Sausage & Pancakes": {
-"fdc": "174617",
-"score": 0.56,
-"desc": "Sausage, turkey, fresh, raw",
 "count": 0,
 "full": false
 },
@@ -14101,41 +14822,6 @@
 "fdc": "171631",
 "score": 0.56,
 "desc": "Sausage, Italian, pork, mild, raw",
-"count": 0,
-"full": false
-},
-"Turkey Sausage Breakfast Burrito": {
-"fdc": "174600",
-"score": 0.772,
-"desc": "Sausage, turkey, breakfast links, mild, raw",
-"count": 0,
-"full": false
-},
-"Yogurt & Egg Protein Box": {
-"fdc": "171287",
-"score": 0.497,
-"desc": "Egg, whole, raw, fresh",
-"count": 0,
-"full": false
-},
-"Chicken Salad Protein Box": {
-"fdc": "171116",
-"score": 0.497,
-"desc": "Chicken, ground, raw",
-"count": 0,
-"full": false
-},
-"Chorizo Breakfast Burrito": {
-"fdc": "170787",
-"score": 0.556,
-"desc": "Fast foods, breakfast burrito, with egg, cheese, and sausage",
-"count": 0,
-"full": false
-},
-"Pre-Workout Protein Box": {
-"fdc": "174276",
-"score": 0.291,
-"desc": "Soy protein isolate",
 "count": 0,
 "full": false
 },
@@ -14216,76 +14902,6 @@
 "count": 0,
 "full": true
 },
-"Yellow Pea Protein": {
-"fdc": "174276",
-"score": 1.0,
-"desc": "Soy protein isolate",
-"count": 0,
-"curated": true
-},
-"Avocado Oil": {
-"fdc": "171706",
-"score": 1.0,
-"desc": "Avocados, raw, California",
-"count": 0,
-"curated": true
-},
-"Red Lentil Protein": {
-"fdc": "169977",
-"score": 0.435,
-"desc": "Cabbage, red, raw",
-"count": 0,
-"full": false
-},
-"2% Or Less Of Methylcellulose": {
-"fdc": "171017",
-"score": 0.425,
-"desc": "Oil, sunflower, linoleic (less than 60%)",
-"count": 0,
-"full": false
-},
-"Pea Starch": {
-"fdc": "167989",
-"score": 0.425,
-"desc": "Candies, gumdrops, starch jelly pieces",
-"count": 0,
-"full": false
-},
-"Champagne Vinegar": {
-"fdc": "172237",
-"score": 0.5,
-"desc": "Vinegar, distilled",
-"count": 0,
-"full": false
-},
-"Soy Sauce Mushroom": {
-"fdc": "174277",
-"score": 1.0,
-"desc": "Soy sauce made from soy and wheat (shoyu)",
-"count": 0,
-"curated": true
-},
-"Chow Mein Noodles": {
-"fdc": "168905",
-"score": 0.938,
-"desc": "Noodles, chinese, chow mein",
-"count": 0,
-"full": true
-},
-"Young Chow Vegetable Fried Rice": {
-"fdc": "167668",
-"score": 0.383,
-"desc": "Restaurant, Chinese, fried rice, without meat",
-"count": 0,
-"full": false
-},
-"Chinese Broccoli": {
-"fdc": "169404",
-"score": 1.06,
-"desc": "Broccoli, chinese, raw",
-"count": 0,
-"full": true
-},
 "Mezze Special": {
 "fdc": "172775",
 "score": 0.438,
@@ -14313,13 +14929,6 @@
 "desc": "Beef, grass-fed, ground, raw",
 "count": 0,
 "full": true
-},
-"Shaoxing Rice Wine": {
-"fdc": "169726",
-"score": 0.435,
-"desc": "Wild rice, raw",
-"count": 0,
-"full": false
 },
 "Tabasco Sauce 5oz": {
 "fdc": "174528",
@@ -14426,13 +15035,6 @@
 "count": 0,
 "curated": true
 },
-"Green Bean Stir Fry": {
-"fdc": "167745",
-"score": 0.372,
-"desc": "Turtle, green, raw",
-"count": 0,
-"full": false
-},
 "Golden Beet & Greens Salad w/ Blood Orange Mint Vinaigrette": {
 "fdc": "170375",
 "score": 0.497,
@@ -14468,13 +15070,6 @@
 "count": 0,
 "full": false
 },
-"Beef & Broccoli": {
-"fdc": "170379",
-"score": 0.685,
-"desc": "Broccoli, raw",
-"count": 0,
-"full": false
-},
 "Beef Fajitas": {
 "fdc": "168608",
 "score": 0.518,
@@ -14496,13 +15091,6 @@
 "count": 0,
 "full": false
 },
-"Orange Chicken": {
-"fdc": "167679",
-"score": 0.875,
-"desc": "Restaurant, Chinese, orange chicken",
-"count": 0,
-"full": true
-},
 "Plant-Based Tofu & Vegetable Sandwich": {
 "fdc": "167722",
 "score": 0.295,
@@ -14521,13 +15109,6 @@
 "fdc": "171116",
 "score": 0.497,
 "desc": "Chicken, ground, raw",
-"count": 0,
-"full": false
-},
-"BBQ Roast Pork": {
-"fdc": "168371",
-"score": 0.61,
-"desc": "Pork, Leg sirloin tip roast, boneless, separable lean and fat, raw",
 "count": 0,
 "full": false
 },
@@ -14643,27 +15224,6 @@
 "count": 0,
 "full": true
 },
-"Chinese Freestyle Bowl": {
-"fdc": "169404",
-"score": 0.435,
-"desc": "Broccoli, chinese, raw",
-"count": 0,
-"full": false
-},
-"Fish w/ Black Bean Sauce": {
-"fdc": "174531",
-"score": 0.5,
-"desc": "Sauce, fish, ready-to-serve",
-"count": 0,
-"full": false
-},
-"Eggplant & Tofu w/ Spicy Garlic Sauce": {
-"fdc": "169228",
-"score": 0.46,
-"desc": "Eggplant, raw",
-"count": 0,
-"full": false
-},
 "Tofu Miso Ramen": {
 "fdc": "172442",
 "score": 0.52,
@@ -14762,33 +15322,12 @@
 "count": 0,
 "full": false
 },
-"Jasmine Rice": {
-"fdc": "169753",
-"score": 1.0,
-"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
-"count": 0,
-"curated": true
-},
-"Eggplant & Tofu W/ Spicy Garlic Sauce": {
-"fdc": "169228",
-"score": 0.46,
-"desc": "Eggplant, raw",
-"count": 0,
-"full": false
-},
 "Halal Julienne Chicken Thigh": {
 "fdc": "173627",
 "score": 1.0,
 "desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
 "count": 0,
 "curated": true
-},
-"Tri Color Quinoa": {
-"fdc": "168874",
-"score": 0.375,
-"desc": "Quinoa, uncooked",
-"count": 0,
-"full": false
 },
 "Potato Red Diced 1/2\"": {
 "fdc": "169977",
@@ -14859,13 +15398,6 @@
 "desc": "Bagels, wheat",
 "count": 0,
 "full": false
-},
-"Chicken Thigh Diced 1/2\"": {
-"fdc": "173627",
-"score": 1.0,
-"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
-"count": 0,
-"curated": true
 },
 "Wine Sauterne": {
 "fdc": "172240",
@@ -15014,26 +15546,12 @@
 "count": 0,
 "full": false
 },
-"Seafood, Leek & Tomato Chowder": {
-"fdc": "170461",
-"score": 0.333,
-"desc": "Tomato powder",
-"count": 0,
-"full": false
-},
 "Moroccan Roasted Carrots": {
 "fdc": "170393",
 "score": 0.56,
 "desc": "Carrots, raw",
 "count": 0,
 "full": false
-},
-"Chicken": {
-"fdc": "171116",
-"score": 1.06,
-"desc": "Chicken, ground, raw",
-"count": 0,
-"full": true
 },
 "Stuffed Shells w/ Marinara": {
 "fdc": "167525",
@@ -15062,13 +15580,6 @@
 "desc": "Pasta, dry, unenriched",
 "count": 0,
 "full": false
-},
-"Spinach & Roasted Pepper Bulgur Wheat": {
-"fdc": "168462",
-"score": 1.0,
-"desc": "Spinach, raw",
-"count": 0,
-"curated": true
 },
 "Chicken Nachos w/ Cheese Sauce": {
 "fdc": "170785",
@@ -15270,13 +15781,6 @@
 "fdc": "169228",
 "score": 0.685,
 "desc": "Eggplant, raw",
-"count": 0,
-"full": false
-},
-"Four Grain Waffles": {
-"fdc": "168012",
-"score": 0.542,
-"desc": "Van's, The Perfect 10, Crispy Six Whole Grain + Four Seed Baked Crackers, Gluten Free",
 "count": 0,
 "full": false
 },
@@ -15735,13 +16239,6 @@
 "count": 0,
 "full": false
 },
-"Korean Egg Sandwich": {
-"fdc": "171287",
-"score": 0.56,
-"desc": "Egg, whole, raw, fresh",
-"count": 0,
-"full": false
-},
 "Kalua Pork Sandwich": {
 "fdc": "174583",
 "score": 0.625,
@@ -16113,13 +16610,6 @@
 "count": 0,
 "full": false
 },
-"Pan Roasted Brussels Sprouts": {
-"fdc": "170383",
-"score": 0.685,
-"desc": "Brussels sprouts, raw",
-"count": 0,
-"full": false
-},
 "Chili Tofu Over Quinoa Vegetable Pilaf": {
 "fdc": "167722",
 "score": 0.27,
@@ -16274,13 +16764,6 @@
 "count": 0,
 "full": false
 },
-"Brown Jasmine Rice": {
-"fdc": "169753",
-"score": 1.0,
-"desc": "Rice, white, long-grain, regular, cooked, enriched, with salt",
-"count": 0,
-"curated": true
-},
 "Bulgur Bean Stacker": {
 "fdc": "170688",
 "score": 0.5,
@@ -16358,24 +16841,10 @@
 "count": 0,
 "full": true
 },
-"Dark Chocolate Loaf": {
-"fdc": "170271",
-"score": 0.625,
-"desc": "Chocolate, dark, 45- 59% cacao solids",
-"count": 0,
-"full": false
-},
 "Grilled Kennebec Potato": {
 "fdc": "168446",
 "score": 0.395,
 "desc": "Potato flour",
-"count": 0,
-"full": false
-},
-"Lemon Poppy Bread": {
-"fdc": "167747",
-"score": 0.435,
-"desc": "Lemon juice, raw",
 "count": 0,
 "full": false
 },
@@ -16385,27 +16854,6 @@
 "desc": "Squash, zucchini, baby, raw",
 "count": 0,
 "full": false
-},
-"Apricot Almond Bar": {
-"fdc": "167562",
-"score": 0.6,
-"desc": "Candies, ALMOND JOY Candy Bar",
-"count": 0,
-"full": false
-},
-"Sirloin Steak Quesadilla": {
-"fdc": "172174",
-"score": 1.0,
-"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
-"count": 0,
-"curated": true
-},
-"Cheese Quesadilla": {
-"fdc": "169034",
-"score": 0.875,
-"desc": "ON THE BORDER, cheese quesadilla",
-"count": 0,
-"full": true
 },
 "Crispy Quinoa-Coated Chicken Breast w/ Dandelion Greens": {
 "fdc": "171052",
@@ -16596,13 +17044,6 @@
 "count": 0,
 "full": false
 },
-"Squash Chayote": {
-"fdc": "170402",
-"score": 0.56,
-"desc": "Chayote, fruit, raw",
-"count": 0,
-"full": false
-},
 "Mushroom Chanterelle": {
 "fdc": "168422",
 "score": 0.56,
@@ -16623,13 +17064,6 @@
 "desc": "Candies, white chocolate",
 "count": 0,
 "full": false
-},
-"Beef Chuck Roll": {
-"fdc": "173075",
-"score": 0.885,
-"desc": "Beef, New Zealand, imported, chuck eye roll, separable lean only, raw",
-"count": 0,
-"full": true
 },
 "Green Beans Trimmed": {
 "fdc": "169961",
@@ -16687,20 +17121,6 @@
 "count": 0,
 "full": false
 },
-"Chicken Kathi Roll": {
-"fdc": "174608",
-"score": 0.6,
-"desc": "Chicken breast, roll, oven-roasted",
-"count": 0,
-"full": false
-},
-"Red Velvet Torte w/ Champagne Mousse": {
-"fdc": "169977",
-"score": 0.335,
-"desc": "Cabbage, red, raw",
-"count": 0,
-"full": false
-},
 "Pork & Vegetable Dumpling": {
 "fdc": "169773",
 "score": 0.583,
@@ -16712,13 +17132,6 @@
 "fdc": "168107",
 "score": 0.446,
 "desc": "Rice cake, cracker (include hain mini rice cakes)",
-"count": 0,
-"full": false
-},
-"Black Eyed Peas & Collard Greens": {
-"fdc": "169226",
-"score": 0.335,
-"desc": "Dandelion greens, raw",
 "count": 0,
 "full": false
 },
@@ -16743,24 +17156,10 @@
 "count": 0,
 "full": false
 },
-"Cioppino Flatbread": {
-"fdc": "167945",
-"score": 0.438,
-"desc": "Focaccia, Italian flatbread, plain",
-"count": 0,
-"full": false
-},
 "Patty Melt": {
 "fdc": "171512",
 "score": 0.458,
 "desc": "Chicken patty, frozen, uncooked",
-"count": 0,
-"full": false
-},
-"Santa Maria Rubbed Grilled Tofu": {
-"fdc": "167722",
-"score": 0.295,
-"desc": "Tofu yogurt",
 "count": 0,
 "full": false
 },
@@ -16806,27 +17205,6 @@
 "count": 0,
 "full": false
 },
-"Orange Chipotle Herb Marinated Grilled Chicken Thigh": {
-"fdc": "169396",
-"score": 1.0,
-"desc": "Peppers, ancho, dried",
-"count": 0,
-"curated": true
-},
-"Chayote Squash, Heirloom Bean Stew, & Kale Bowl": {
-"fdc": "168421",
-"score": 0.417,
-"desc": "Kale, raw",
-"count": 0,
-"full": false
-},
-"Mixed Grain Pita": {
-"fdc": "172671",
-"score": 0.6,
-"desc": "Biscuits, mixed grain, refrigerated dough",
-"count": 0,
-"full": false
-},
 "Yukon Gold Potato & Cauliflower Mash": {
 "fdc": "169986",
 "score": 0.46,
@@ -16834,52 +17212,10 @@
 "count": 0,
 "full": false
 },
-"Cajun Shrimp Flatbread w/ BBQ Sauce": {
-"fdc": "175179",
-"score": 0.335,
-"desc": "Crustaceans, shrimp, raw",
-"count": 0,
-"full": false
-},
 "Seafood Bianco Pizza": {
 "fdc": "168957",
 "score": 0.333,
 "desc": "Pizza rolls, frozen, unprepared",
-"count": 0,
-"full": false
-},
-"BBQ Tofu Flatbread": {
-"fdc": "167722",
-"score": 0.395,
-"desc": "Tofu yogurt",
-"count": 0,
-"full": false
-},
-"Malt-O-Meal": {
-"fdc": "171674",
-"score": 0.875,
-"desc": "Cereals, MALT-O-MEAL, chocolate, dry",
-"count": 0,
-"full": true
-},
-"Cranberry Apple Water": {
-"fdc": "174140",
-"score": 0.583,
-"desc": "Beverages, cranberry-apple juice drink, bottled",
-"count": 0,
-"full": false
-},
-"Chayote & Apple Butter": {
-"fdc": "170402",
-"score": 0.435,
-"desc": "Chayote, fruit, raw",
-"count": 0,
-"full": false
-},
-"Farro, White Bean, & Endive Flatbread": {
-"fdc": "168412",
-"score": 0.46,
-"desc": "Endive, raw",
 "count": 0,
 "full": false
 },
@@ -16904,13 +17240,6 @@
 "count": 0,
 "curated": true
 },
-"Three Cheese & Tomato Pizza": {
-"fdc": "170774",
-"score": 0.475,
-"desc": "PIZZA HUT 14\" Cheese Pizza, Stuffed Crust",
-"count": 0,
-"full": false
-},
 "Mango Blueberry Compote": {
 "fdc": "169091",
 "score": 0.375,
@@ -16929,13 +17258,6 @@
 "fdc": "169547",
 "score": 0.372,
 "desc": "Beef, tenderloin, separable lean and fat, trimmed to 1/8\" fat, prime, raw",
-"count": 0,
-"full": false
-},
-"Baked Yam Slices": {
-"fdc": "170072",
-"score": 0.583,
-"desc": "Yam, cooked, boiled, drained, or baked, without salt",
 "count": 0,
 "full": false
 },
@@ -17044,13 +17366,6 @@
 "count": 0,
 "full": false
 },
-"Blueberry & Roasted Red Grape Marmalade": {
-"fdc": "167805",
-"score": 0.338,
-"desc": "Ruby Red grapefruit juice blend (grapefruit, grape, apple), OCEAN SPRAY, bottled, with added vitamin C",
-"count": 0,
-"full": false
-},
 "Korean Bulgogi Tacos with Kimchi Slaw": {
 "fdc": "168409",
 "score": 0.268,
@@ -17111,13 +17426,6 @@
 "fdc": "170935",
 "score": 0.875,
 "desc": "Spices, sage, ground",
-"count": 0,
-"full": true
-},
-"Jackfruit": {
-"fdc": "174687",
-"score": 1.06,
-"desc": "Jackfruit, raw",
 "count": 0,
 "full": true
 },
@@ -17237,13 +17545,6 @@
 "fdc": "168305",
 "score": 0.623,
 "desc": "Pork, fresh, loin, country-style ribs, separable lean only, raw",
-"count": 0,
-"full": false
-},
-"Pear-Date Compote": {
-"fdc": "168393",
-"score": 0.36,
-"desc": "Balsam-pear (bitter gourd), pods, raw",
 "count": 0,
 "full": false
 },
@@ -17471,27 +17772,6 @@
 "count": 0,
 "curated": true
 },
-"Greek Lemon Herb Potatoes": {
-"fdc": "171310",
-"score": 0.458,
-"desc": "Yogurt, Greek, nonfat, lemon blend, CHOBANI",
-"count": 0,
-"full": false
-},
-"Green Jade Delight": {
-"fdc": "167745",
-"score": 0.435,
-"desc": "Turtle, green, raw",
-"count": 0,
-"full": false
-},
-"Powdered Sugar 1# Box": {
-"fdc": "169656",
-"score": 1.0,
-"desc": "Sugars, powdered",
-"count": 0,
-"curated": true
-},
 "Bavarian Bratwurst Sausage": {
 "fdc": "174617",
 "score": 0.435,
@@ -17674,13 +17954,6 @@
 "count": 0,
 "full": false
 },
-"Chinese Style Spare Ribs": {
-"fdc": "168305",
-"score": 0.497,
-"desc": "Pork, fresh, loin, country-style ribs, separable lean only, raw",
-"count": 0,
-"full": false
-},
 "Seasonal Field Green Salad, Mixed Grains & Avocado Bowl": {
 "fdc": "169057",
 "score": 0.287,
@@ -17807,13 +18080,6 @@
 "count": 0,
 "curated": true
 },
-"Lemon Cream Cheese Pancake": {
-"fdc": "173418",
-"score": 1.0,
-"desc": "Cheese, cream",
-"count": 0,
-"curated": true
-},
 "Pork Ramen with Red Miso": {
 "fdc": "167902",
 "score": 0.46,
@@ -17897,13 +18163,6 @@
 "desc": "Pumpkin flowers, raw",
 "count": 0,
 "full": false
-},
-"Agar Agar": {
-"fdc": "169280",
-"score": 0.935,
-"desc": "Seaweed, agar, raw",
-"count": 0,
-"full": true
 },
 "Yucca Fries": {
 "fdc": "167672",
@@ -18178,13 +18437,6 @@
 "count": 0,
 "curated": true
 },
-"Korean Garlic Fries": {
-"fdc": "169230",
-"score": 0.56,
-"desc": "Garlic, raw",
-"count": 0,
-"full": false
-},
 "Chocolate Caramel Cake": {
 "fdc": "174935",
 "score": 0.6,
@@ -18294,13 +18546,6 @@
 "fdc": "169726",
 "score": 0.435,
 "desc": "Wild rice, raw",
-"count": 0,
-"full": false
-},
-"Green Bean, Quinoa, & Kabocha Squash Salad": {
-"fdc": "169057",
-"score": 0.35,
-"desc": "Salad dressing, green goddess, regular",
 "count": 0,
 "full": false
 },
@@ -18500,13 +18745,6 @@
 "count": 0,
 "full": false
 },
-"Tri-Tip, Cardamom Brown Rice, & Poached Egg Bowl": {
-"fdc": "172174",
-"score": 1.0,
-"desc": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, raw",
-"count": 0,
-"curated": true
-},
 "Coffee Crusted Beef Tri-Tip": {
 "fdc": "172174",
 "score": 1.0,
@@ -18674,13 +18912,6 @@
 "desc": "Soy sauce made from soy and wheat (shoyu)",
 "count": 0,
 "curated": true
-},
-"Chicken 8 Cut": {
-"fdc": "171116",
-"score": 1.06,
-"desc": "Chicken, ground, raw",
-"count": 0,
-"full": true
 },
 "Lettuce Spring Mix": {
 "fdc": "168431",
@@ -18927,13 +19158,6 @@
 "count": 0,
 "full": false
 },
-"Spinach, Arugula, & White Bean Guacamole Wrap": {
-"fdc": "171706",
-"score": 1.0,
-"desc": "Avocados, raw, California",
-"count": 0,
-"curated": true
-},
 "Mojo-Marinated Grilled Tofu": {
 "fdc": "167722",
 "score": 0.333,
@@ -18945,13 +19169,6 @@
 "fdc": "170284",
 "score": 0.56,
 "desc": "Barley, pearled, raw",
-"count": 0,
-"full": false
-},
-"Boston Baked Lentils": {
-"fdc": "172420",
-"score": 0.56,
-"desc": "Lentils, raw",
 "count": 0,
 "full": false
 },
@@ -19067,13 +19284,6 @@
 "count": 0,
 "full": false
 },
-"Nashville Hot Fish Sandwich": {
-"fdc": "170330",
-"score": 0.475,
-"desc": "BURGER KING, Premium Fish Sandwich",
-"count": 0,
-"full": false
-},
 "Chocolate & Caramel Cream Cake": {
 "fdc": "168130",
 "score": 0.646,
@@ -19094,13 +19304,6 @@
 "desc": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
 "count": 0,
 "curated": true
-},
-"Chicken Pibil Nachos w/ Jalapeno Cheese Sauce": {
-"fdc": "170785",
-"score": 0.443,
-"desc": "Fast foods, crispy chicken in tortilla, with lettuce, cheese, and ranch sauce",
-"count": 0,
-"full": false
 },
 "Moroccan Salmon": {
 "fdc": "173688",
@@ -19179,47 +19382,12 @@
 "count": 0,
 "full": false
 },
-"Pork Torta Ahogada": {
-"fdc": "167902",
-"score": 0.56,
-"desc": "Pork, fresh, ground, raw",
-"count": 0,
-"full": false
-},
-"Jackfruit Torta Ahogada": {
-"fdc": "174687",
-"score": 0.56,
-"desc": "Jackfruit, raw",
-"count": 0,
-"full": false
-},
-"Hot Dog Beef Olvera": {
-"fdc": "168560",
-"score": 0.5,
-"desc": "Pickle relish, hot dog",
-"count": 0,
-"full": false
-},
-"Chicken Tinga Chilaquiles": {
-"fdc": "171116",
-"score": 0.56,
-"desc": "Chicken, ground, raw",
-"count": 0,
-"full": false
-},
 "Halal Sage Chicken Thigh": {
 "fdc": "173627",
 "score": 1.0,
 "desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
 "count": 0,
 "curated": true
-},
-"Jackfruit Birria Ramen": {
-"fdc": "174687",
-"score": 0.56,
-"desc": "Jackfruit, raw",
-"count": 0,
-"full": false
 },
 "Lamb Meatball w/ Spaghetti Squash & Zaatar Pesto": {
 "fdc": "169298",
@@ -19246,13 +19414,6 @@
 "fdc": "167902",
 "score": 0.435,
 "desc": "Pork, fresh, ground, raw",
-"count": 0,
-"full": false
-},
-"Jackfruit Tinga Chilaquiles": {
-"fdc": "174687",
-"score": 0.56,
-"desc": "Jackfruit, raw",
 "count": 0,
 "full": false
 },
@@ -19330,13 +19491,6 @@
 "fdc": "169376",
 "score": 0.36,
 "desc": "Mushroom, white, exposed to ultraviolet light, raw",
-"count": 0,
-"full": false
-},
-"Beef Birria Ramen": {
-"fdc": "171614",
-"score": 0.6,
-"desc": "Soup, ramen noodle, beef flavor, dry",
 "count": 0,
 "full": false
 },
@@ -20229,13 +20383,6 @@
 "count": 0,
 "full": false
 },
-"Banana Pecan Buckwheat Pancake": {
-"fdc": "170286",
-"score": 0.458,
-"desc": "Buckwheat",
-"count": 0,
-"full": false
-},
 "Cheese Ravioli w/ Mushroom Sauce": {
 "fdc": "169037",
 "score": 0.67,
@@ -20334,20 +20481,6 @@
 "count": 0,
 "full": false
 },
-"Mango IQF Large": {
-"fdc": "169091",
-"score": 0.875,
-"desc": "Mango, dried, sweetened",
-"count": 0,
-"full": true
-},
-"Wild Rice": {
-"fdc": "169726",
-"score": 1.06,
-"desc": "Wild rice, raw",
-"count": 0,
-"full": true
-},
 "Dr. Finkelstein Brain Dome": {
 "fdc": "168264",
 "score": 0.352,
@@ -20373,20 +20506,6 @@
 "fdc": "168136",
 "score": 0.625,
 "desc": "Ice creams, chocolate, rich",
-"count": 0,
-"full": false
-},
-"Carbonara Pizza": {
-"fdc": "168957",
-"score": 0.458,
-"desc": "Pizza rolls, frozen, unprepared",
-"count": 0,
-"full": false
-},
-"Spanish Style Trout": {
-"fdc": "170085",
-"score": 0.583,
-"desc": "Tomato products, canned, sauce, spanish style",
 "count": 0,
 "full": false
 },
@@ -20418,24 +20537,10 @@
 "count": 0,
 "curated": true
 },
-"Albacore Tuna, Beet, Roasted Potato, & Egg Salad": {
-"fdc": "173343",
-"score": 0.529,
-"desc": "Potato salad with egg",
-"count": 0,
-"full": false
-},
 "Soba Noodle Salad w/ Chicken & Asian Vegetables": {
 "fdc": "171116",
 "score": 0.435,
 "desc": "Chicken, ground, raw",
-"count": 0,
-"full": false
-},
-"Tempeh Enchilada": {
-"fdc": "174272",
-"score": 0.645,
-"desc": "Tempeh",
 "count": 0,
 "full": false
 },
@@ -20453,66 +20558,10 @@
 "count": 0,
 "full": false
 },
-"Beef Lavash": {
-"fdc": "168608",
-"score": 0.518,
-"desc": "Beef, grass-fed, ground, raw",
-"count": 0,
-"full": false
-},
-"Chicken, Sweet Potato, Cauliflower Over Wheatberry Bowl": {
-"fdc": "169303",
-"score": 0.441,
-"desc": "Sweet potato leaves, raw",
-"count": 0,
-"full": false
-},
-"Butternut Squash Scramble over Savory Grits & Black Beans": {
-"fdc": "173735",
-"score": 1.0,
-"desc": "Beans, black, mature seeds, cooked, boiled, without salt",
-"count": 0,
-"curated": true
-},
-"Grilled Kalbi Beef Burger": {
-"fdc": "168720",
-"score": 0.42,
-"desc": "Beef, loin, top loin, separable lean and fat, trimmed to 1/8\" fat, select, cooked, grilled",
-"count": 0,
-"full": false
-},
 "Lamb Kabsa": {
 "fdc": "174370",
 "score": 0.685,
 "desc": "Lamb, ground, raw",
-"count": 0,
-"full": false
-},
-"Artichokes": {
-"fdc": "169236",
-"score": 0.935,
-"desc": "Jerusalem-artichokes, raw",
-"count": 0,
-"full": true
-},
-"Halal Garlic Chicken Thigh": {
-"fdc": "173627",
-"score": 1.0,
-"desc": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
-"count": 0,
-"curated": true
-},
-"Butternut Squash Wild Rice W/ Scallops": {
-"fdc": "169726",
-"score": 0.61,
-"desc": "Wild rice, raw",
-"count": 0,
-"full": false
-},
-"Mixed Vegetable Fritto": {
-"fdc": "172281",
-"score": 0.6,
-"desc": "Babyfood, dinner, mixed vegetable, junior",
 "count": 0,
 "full": false
 },
@@ -20527,13 +20576,6 @@
 "fdc": "169977",
 "score": 0.435,
 "desc": "Cabbage, red, raw",
-"count": 0,
-"full": false
-},
-"Spicy Chicken Booldak": {
-"fdc": "170338",
-"score": 0.625,
-"desc": "POPEYES, Spicy Chicken Strips, analyzed 2006",
 "count": 0,
 "full": false
 },
@@ -20586,13 +20628,6 @@
 "count": 0,
 "full": false
 },
-"Chicken Potsticker": {
-"fdc": "171116",
-"score": 0.685,
-"desc": "Chicken, ground, raw",
-"count": 0,
-"full": false
-},
 "Pasta w/ Eggplant, Tomatoes, & Olives": {
 "fdc": "169228",
 "score": 0.497,
@@ -20604,13 +20639,6 @@
 "fdc": "169068",
 "score": 0.395,
 "desc": "Vegetarian fillets",
-"count": 0,
-"full": false
-},
-"Teriyaki Tofu Bowl": {
-"fdc": "173339",
-"score": 0.538,
-"desc": "Rice bowl with chicken, frozen entree, prepared (includes fried, teriyaki, and sweet and sour varieties)",
 "count": 0,
 "full": false
 },
@@ -21353,7 +21381,7 @@
 "fdc": "170931",
 "score": 1.0,
 "desc": "Spices, pepper, black",
-"count": 70,
+"count": 75,
 "curated": true
 },
 "Pico De Gallo": {
