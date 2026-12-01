@@ -597,6 +597,19 @@ def main():
     BAR = re.compile(r"yogurt|acai|açaí|dole whip|frozen|soft serve|sundae|ice cream", re.I)
     on_own = {r[1] for v in venues if v["kind"] == "ayce" for ms in v["menu"].values()
               for rows in ms.values() for r in rows if not out.get(r[1], {}).get("b")}
+    # banana on a bar is always half a banana, sliced -- its own item, so the hall's whole
+    # banana keeps its own serving
+    for rec in [r for r in out.values() if r.get("b") and BAR.search(r["n"])]:
+        for g in rec["b"]:
+            for i, c in enumerate(g):
+                src = out.get(c)
+                if src and src.get("v") and re.fullmatch(r"bananas?", src["n"], re.I):
+                    if "half-banana" not in out:
+                        out["half-banana"] = {**src, "n": "Banana (\u00bd, sliced)", "s": "\u00bd banana",
+                                              "g": round(src["g"] / 2, 1), "p": [0, "", "", "whole"],
+                                              "v": [round_sig(x / 2) for x in src["v"]]}
+                        out["half-banana"].pop("note", None)
+                    g[i] = "half-banana"
     tops = {c for rec in out.values() if rec.get("b") and BAR.search(rec["n"]) for g in rec["b"] for c in g}
     tops |= {r[1] for v in venues for ms in v["menu"].values() for rows in ms.values()
              for r in rows if r[0].strip().lower() == "toppings" and v["kind"] != "ayce"}
