@@ -19,12 +19,12 @@
 <style>
 html{touch-action:pan-x pan-y}   /* no pinch or double-tap zoom; Safari ignores user-scalable=no */
 :root{
-  --paper:#e9edf2; --card:#ffffff; --card-2:#f4f7fa;
+  --paper:#edf2f7; --card:#ffffff; --card-2:#f4f7fa;
   --ink:#14202c; --ink-2:#556879; --ink-3:#8496a5;
   --line:#d3dde6; --line-soft:#e4ebf1;
-  --accent:#9a5c0a; --accent-soft:#f7ead6;
-  --blue:#1f5379; --flag:#9c3226; --flag-soft:#f7e2de; --ok:#2c6249;
-  --r:10px; --r-s:6px; --r-xs:3px; --tally:#14202c; --tally-ink:#e9edf2; --shadow:0 1px 2px rgba(20,32,44,.06),0 2px 8px rgba(20,32,44,.04);
+  --accent:#1f6aa5; --accent-soft:#e3eef8; --gold:#ffd100; --gold-soft:#fff6cc; --gold-ink:#7a5a00;
+  --blue:#2774ae; --flag:#9c3226; --flag-soft:#f7e2de; --ok:#2c6249;
+  --r:14px; --r-s:9px; --r-xs:5px; --tally:#003b5c; --tally-ink:#eef4fa; --shadow:0 1px 2px rgba(20,32,44,.06),0 2px 8px rgba(20,32,44,.04);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
@@ -33,9 +33,9 @@ html{touch-action:pan-x pan-y}   /* no pinch or double-tap zoom; Safari ignores 
     --paper:#0e151d; --card:#161f29; --card-2:#1c2733;
     --ink:#e7edf3; --ink-2:#9dafbd; --ink-3:#71838f;
     --line:#2a3743; --line-soft:#212d38;
-    --accent:#e5a75a; --accent-soft:#3a2c17;
+    --accent:#ffd100; --accent-soft:#2c2a14; --gold:#ffd100; --gold-soft:#2c2a14; --gold-ink:#ffd100;
     --blue:#7db3d8; --flag:#e08a7c; --flag-soft:#37211d; --ok:#74bb9b;
-    --shadow:none; --tally:#070c11;
+    --shadow:none; --tally:#06223a;
   }
 }
 :root[data-theme="dark"]{
@@ -43,9 +43,9 @@ html{touch-action:pan-x pan-y}   /* no pinch or double-tap zoom; Safari ignores 
   --paper:#0e151d; --card:#161f29; --card-2:#1c2733;
   --ink:#e7edf3; --ink-2:#9dafbd; --ink-3:#71838f;
   --line:#2a3743; --line-soft:#212d38;
-  --accent:#e5a75a; --accent-soft:#3a2c17;
+  --accent:#ffd100; --accent-soft:#2c2a14; --gold:#ffd100; --gold-soft:#2c2a14; --gold-ink:#ffd100;
   --blue:#7db3d8; --flag:#e08a7c; --flag-soft:#37211d; --ok:#74bb9b;
-  --shadow:none; --tally:#070c11;
+  --shadow:none; --tally:#06223a;
 }
 
 *{box-sizing:border-box}
@@ -59,6 +59,12 @@ h1{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:28
   line-height:.95;margin:0;text-transform:uppercase}
 h1 span{color:var(--accent)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:38px;height:38px;flex:none}
+.brand h1{white-space:nowrap}
+.headbtns{display:flex;gap:6px;min-width:0}
+#weightBtn{flex:none}
+#who{overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:130px}
 .who{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
   font:inherit;font-size:12px;padding:6px 11px;border-radius:var(--r-s);cursor:pointer;white-space:nowrap}
 .who:focus-visible,.icon:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -78,7 +84,7 @@ h1 span{color:var(--accent)}
 .deckbar button{appearance:none;flex:1;border:1px solid transparent;background:transparent;
   font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink-2);padding:8px 6px;border-radius:var(--r-s);cursor:pointer}
-.deckbar button[aria-selected="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.deckbar button[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .swipehint{font-size:11px;color:var(--ink-3);text-align:center;letter-spacing:.03em}
 @media (hover:hover) and (pointer:fine){.swipehint{display:none}}
 /* One pane per screen. The deck must be flush: with padding on a scroll container the
@@ -99,7 +105,7 @@ h1 span{color:var(--accent)}
   font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:13.5px;
   letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);
   padding:9px 3px 8px;line-height:1.1;box-shadow:inset 0 -2px 0 transparent}
-.tab[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.tab[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
 @media (hover:hover){.tab:hover{color:var(--ink)}}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
@@ -119,8 +125,8 @@ h1 span{color:var(--accent)}
   text-transform:uppercase;letter-spacing:.05em}
 .meal h3 small{font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:11px;
   letter-spacing:0;text-transform:none;color:var(--ink-3);margin-left:6px}
-.plate{border-color:var(--accent)}
-.plate > header{align-items:center;background:var(--accent-soft)}
+.plate{border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+.plate > header{align-items:center;background:var(--gold-soft)}
 .plate > header > div{min-width:0}
 .plate h3 small{display:block;margin:3px 0 0;line-height:1.35}
 .mealkcal{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px;line-height:1;
@@ -278,8 +284,8 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   border:1px solid var(--accent);border-radius:var(--r-xs);padding:0 4px;margin-left:5px;white-space:nowrap}
 
 /* sticky tally */
-.bar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));height:3px;background:rgba(255,255,255,.16);z-index:3}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .18s ease}
+.bar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));height:4px;background:rgba(255,255,255,.16);z-index:3}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:0 3px 3px 0;transition:width .18s ease}
 .bar b{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.55)}
 .total{position:fixed;left:0;right:0;bottom:0;background:var(--tally);color:var(--tally-ink);z-index:3;
   border:0;border-top:1px solid var(--line);width:100%;text-align:left;font:inherit;cursor:pointer;display:block}
@@ -288,6 +294,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 12px}
 .total .big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:29px;line-height:1;
   font-variant-numeric:tabular-nums}
+.total .big span{color:var(--gold)}
 .total .big small{font-size:11.5px;font-weight:600;letter-spacing:.08em;opacity:.6;margin-left:5px}
 .tallylbl{flex-basis:100%;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -296,15 +303,40 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 .macros .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;line-height:1}
 .macros .l{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;opacity:.6;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.btn.danger{background:var(--flag);border-color:var(--flag);color:#fff}
+/* add to home screen */
+.a2hs{background:var(--card);border:1.5px solid var(--blue);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow)}
+.a2hs h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;margin:0 0 6px;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.a2hs ol{margin:0 0 4px;padding-left:20px;font-size:13.5px;line-height:1.55}
+.a2hs .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.a2hs svg{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* weight */
+.wform{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px}
+.wform .fld{flex:1;margin:0}
+.wchart{width:100%;height:auto;display:block;margin:6px 0 2px}
+.wchart .grid{stroke:var(--line-soft);stroke-width:1}
+.wchart .ln{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.wchart .ar{fill:var(--blue);opacity:.1}
+.wchart .dt{fill:var(--card);stroke:var(--blue);stroke-width:2}
+.wchart .dt.last{fill:var(--gold);stroke:var(--blue)}
+.wchart text{fill:var(--ink-3);font:11px "IBM Plex Sans",sans-serif}
+.wstat{display:flex;gap:16px;font-size:12.5px;color:var(--ink-2);margin:2px 0 8px}
+.wstat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="head">
-    <h1>Bruin <span>Swipe</span> Card</h1>
-    <button class="who" id="who" type="button">…</button>
+    <div class="brand"><img src="icons/bear.svg" alt="" width="40" height="40"><h1>Bruin <span>Swipe</span></h1></div>
+    <div class="headbtns">
+      <button class="who" id="weightBtn" type="button">Weight</button>
+      <button class="who" id="who" type="button">…</button>
+    </div>
   </header>
+
+  <div class="a2hs" id="a2hs" hidden></div>
 
   <div class="search">
     <input id="q" type="search" autocomplete="off" placeholder="Search every dining item…"
@@ -367,6 +399,26 @@ html:has(.sheet:not([hidden])){overflow:hidden}
     <div class="btns">
       <button class="btn ghost" id="logClear" type="button">Clear day</button>
       <button class="btn" id="logClose" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- weight -->
+<div class="sheet" id="weightSheet" hidden>
+  <div class="card2" role="dialog" aria-modal="true" aria-labelledby="weightTitle">
+    <h2 id="weightTitle">Weight</h2>
+    <p class="sub">One weigh-in a day; logging again the same day replaces it. Saved on this device.</p>
+    <div class="wform">
+      <div class="fld">
+        <label for="wVal">Today (lb)</label>
+        <input id="wVal" type="number" inputmode="decimal" min="50" max="700" step="0.1" placeholder="lb">
+      </div>
+      <button class="btn" id="wSave" type="button">Log</button>
+    </div>
+    <div id="wOut"></div>
+    <div class="btns">
+      <span></span>
+      <button class="btn" id="wClose" type="button">Done</button>
     </div>
   </div>
 </div>
@@ -445,7 +497,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-11-03a";
+var BUILD = "2026-12-01a";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -500,7 +552,21 @@ var DIETS = [
   {k:"vegetarian", n:"Vegetarian", bad:/\b(beef|steak|pork|bacon|ham|sausage|chicken|turkey|lamb|fish|salmon|tuna|shrimp|anchov|gelatin|carnitas|katsu|gyudon|riblet|brisket|pastrami|prosciutto|pepperoni|meatball)\b/i},
   {k:"nopork",     n:"No pork", bad:/\b(pork|bacon|ham|prosciutto|pancetta|carnitas|chorizo|pepperoni|sausage|riblet|al pastor|lard)\b/i},
   {k:"noredmeat",  n:"No red meat", bad:/\b(beef|steak|lamb|pork|bacon|ham|brisket|tri.?tip|sirloin|veal|carnitas|gyudon|riblet|pastrami|meatball)\b/i},
-  {k:"nodairy",    n:"No dairy", bad:/\b(milk|cheese|butter|cream|yogurt|yoghurt|queso|ghee|custard|gelato)\b/i},
+  {k:"nodairy",    n:"No dairy", tags:["dairy"], bad:/\b(milk|cheese|butter|cream|yogurt|yoghurt|queso|ghee|custard|gelato)\b/i},
+  // UCLA tags every item with its allergens and with vegan/halal, so these read the tags;
+  // `need` is a tag an item must carry, `unless` a tag that lets a `bad` name through
+  {k:"vegan",      n:"Vegan", need:"vegan"},
+  {k:"pescatarian",n:"Pescatarian", bad:/\b(beef|steak|pork|bacon|ham|sausage|chicken|turkey|lamb|carnitas|katsu|gyudon|riblet|brisket|pastrami|prosciutto|pepperoni|meatball|chorizo|burger|tri.?tip|carne|barbacoa|pastor|gelatin)\b/i},
+  {k:"halal",      n:"Halal", tags:["alcohol"], unless:"halal",
+   bad:/\b(beef|steak|pork|bacon|ham|sausage|chicken|turkey|lamb|carnitas|katsu|gyudon|riblet|brisket|pastrami|prosciutto|pepperoni|meatball|chorizo|burger|tri.?tip|carne|barbacoa|pastor|gelatin|lard)\b/i},
+  {k:"nobeef",     n:"No beef", bad:/\b(beef|steak|brisket|tri.?tip|sirloin|burger|pastrami|carne asada|barbacoa|gyudon|meatball)\b/i},
+  {k:"glutenfree", n:"Gluten-free", tags:["gluten","wheat"]},
+  {k:"nonuts",     n:"No nuts", tags:["tree-nuts","peanut"]},
+  {k:"noshellfish",n:"No shellfish", tags:["crustacean-shellfish"], bad:/\b(shrimp|prawn|crab|lobster|crawfish|scallop|clam|mussel|oyster)\b/i},
+  {k:"nofish",     n:"No fish", tags:["fish"], bad:/\b(fish|salmon|tuna|cod|tilapia|halibut|anchov|sardine|bonito|pollock)\b/i},
+  {k:"noegg",      n:"No eggs", tags:["eggs"], bad:/\b(eggs?|omelet|omelette|frittata|quiche)\b/i},
+  {k:"nosoy",      n:"No soy", tags:["soy"]},
+  {k:"nosesame",   n:"No sesame", tags:["sesame"]},
   // Defined by what is in rather than what is out, so this one is an allowlist: meat,
   // eggs, dairy, fruit, carrots, rice and potatoes, and nothing else. `deny` wins
   // over `allow`, which is how a vegetable dish that happens to name a meat -- chicken
@@ -802,9 +868,13 @@ function blocked(it){
       if (!D.allow.test(n)) return true;             // anything unnamed is out
       continue;
     }
-    if (D.k === "vegetarian" && (it.t || []).indexOf("vegan") >= 0) continue;
-    if (D.k === "vegetarian" && (it.t || []).indexOf("vegetarian") >= 0) continue;
-    if (D.bad.test(hay)) return true;
+    var t = it.t || [];
+    if (D.k === "vegetarian" && (t.indexOf("vegan") >= 0 || t.indexOf("vegetarian") >= 0)) continue;
+    if (D.tags && D.tags.some(function(x){ return t.indexOf(x) >= 0; })) return true;
+    // a build is checked part by part; the hand-added fruit carries no UCLA tags
+    if (D.need && !it.b && t.indexOf(D.need) < 0 && !/^(banana|apple)$/i.test(it.n)) return true;
+    if (D.unless && t.indexOf(D.unless) >= 0) continue;
+    if (D.bad && D.bad.test(hay)) return true;
   }
   return false;
 }
@@ -1563,8 +1633,11 @@ function portionText(it, q){
     return q > 1 ? q + " of them" : "the whole thing";
   }
   if (style === "piece") {
-    var np = q % 1 ? q : Math.round(q);
-    return np + (np === 1 ? " piece \u00b7 about a palm" : " pieces");
+    // size it by something you can see: ounces, and a deck of cards is about 3 oz
+    var np = q % 1 ? q : Math.round(q), oz = (it.g || 0) / 28.35;
+    var each = !oz ? "" : " \u00b7 \u2248 " + (Math.round(oz * 2) / 2) + " oz" +
+      (oz >= 2.5 && oz <= 3.8 ? " (a deck of cards)" : oz < 2.5 ? " (half a palm)" : " (a palm)") + (np === 1 ? "" : " each");
+    return np + " " + (np === 1 ? p[1] || "piece" : p[2] || "pieces") + each;
   }
   if (!p[0]) return it.s || "";
   // count one serving, then multiply -- rounding the scaled weight drifts (5 x 2 eggs
@@ -1578,6 +1651,8 @@ function portionText(it, q){
   if (style === "halfcup") return n + " " + label + " \u00b7 " + cups(g, 226);
   if (style === "rice")    return n + " " + label + " \u2248 " + cups(g, 158);
   if (style === "basket")  return "\u2248 " + n + " " + label;
+  if (style === "bowl")    return n + " " + label + " \u00b7 " + cups(g, 240);
+  if (style === "plain")   return n + " " + label + " \u00b7 \u2248 " + cups(g, 150);
   return n + " " + label;
 }
 
@@ -1779,13 +1854,27 @@ function openLog(){
   document.getElementById("logNut").innerHTML = nutTable(sumVecs(log));
   logSheet.hidden = false;
 }
-document.getElementById("logClose").onclick = function(){ logSheet.hidden = true; };
-document.getElementById("logClear").onclick = function(){
-  if (!todayLog().length) { logSheet.hidden = true; return; }
+document.getElementById("logClose").onclick = function(){ disarmClear(); logSheet.hidden = true; };
+// clearing wipes the whole day, so the first tap only asks
+var clearArm = null, clearBtn = document.getElementById("logClear");
+function disarmClear(){
+  clearTimeout(clearArm); clearArm = null;
+  clearBtn.textContent = "Clear day"; clearBtn.className = "btn ghost";
+}
+clearBtn.onclick = function(){
+  var n = todayLog().length;
+  if (!n) { logSheet.hidden = true; return; }
+  if (!clearArm) {
+    clearBtn.textContent = "Sure? Clear all " + n + " item" + (n === 1 ? "" : "s");
+    clearBtn.className = "btn danger";
+    clearArm = setTimeout(disarmClear, 4000);
+    return;
+  }
+  disarmClear();
   me().log[dayKey()] = [];
   save(); tally(); openLog();
 };
-logSheet.onclick = function(ev){ if (ev.target === logSheet) logSheet.hidden = true; };
+logSheet.onclick = function(ev){ if (ev.target === logSheet) { disarmClear(); logSheet.hidden = true; } };
 document.getElementById("total").onclick = openLog;
 document.getElementById("askSame").onclick = function(){ document.getElementById("swipeAsk").hidden = true; };
 document.getElementById("askNew").onclick = function(){
@@ -1945,7 +2034,7 @@ document.getElementById("setupSave").onclick = function(){
     var n = parseInt(i.value, 10);
     meals[+i.getAttribute("data-day")] = isNaN(n) ? 3 : Math.max(0, Math.min(5, n));
   });
-  var rec = {goal: goal, diets: diets, rules: rules, log: old.log || {}, swipes: old.swipes || [],
+  var rec = {goal: goal, diets: diets, rules: rules, log: old.log || {}, swipes: old.swipes || [], weights: old.weights || {},
              plan: fPlan.value, meals: meals, planEnd: fEnd.value || PLAN_END};
   // the typed count is the truth as of now; blank means count from the plan's full allowance
   var left = parseInt(fLeft.value, 10);
@@ -1969,6 +2058,106 @@ function afterProfile(){
   document.getElementById("who").textContent = who ? who + " · " + (me().goal || 3100) : "set up";
   renderDeck(0); renderDeck(1); tally();
 }
+
+/* ------------------------------------------------------------------ weight
+
+   One number a day, kept for good (unlike the food log's fortnight), drawn as a line.  */
+
+var weightSheet = document.getElementById("weightSheet"), wVal = document.getElementById("wVal");
+function weights(){ var p = me(); if (!p.weights) p.weights = {}; return p.weights; }
+function weightChart(pts){
+  var W = 320, H = 150, L = 40, R = 10, T = 10, B = 22;
+  var ys = pts.map(function(p){ return p[1]; });
+  var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+  var pad = Math.max(1, (hi - lo) * 0.15); lo -= pad; hi += pad;
+  var t0 = keyDate(pts[0][0]).getTime(), t1 = keyDate(pts[pts.length - 1][0]).getTime();
+  function x(k){ return t1 === t0 ? (L + W - R) / 2 : L + (keyDate(k).getTime() - t0) / (t1 - t0) * (W - L - R); }
+  function y(v){ return T + (hi - v) / (hi - lo) * (H - T - B); }
+  var line = pts.map(function(p){ return x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1); }).join(" ");
+  var g = "";
+  [hi - pad, (hi + lo) / 2, lo + pad].forEach(function(v){
+    g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' +
+         '<text x="' + (L - 5) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + (hi - lo < 8 ? v.toFixed(1) : Math.round(v)) + '</text>';
+  });
+  function md(k){ return keyDate(k).toLocaleDateString(undefined, {month: "short", day: "numeric"}); }
+  return '<svg class="wchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Weight over time">' + g +
+    (pts.length > 1 ? '<polygon class="ar" points="' + x(pts[0][0]) + ',' + (H - B) + ' ' + line + ' ' +
+      x(pts[pts.length - 1][0]) + ',' + (H - B) + '"/><polyline class="ln" points="' + line + '"/>' : '') +
+    pts.map(function(p, i){
+      return '<circle class="dt' + (i === pts.length - 1 ? ' last' : '') + '" r="' + (i === pts.length - 1 ? 4.5 : 3) +
+             '" cx="' + x(p[0]) + '" cy="' + y(p[1]) + '"><title>' + md(p[0]) + ': ' + p[1] + ' lb</title></circle>';
+    }).join("") +
+    '<text x="' + L + '" y="' + (H - 5) + '">' + md(pts[0][0]) + '</text>' +
+    '<text x="' + (W - R) + '" y="' + (H - 5) + '" text-anchor="end">' + md(pts[pts.length - 1][0]) + '</text></svg>';
+}
+function renderWeight(){
+  var w = weights(), keys = Object.keys(w).sort(), out = document.getElementById("wOut");
+  wVal.value = w[dayKey()] || "";
+  if (!keys.length) { out.innerHTML = '<p class="empty">No weigh-ins yet. Log one and the graph starts.</p>'; return; }
+  var pts = keys.map(function(k){ return [k, w[k]]; });
+  var last = pts[pts.length - 1][1], first = pts[0][1];
+  var wk = pts.filter(function(p){ return p[0] >= addDays(dayKey(), -7); });
+  function diff(a){ var d = Math.round((last - a) * 10) / 10; return (d > 0 ? "+" : "") + d + " lb"; }
+  out.innerHTML = '<div class="wstat"><div><b>' + last + '</b>latest</div>' +
+    (wk.length > 1 ? '<div><b>' + diff(wk[0][1]) + '</b>this week</div>' : '') +
+    (pts.length > 1 ? '<div><b>' + diff(first) + '</b>since ' +
+      keyDate(pts[0][0]).toLocaleDateString(undefined, {month: "short", day: "numeric"}) + '</div>' : '') + '</div>' +
+    weightChart(pts) +
+    pts.slice(-5).reverse().map(function(p){
+      return '<div class="logrow"><span>' + keyDate(p[0]).toLocaleDateString(undefined,
+        {weekday: "short", month: "short", day: "numeric"}) + '</span><span style="font-variant-numeric:tabular-nums">' +
+        p[1] + ' lb</span><button class="x" type="button" data-wrm="' + p[0] + '" aria-label="Remove">×</button></div>';
+    }).join("");
+  out.querySelectorAll("[data-wrm]").forEach(function(b){
+    b.onclick = function(){ delete weights()[b.getAttribute("data-wrm")]; save(); renderWeight(); };
+  });
+}
+document.getElementById("weightBtn").onclick = function(){
+  if (!who) { openSetup(); return; }
+  renderWeight(); weightSheet.hidden = false;
+};
+document.getElementById("wSave").onclick = function(){
+  var v = parseFloat(wVal.value);
+  if (!(v >= 50 && v <= 700)) { wVal.focus(); return; }
+  weights()[dayKey()] = Math.round(v * 10) / 10;
+  save(); renderWeight();
+};
+document.getElementById("wClose").onclick = function(){ weightSheet.hidden = true; };
+weightSheet.onclick = function(ev){ if (ev.target === weightSheet) weightSheet.hidden = true; };
+
+/* ------------------------------------------------------------------ add to home screen
+
+   Only in a browser tab on a phone: once it is on the home screen it opens standalone and
+   this never shows. Dismissing it is remembered on the device.                          */
+
+var installEvt = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); installEvt = e; renderA2hs(); });
+function renderA2hs(){
+  var el = document.getElementById("a2hs");
+  var standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  var dismissed = false;
+  try { dismissed = localStorage.getItem("bruinswipe-a2hs") === "no"; } catch (e) {}
+  var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (standalone || dismissed || !(ios || /android/i.test(ua))) { el.hidden = true; return; }
+  var share = '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var plus = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  var steps = ios
+    ? '<li>Tap Share ' + share + ' (bottom bar in Safari, or next to the address bar)</li>' +
+      '<li>Scroll down, tap <b>Add to Home Screen</b> ' + plus + '</li><li>Tap <b>Add</b></li>'
+    : installEvt ? '<li>Tap <b>Install</b> below</li>'
+    : '<li>Tap the <b>&#8942;</b> menu (top right)</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b></li>';
+  el.innerHTML = '<h3>Put it on your home screen</h3><ol>' + steps + '</ol>' +
+    '<div class="acts"><button class="btn ghost" type="button" id="a2hsNo">Got it</button>' +
+    (installEvt ? '<button class="btn" type="button" id="a2hsGo">Install</button>' : '') + '</div>';
+  el.hidden = false;
+  document.getElementById("a2hsNo").onclick = function(){
+    try { localStorage.setItem("bruinswipe-a2hs", "no"); } catch (e) {}
+    el.hidden = true;
+  };
+  var go = document.getElementById("a2hsGo");
+  if (go) go.onclick = function(){ installEvt.prompt(); installEvt = null; el.hidden = true; };
+}
+renderA2hs();
 
 /* ------------------------------------------------------------------ deck swipe */
 
