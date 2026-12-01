@@ -497,7 +497,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-01b";
+var BUILD = "2026-12-01c";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -1140,6 +1140,7 @@ function mealWindow(v, meal){
 // true when this hall is actually serving this meal right now; falls back to the clock
 // for the few places UCLA publishes no hours for.
 function servingNow(v, meal){
+  if (closedToday(v)) return false;
   if (/all ?day/i.test(meal)) {            // a counter's one menu: open whenever any window is
     var w = windowsFor(v), n = nowMins();
     return !w || Object.keys(w).some(function(k){ return n >= w[k][0] && n < w[k][1]; });
@@ -1149,6 +1150,7 @@ function servingNow(v, meal){
 }
 // one line for the hall header: what is open, or what opens next
 function venueStatus(v){
+  if (closedToday(v)) return "Closed today";
   var w = windowsFor(v);
   if (!w) return "";
   var n = nowMins(), keys = Object.keys(w);
@@ -1494,10 +1496,19 @@ function plateCard(v, meal, rows){
 
 function menuDays(v){ return Object.keys(v.menu).sort(); }
 
+// UCLA posts a dated menu for every day a place is open (Feast skips weekends, Covel
+// Saturdays, finals week thins things out), so a day inside the scraped week with no menu
+// for a place means it is closed. Undated menus (the counters, the trucks) can't tell.
+// ponytail: published hours are too patchy to use for this -- De Neve has none some weekdays.
+function closedToday(v){
+  var t = dayKey(), ds = D.dates || [];
+  return !!v && !v.menu.standing && ds.length > 0 && t >= ds[0] && t <= ds[ds.length - 1] && !v.menu[t];
+}
 function pickDay(v, want){
   var days = menuDays(v);
   if (days.indexOf(want) >= 0) return want;
   var t = dayKey();
+  if (closedToday(v)) return t;
   if (days.indexOf(t) >= 0) return t;
   if (days.indexOf("standing") >= 0) return "standing";
   return days[days.length - 1];
@@ -1537,10 +1548,12 @@ function renderDeck(di){
   noteEl.hidden = !st && !v.note;
   var d = day[di] = pickDay(v, day[di]);
   var days = menuDays(v);
+  if (days.indexOf(d) < 0) days = days.concat(d).sort();   // today, closed: still pickable
   daySel.hidden = days.length < 2;
   daySel.innerHTML = days.map(function(x){
     var lbl = x === "standing" ? "Every day"
-      : new Date(x + "T12:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"});
+      : new Date(x + "T12:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}) +
+        (v.menu[x] ? "" : " · closed");
     return '<option value="' + x + '"' + (x === d ? " selected" : "") + ">" + lbl + "</option>";
   }).join("");
   daySel.onchange = function(){ day[di] = daySel.value; renderDeck(di); };
@@ -1603,7 +1616,8 @@ function renderDeck(di){
     menuEl.appendChild(sec);
   });
   if (!menuEl.children.length) menuEl.innerHTML = '<p class="empty">' +
-    (periods && !allMeals ? "Closed for the night." : "Nothing on this day\'s menu.") + "</p>";
+    (!v.menu[d] ? "Closed " + (d === dayKey() ? "today" : "this day") + ". UCLA has no menu up for it." :
+     periods && !allMeals ? "Closed for the night." : "Nothing on this day\'s menu.") + "</p>";
   if (periods) {
     var tg = document.createElement("button");
     tg.type = "button"; tg.className = "go";
