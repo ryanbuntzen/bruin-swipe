@@ -42,13 +42,27 @@ VENUE_NAME = {
 # (unit grams, singular, plural, style)  -- style drives the hint the app appends.
 PORTION = [
     # first: a sandwich is one sandwich, not the slices of ham inside it
-    (r"burger|sandwich|wrap|burrito|taco\b|calzone|panini|roll\b|bowl\b|plate\b|platter|croissant\b.*(ham|egg)|\bbox\b|hot ?dog|banh mi|stromboli|flatbread",
+    (r"burger|sandwich|wrap|burrito|taco\b|calzone|panini|roll\b|bowl\b|plate\b|platter|croissant\b.*(ham|egg)|\bbox\b|hot ?dog|banh mi|stromboli",
                                                             0,  "", "", "whole"),
+    # one serving is one of these: "1 slice", "1 cookie" -- unit "serving" = the whole serving
+    (r"pizza|flatbread",                               "serving", "slice", "slices", "count"),
+    (r"cookie|brownie|blondie|muffin|cupcake|danish|scone|croissant|turnover|fritter|biscuit|\bbar\b(?!.*salad)",
+                                                       "serving", "piece", "pieces", "count"),
+    (r"cake|\bpie\b|cheesecake|torte|quickbread|\bbread\b(?!.*pudding)|cobbler|crisp\b|tart\b",
+                                                       "serving", "slice", "slices", "count"),
+    (r"dressing|vinaigrette|sauce|salsa|aioli|mayo|spread|hummus|peanut butter|almond butter|cream cheese|tapenade|pesto|chutney|relish|guacamole|dip\b",
+                                                            15, "tbsp", "tbsp", "count"),
+    (r"soup|chowder|bisque|\bstew\b|chili\b|gumbo|congee|oatmeal|porridge|grits",
+                                                       "serving", "bowl", "bowls", "bowl"),
     (r"\bhard cooked egg|\bfried egg|poached egg",      50,  "egg", "eggs", "count"),
     (r"scrambled egg|omelet|egg white|^egg\b",           47,  "egg", "eggs", "worth"),
     (r"\bturkey bacon",                                  13,  "strip", "strips", "count"),
     (r"\bbacon\b",                                       15,  "strip", "strips", "count"),
-    (r"sausage|link|chorizo|hot ?dog|frank",              28,  "link", "links", "count"),
+    (r"sausage|link|chorizo|hot ?dog|frank|kielbasa|bratwurst", 28, "link", "links", "count"),
+    (r"\bwings?\b",                                       32,  "wing", "wings", "count"),
+    (r"shrimp|prawn",                                     12,  "shrimp", "shrimp", "count"),
+    (r"tri.?tip|flank|brisket|tenderloin|\broast\b|roast beef|prime rib|pork loin|leg of lamb",
+                                                           28,  "slice", "slices", "count"),
     (r"\bmilk\b|juice|spritzer|\bwater\b|kombucha|\bteas?\b", 240, "glass", "glasses", "count"),
     (r"yogurt|cottage cheese",                           113, "ladle", "ladles", "halfcup"),
     (r"sliced .*cheese|cheese.*slice|swiss|provolone|american cheese", 28, "slice", "slices", "count"),
@@ -57,7 +71,8 @@ PORTION = [
     (r"grape",                                             5,  "grape", "grapes", "handful"),
     (r"cantaloupe|watermelon|honeydew|\bmelon",           14,  "cube", "cubes", "cup"),
     (r"pineapple",                                        15,  "chunk", "chunks", "cup"),
-    (r"\bbanana\b|\bapple\b|\borange\b|\bkiwi\b|\bpear\b|\bpeach\b", 0, "medium", "medium", "whole"),
+    # the fruit itself, not apple pie or peach cobbler
+    (r"^(fuji |granny smith |pink lady |gala )?(banana|apple|oranges?|kiwi|pear|peach|plum|nectarine)s?$", 0, "medium", "medium", "whole"),
     (r"breast|thigh|drumstick|\bwing|chop\b|tenderloin|fillet|filet|steak|tri.?tip|\bribs?\b|patty|cutlet|fillet",
                                                             0,  "piece", "pieces", "piece"),
     (r"\bfries\b|tater tot",                             5.3, "fry", "fries", "basket"),
@@ -69,8 +84,8 @@ def portion_for(name, grams):
     import re as _r
     # a dish that only mentions an egg or a sausage (soup, stew, "x, y and polenta") is
     # served by the spoon, not counted in eggs or links
-    if _r.search(r"soup|stew|chili|curry|polenta|casserole|pasta|,|\band\b", name, _r.I) and \
-       not _r.search(PORTION[0][0], name, _r.I):
+    if _r.search(r"curry|polenta|casserole|pasta|,|\band\b", name, _r.I) and \
+       not _r.search(PORTION[0][0] + r"|soup|chowder|bisque|\bstew\b|chili\b", name, _r.I):
         return [120, "scoop", "scoops", "plain"] if grams else None
     for pat, unit, sing, plur, style in PORTION:
         if _r.search(pat, name, _r.I):
@@ -78,7 +93,7 @@ def portion_for(name, grams):
                 return [0, sing, plur, style]
             if not grams or not unit:
                 return None
-            return [unit, sing, plur, style]
+            return [grams if unit == "serving" else unit, sing, plur, style]
     if grams:
         return [120, "scoop", "scoops", "plain"]     # a serving spoon of something hot
     return None
@@ -133,12 +148,16 @@ def main():
         })
     venues.sort(key=lambda v: (v["kind"] != "ayce", v["n"]))
 
-    # UCLA never itemises hall drinks, but the milk is there (seen at De Neve, and
-    # reportedly Bruin Plate). Borrow The Study's milk panels and add them to every meal.
-    # Whole milk has no UCLA panel at all, so it comes from manual_items.json (USDA).
+    # UCLA never itemises hall drinks or the fruit bowl. Milk per hall is what Ryan has seen
+    # (Dec 2026); nonfat borrows The Study's panel, whole and 2% are USDA (manual_items.json).
+    # Every hall has bananas and apples out at every meal.
+    WHOLE, TWO, NONFAT = ["Beverages", "m-whole-milk"], ["Beverages", "m-2-milk"], ["Beverages", "6569"]
+    FRUIT = [["Fruit", "m-banana"], ["Fruit", "m-apple"]]
     HALL_MILK = {
-        "De Neve Dining": [["Beverages", "6570"], ["Beverages", "6569"], ["Beverages", "m-whole-milk"]],
-        "Bruin Plate":    [["Beverages", "6570"], ["Beverages", "6569"]],   # lowfat, nonfat
+        "De Neve Dining":  [WHOLE, TWO, NONFAT] + FRUIT,
+        "Feast at Rieber": [WHOLE, NONFAT] + FRUIT,
+        "Bruin Plate":     [TWO, NONFAT] + FRUIT,
+        "Covel Dining":    FRUIT,
     }
     for v in venues:
         for ms in v["menu"].values() if v["k"] in HALL_MILK else []:
@@ -276,6 +295,25 @@ def main():
                     if any(r[0] == "Yogurt Bar" for r in rows) and ["Yogurt Bar", "m-honey"] not in rows:
                         rows.append(["Yogurt Bar", "m-honey"])
 
+    # Bruin Plate lists its yogurt bar as loose rows; every other hall has it as one
+    # build-your-own. Fold the loose rows into one, yogurts first, then what goes on top.
+    BASE = re.compile(r"yogurt|cottage", re.I)
+    for v in venues:
+        if v["k"] != "Bruin Plate":
+            continue
+        parts = []
+        for ms in v["menu"].values():
+            for meal, rows in ms.items():
+                loose = [r for r in rows if r[0] == "Yogurt Bar" and r[1] in out and not out[r[1]].get("b")]
+                if not loose:
+                    continue
+                parts += [r[1] for r in loose if r[1] not in parts]
+                ms[meal] = [r for r in rows if r not in loose] + [["Yogurt Bar", "bp-yogurt-bar"]]
+        if parts:
+            base = [c for c in parts if BASE.search(out[c]["n"])]
+            out["bp-yogurt-bar"] = {"n": "Yogurt Bar", "b": [base, [c for c in parts if c not in base]]}
+
+
     # Cooked rice is 100-130 kcal per 100 g and dry rice about 360. Plain rice (rice, water,
     # salt, garlic or saffron) that comes out denser than cooked rice of its kind -- by more
     # than a quarter -- was worked out from rice that wasn't fully cooked; anything above ~280,
@@ -318,6 +356,7 @@ def main():
                 "This is fried chicken thigh plus the honey glaze, estimated.",
         "112": "UCLA's panel has more fat than the dressing weighs, so these are USDA's numbers.",
         "8115": "UCLA lists this as 0 kcal, so these are USDA's numbers for chocolate fudge sauce.",
+        "518": "UCLA's panel is more than twice what feta is, so these are USDA's numbers.",
     }
     # Servings UCLA weighs as several of what you're handed. The per-gram panel is fine;
     # the serving is cut down to one piece, so a serving in the app is what's on the plate.
@@ -401,7 +440,8 @@ def main():
     # Impossible UCLA panels. Almost all are recipes that count several times the "Olive Oil
     # Blend" that goes in: protein and carbs look right, the fat does not. Fixed below, in order:
     # a hand rebuild (FIX), the same dish elsewhere per gram, or the extra oil taken back out.
-    BROKEN = {"2457", "3057", "3052", "321", "480"}   # caught by eye, under the automatic limits
+    BROKEN = {"2457", "3057", "3052", "321", "480",   # caught by eye, under the automatic limits
+              "8816", "4256", "9676"}                          # battered pickles, macadamia flatbread, sausage & pancakes
     FATTY = re.compile(r"oil|butter|\bnuts?\b|almond|peanut|pecan|walnut|cashew|seed|chip|mayo|aioli|dressing|"
                        r"vinaigrette|fried garlic|fried shallot|bacon|chocolate|cookie|praline|granola|spread|pesto|tahini|ghee|lard|chicharr", re.I)
     OILY_OK = re.compile(r"cheese|cream|sausage|chorizo|salami|pepperoni|avocado|olive|coconut|fudge|"
@@ -409,6 +449,8 @@ def main():
     def impossible(rid, rec):
         if rid in BROKEN:
             return True
+        if rec.get("v") and rec.get("g") and rec["v"][0] / rec["g"] * 100 > 900:
+            return True                            # denser than pure oil, whatever it is called
         if not rec.get("v") or not rec.get("g") or rec.get("note") or FATTY.search(rec["n"]):
             return False
         # pure fat is 900 kcal per 100 g; over ~35% of the weight as fat is oil, not a dish
@@ -417,6 +459,7 @@ def main():
     by_name = defaultdict(list)
     for rid, rec in out.items():
         by_name[rec["n"]].append(rid)
+    DRESSY = re.compile(r"vinaigrette|dressing|mayo|aioli", re.I)
     I_FAT = [ORDER.index(k) for k in ("fat", "satfat", "mufa", "pufa", "omega3_ala", "omega6", "vit_e", "vit_k")]
     bad = [rid for rid, rec in out.items() if rid not in FIX and impossible(rid, rec)]
     for rid in bad:
@@ -425,8 +468,8 @@ def main():
                                                 and out[t].get("g") and out[t].get("v")), None)
         if twin:                                   # the same dish at another venue, per gram
             rec["v"] = [round_sig(x * rec["g"] / out[twin]["g"]) for x in out[twin]["v"]]
-        elif rec["v"][2] > 0.10 * rec["g"]:        # take the extra oil out: fat down to 10% of the weight
-            k = 0.10 * rec["g"] / rec["v"][2]
+        elif rec["v"][2] > (cap := 0.40 if DRESSY.search(rec["n"]) else 0.10) * rec["g"]:
+            k = cap * rec["g"] / rec["v"][2]       # take the extra oil out: fat down to 10% of the weight (40% for a dressing)
             v = list(rec["v"])
             v[0] -= 9 * v[2] * (1 - k)
             for i in I_FAT:
@@ -460,8 +503,116 @@ def main():
             rec["note"] = note
             rec.update({"v": fix["v"], "g": fix["g"], "s": fix["s"], "src": "recipe", "e": 1})
             rec.pop("bad", None)
+    # Ceilings per kind of food. A panel denser than its kind can physically be was worked out
+    # from too much oil (veg, flatbreads: the extra fat comes back out) or from the wrong weight
+    # (soups, cooked grains and beans, soft serve: the whole panel is scaled down to the ceiling).
+    # Ceilings sit well above normal, so only the broken ones move.
+    VEG = (r"^(?!.*\b(fried|tempura|crispy|chips?|fritter|cheese|gratin|casserole|pesto|dip|spread|hummus|"
+           r"bread|cake|bar|pasta|penne|lasagna|pizza|flatbread|taco|bowl|rice|quinoa|couscous|bulgur|"
+           r"polenta|tofu|seitan|slider|sausage|chicken|beef|pork|butter|soup|chowder|bisque)\b)"
+           r".*\b(broccoli|broccolini|kale|spinach|cauliflower|brussels|asparagus|zucchini|squash|"
+           r"green beans?|carrots?|beets?|cabbage|bok choy|eggplant|mushrooms?|vegetables|greens|collards|chard)\b")
+    CEIL = [
+        (VEG, 150, "fat", "cooked vegetables"),
+        (r"vinaigrette|dressing", 480, "fat", "a dressing"),
+        (r"cream cheese|spread", 380, "fat", "a cream-cheese spread"),
+        (r"pizza|flatbread", 330, "fat", "a pizza or flatbread"),
+        (r"pancakes?|waffles?", 330, "fat", "pancakes or waffles"),
+        (r"\bchips\b|crisps", 540, "fat", "chips"),
+        (r"soup|chowder|bisque", 110, "scale", "a soup"),
+        (r"\bchili\b|\bstew\b", 200, "scale", "a chili or stew"),
+        (r"^(farro|quinoa|couscous|bulgur|barley|freekeh|.*\blentils?|.*\bbeans|garbanzo beans|chickpeas)$",
+         180, "scale", "cooked grains or beans"),
+        (r"soft serve|frozen yogurt|dole whip", 230, "scale", "soft serve"),
+    ]
+    I_KCAL, I_FAT0 = 0, ORDER.index("fat")
+    for rid, rec in out.items():
+        if not rec.get("v") or not rec.get("g") or rec.get("src") in ("recipe", "reconstructed"):
+            continue
+        dens = rec["v"][I_KCAL] / rec["g"] * 100
+        for pat, ceil, how, what in CEIL:
+            if not re.search(pat, rec["n"], re.I):
+                continue
+            if dens <= ceil:
+                break
+            v = list(rec["v"])
+            over = (dens - ceil) * rec["g"] / 100            # kcal to take out
+            if how == "fat" and v[I_FAT0] * 9 > over:
+                k = 1 - over / 9 / v[I_FAT0]
+                v[I_KCAL] -= over
+                for i in I_FAT:
+                    v[i] *= k
+                fixed = "The extra oil was taken back out."
+            else:
+                v = [x * ceil / dens for x in v]
+                fixed = "Scaled down to that, same recipe proportions."
+            rec["v"] = [round_sig(x) for x in v]
+            rec["note"] = (f"UCLA's panel works out to {dens:.0f} kcal per 100 g, more than {what} runs "
+                           f"(at most about {ceil}). {fixed} Estimated.")
+            rec["e"] = 1
+            rec.pop("bad", None)
+            break
+    # soft serve UCLA got wrong by half or double: the same machine's sibling flavour, per gram
+    for rid, twin in {"6834": "6838", "8121": "8120"}.items():
+        if rid in out and twin in out and out[twin].get("g") and out[rid].get("g"):
+            out[rid]["v"] = [round_sig(x * out[rid]["g"] / out[twin]["g"]) for x in out[twin]["v"]]
+            out[rid]["note"] = f"UCLA's numbers for this are off, so it uses {out[twin]['n']} per gram."
+            out[rid]["e"] = 1
+
+    # Batch yields still left at a hall (a 12 kg pork tenderloin, a 4.5 kg bean salad): sized to
+    # what one person takes -- a portion of meat, a slice of a loaf, a scoop of anything else.
+    LOAF = re.compile(r"bread|cake|pie\b|loaf|bar\b|brownie|cobbler|crisp\b|pudding", re.I)
+    for rid, rec in out.items():
+        if not rec.get("batch") or rid not in hall_ids or not rec.get("v") or not rec.get("g"):
+            continue
+        ref, s_ = (85, "1 portion (85 g)") if MEAT.search(rec["n"]) and not MIXED_DISH.search(rec["n"]) else \
+                  (70, "1 slice") if LOAF.search(rec["n"]) else (120, "1 scoop")
+        rec["note"] = (f"UCLA lists one serving as {rec['g']:.0f} g / {round(rec['v'][0])} kcal, the whole batch. "
+                       f"Sized to {s_.lower()}, same recipe per gram.")
+        rec["v"] = [round_sig(x * ref / rec["g"]) for x in rec["v"]]
+        rec.update({"g": ref, "s": s_})
+        rec["p"] = [0, "portion", "portions", "piece"] if ref == 85 else \
+                   [ref, "slice", "slices", "count"] if ref == 70 else [120, "scoop", "scoops", "plain"]
+        rec.pop("batch", None)
+
     if "2031" in out:
         out["2031"]["p"] = [20, "link", "links", "count"]     # cooked link, so 1 serving reads "2 links"
+
+    # Toppings go on with a scoop, not by the ounce: UCLA's granola is "2 oz / 219 kcal" and
+    # nobody is handed that. Components of the yogurt, froyo and acai bars (and Café 1919's
+    # topping counter) are resized to the scoop that goes on, same recipe per gram. Anything
+    # also served on its own at a hall keeps its own serving.
+    SCOOP = [
+        (r"frozen yogurt|soft serve|dole", 72, "1 swirl (½ cup)"),
+        (r"yogurt|cottage", 113, "1 ladle (½ cup)"),
+        (r"granola|crumble|cereal|crunch|loops|special k|cheerios", 15, "1 scoop (2 tbsp)"),
+        (r"chia|flax|seeds?\b", 10, "1 spoon (1 tbsp)"),
+        (r"almond|walnut|pecan|cashew|\bnuts?\b", 12, "1 scoop (2 tbsp)"),
+        (r"coconut", 8, "1 scoop (2 tbsp)"),
+        (r"sauce|syrup|honey|agave|caramel|fudge", 20, "1 drizzle (1 tbsp)"),
+        (r"popping pearls|boba", 30, "1 scoop (2 tbsp)"),
+        (r"chip|m&m|reese|chocolate|sprinkle|oreo|cookie|gumm|marshmallow|pieces|candy", 18, "1 scoop (2 tbsp)"),
+        (r"blueberr|raspberr|strawberr|blackberr|mango|pineapple|cranberr|cherr|kiwi|^banana$", 40, "1 spoonful (¼ cup)"),
+    ]
+    BAR = re.compile(r"yogurt|acai|açaí|dole whip|frozen|soft serve|sundae|ice cream", re.I)
+    on_own = {r[1] for v in venues if v["kind"] == "ayce" for ms in v["menu"].values()
+              for rows in ms.values() for r in rows if not out.get(r[1], {}).get("b")}
+    tops = {c for rec in out.values() if rec.get("b") and BAR.search(rec["n"]) for g in rec["b"] for c in g}
+    tops |= {r[1] for v in venues for ms in v["menu"].values() for rows in ms.values()
+             for r in rows if r[0].strip().lower() == "toppings" and v["kind"] != "ayce"}
+    for rid in tops - on_own:
+        rec = out.get(rid)
+        if not rec or not rec.get("v") or not rec.get("g") or rid.startswith("m-"):
+            continue
+        for pat, g, label in SCOOP:
+            if re.search(pat, rec["n"], re.I):
+                if abs(rec["g"] - g) > 2:
+                    rec["note"] = ((rec["note"] + " ") if rec.get("note") else "") + (f"UCLA lists one serving as {rec['g']:.0f} g / {round(rec['v'][0])} kcal. "
+                                   f"What goes on is a scoop, so this is sized to {label}, same recipe per gram.")
+                    rec["v"] = [round_sig(x * g / rec["g"]) for x in rec["v"]]
+                rec.update({"g": g, "s": label, "p": [0, "", "", "whole"]})
+                rec.pop("batch", None)
+                break
 
     # parts you can leave on the tray, attached to the items whose names imply them
     rp = DATA / "removals.json"

@@ -1612,6 +1612,30 @@
       "parts": [
         ["Syrups, chocolate, fudge-type", 28.3]
       ]
+    },
+    {
+      "key": "m-2-milk",
+      "name": "2% Milk",
+      "serving": "8 fl oz",
+      "parts": [["Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D", 244]]
+    },
+    {
+      "key": "m-banana",
+      "name": "Banana",
+      "serving": "1 medium",
+      "parts": [["Bananas, raw", 118]]
+    },
+    {
+      "key": "m-apple",
+      "name": "Apple",
+      "serving": "1 medium",
+      "parts": [["Apples, raw, with skin", 182]]
+    },
+    {
+      "key": "fix-518",
+      "name": "Feta Cheese",
+      "serving": "1 oz",
+      "parts": [["Cheese, feta", 28]]
     }
   ]
 }
