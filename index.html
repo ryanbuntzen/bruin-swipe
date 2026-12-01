@@ -497,7 +497,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-01a";
+var BUILD = "2026-12-01b";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -2002,6 +2002,7 @@ function openSetup(name){
   setRules(p ? (p.rules || []) : []);
   document.getElementById("fAllMeals").checked = allMeals;
   fillPlan(p);
+  disarmDel();
   document.getElementById("setupDel").hidden = !editing;
   setupEl.hidden = false;
 }
@@ -2045,7 +2046,20 @@ document.getElementById("setupSave").onclick = function(){
   who = name;
   save(); afterProfile(); setupEl.hidden = true;
 };
-document.getElementById("setupDel").onclick = function(){
+// deleting a profile takes its whole history with it, so the first tap only asks
+var delArm = null, delBtn = document.getElementById("setupDel");
+function disarmDel(){
+  clearTimeout(delArm); delArm = null;
+  delBtn.textContent = "Delete"; delBtn.className = "btn ghost";
+}
+delBtn.onclick = function(){
+  if (!delArm) {
+    delBtn.textContent = "Sure? Delete " + (editing || "this profile");
+    delBtn.className = "btn danger";
+    delArm = setTimeout(disarmDel, 4000);
+    return;
+  }
+  disarmDel();
   if (editing) delete people[editing];
   who = Object.keys(people)[0] || null;
   save();
