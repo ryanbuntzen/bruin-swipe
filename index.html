@@ -3,49 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Bruin Swipe Card</title>
+<title>bSwipe</title>
 <meta name="description" content="Log what you eat at UCLA dining and see the full nutrient panel: calories, macros and 39 micronutrients.">
-<meta name="theme-color" content="#14202c">
+<meta name="theme-color" content="#003b5c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Bruin Swipe">
+<meta name="apple-mobile-web-app-title" content="bSwipe">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 html{touch-action:pan-x pan-y}   /* no pinch or double-tap zoom; Safari ignores user-scalable=no */
 :root{
-  --paper:#edf2f7; --card:#ffffff; --card-2:#f4f7fa;
-  --ink:#14202c; --ink-2:#556879; --ink-3:#8496a5;
-  --line:#d3dde6; --line-soft:#e4ebf1;
-  --accent:#1f6aa5; --accent-soft:#e3eef8; --gold:#ffd100; --gold-soft:#fff6cc; --gold-ink:#7a5a00;
-  --blue:#2774ae; --flag:#9c3226; --flag-soft:#f7e2de; --ok:#2c6249;
-  --r:14px; --r-s:9px; --r-xs:5px; --tally:#003b5c; --tally-ink:#eef4fa; --shadow:0 1px 2px rgba(20,32,44,.06),0 2px 8px rgba(20,32,44,.04);
+  --paper:#f2f5f8; --card:#ffffff; --card-2:#f5f8fb;
+  --ink:#0f2233; --ink-2:#4d6378; --ink-3:#8297a8;
+  --line:#d6e0e9; --line-soft:#e7edf3;
+  --accent:#1f6aa5; --accent-soft:#e3eef8; --gold:#ffd100; --gold-soft:#fff7d1; --gold-ink:#7a5a00;
+  --blue:#2774ae; --flag:#a63a2b; --flag-soft:#f7e2de; --ok:#2c6249; --hdr:#003b5c;
+  --r:16px; --r-s:12px; --r-xs:6px; --pill:999px; --tally:#003b5c; --tally-ink:#eef4fa;
+  --shadow:0 1px 2px rgba(15,34,51,.05),0 2px 8px rgba(15,34,51,.04);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --paper:#0e151d; --card:#161f29; --card-2:#1c2733;
-    --ink:#e7edf3; --ink-2:#9dafbd; --ink-3:#71838f;
-    --line:#2a3743; --line-soft:#212d38;
-    --accent:#ffd100; --accent-soft:#2c2a14; --gold:#ffd100; --gold-soft:#2c2a14; --gold-ink:#ffd100;
-    --blue:#7db3d8; --flag:#e08a7c; --flag-soft:#37211d; --ok:#74bb9b;
-    --shadow:none; --tally:#06223a;
+    --paper:#0b1622; --card:#122233; --card-2:#172a3e;
+    --ink:#eaf1f8; --ink-2:#a3b6c8; --ink-3:#6f879c;
+    --line:#22384d; --line-soft:#1a2e42;
+    --accent:#8cc4ec; --accent-soft:#16304a; --gold:#ffd100; --gold-soft:#16304a; --gold-ink:#ffd100;
+    --blue:#2774ae; --flag:#f08f80; --flag-soft:#37211d; --ok:#7cc6a4; --hdr:#003b5c;
+    --shadow:none; --tally:#003b5c;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#0e151d; --card:#161f29; --card-2:#1c2733;
-  --ink:#e7edf3; --ink-2:#9dafbd; --ink-3:#71838f;
-  --line:#2a3743; --line-soft:#212d38;
-  --accent:#ffd100; --accent-soft:#2c2a14; --gold:#ffd100; --gold-soft:#2c2a14; --gold-ink:#ffd100;
-  --blue:#7db3d8; --flag:#e08a7c; --flag-soft:#37211d; --ok:#74bb9b;
-  --shadow:none; --tally:#06223a;
+  --paper:#0b1622; --card:#122233; --card-2:#172a3e;
+  --ink:#eaf1f8; --ink-2:#a3b6c8; --ink-3:#6f879c;
+  --line:#22384d; --line-soft:#1a2e42;
+  --accent:#8cc4ec; --accent-soft:#16304a; --gold:#ffd100; --gold-soft:#16304a; --gold-ink:#ffd100;
+  --blue:#2774ae; --flag:#f08f80; --flag-soft:#37211d; --ok:#7cc6a4; --hdr:#003b5c;
+  --shadow:none; --tally:#003b5c;
 }
 
 *{box-sizing:border-box}
@@ -55,23 +56,25 @@ body{background:var(--paper);color:var(--ink);
 .wrap{max-width:600px;margin:0 auto;min-width:0;overflow-x:hidden;
   padding:calc(16px + env(safe-area-inset-top)) 14px calc(128px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 
-h1{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:28px;letter-spacing:.01em;
-  line-height:.95;margin:0;text-transform:uppercase}
-h1 span{color:var(--accent)}
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
-.brand img{width:38px;height:38px;flex:none}
-.brand h1{white-space:nowrap}
-.headbtns{display:flex;gap:6px;min-width:0}
+h1{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:34px;letter-spacing:.005em;
+  line-height:1;margin:0;white-space:nowrap}
+h1 b{color:var(--gold);font-weight:700}
+.head{position:relative;overflow:hidden;background:var(--hdr);color:#fff;
+  margin:calc(-16px - env(safe-area-inset-top)) -14px -12px;padding:calc(20px + env(safe-area-inset-top)) 16px 24px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tagline{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fc3e0;margin-top:3px}
+.royce{position:absolute;right:8px;bottom:0;width:150px;height:56px;color:#fff;opacity:.2;pointer-events:none}
+.stripe{height:4px;margin:0 -14px;background:linear-gradient(90deg,var(--gold) 0 50%,var(--blue) 50% 100%)}
+.headbtns{display:flex;gap:6px;min-width:0;position:relative}
 #weightBtn{flex:none}
 #who{overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:130px}
-.who{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
-  font:inherit;font-size:12px;padding:6px 11px;border-radius:var(--r-s);cursor:pointer;white-space:nowrap}
+.who{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#e4eef7;
+  font:inherit;font-size:12px;padding:6px 11px;border-radius:var(--pill);cursor:pointer;white-space:nowrap}
 .who:focus-visible,.icon:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
 /* search */
 .search{position:relative}
-.search input{width:100%;font:inherit;font-size:16px;padding:11px 13px;box-shadow:var(--shadow);border-radius:var(--r-s);
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 14px;box-shadow:var(--shadow);border-radius:var(--r-s);
   border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .search input:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
 .results{list-style:none;margin:6px 0 0;padding:0;background:var(--card);
@@ -79,34 +82,20 @@ h1 span{color:var(--accent)}
 .results:empty{display:none}
 
 /* two-deck swipe: all-you-can-eat, then the pickup places */
-.deckbar{display:flex;align-items:center;gap:3px;padding:3px;background:var(--card);
-  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.deckbar button{appearance:none;flex:1;border:1px solid transparent;background:transparent;
-  font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--ink-2);padding:8px 6px;border-radius:var(--r-s);cursor:pointer}
-.deckbar button[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.swipehint{font-size:11px;color:var(--ink-3);text-align:center;letter-spacing:.03em}
-@media (hover:hover) and (pointer:fine){.swipehint{display:none}}
-/* One pane per screen. The deck must be flush: with padding on a scroll container the
-   panes are sized to the content box while the viewport includes the padding, so the
-   next pane shows through at the edge. */
-.deck{display:flex;gap:0;min-width:0;max-width:100%;
-  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
-  overscroll-behavior-x:contain}
-.deck::-webkit-scrollbar{display:none}
-.pane{flex:0 0 100%;width:100%;min-width:0;max-width:100%;
-  scroll-snap-align:start;scroll-snap-stop:always;
-  display:flex;flex-direction:column;gap:12px}
-.pane.off{max-height:100vh;overflow:hidden}
-
-.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 10px;border-bottom:1px solid var(--line)}
-@media (min-width:520px){.tabs{grid-template-columns:repeat(4,1fr)}}
-.tab{appearance:none;border:0;background:transparent;cursor:pointer;
-  font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:13.5px;
-  letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);
-  padding:9px 3px 8px;line-height:1.1;box-shadow:inset 0 -2px 0 transparent}
-.tab[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
-@media (hover:hover){.tab:hover{color:var(--ink)}}
+.deckbar{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r-s);box-shadow:var(--shadow)}
+.deckbar button{appearance:none;border:0;background:transparent;
+  font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-2);padding:8px 6px;border-radius:9px;cursor:pointer}
+.deckbar button[aria-selected="true"]{background:var(--blue);color:#fff}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pane.off{display:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;flex:none;border:1px solid var(--line);background:var(--card);cursor:pointer;
+  font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;white-space:nowrap;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:6px 13px;border-radius:var(--pill);line-height:1.2}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#0f2233}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
 .menu{display:flex;flex-direction:column;gap:12px}
@@ -114,7 +103,7 @@ h1 span{color:var(--accent)}
   display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .hallhead h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;margin:0;
   text-transform:uppercase;letter-spacing:.02em;line-height:1}
-.daypick{appearance:none;font:inherit;font-size:12px;padding:5px 9px;border-radius:var(--r-s);
+.daypick{appearance:none;font:inherit;font-size:12px;padding:5px 11px;border-radius:var(--pill);
   border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
 
 /* station groups */
@@ -125,7 +114,7 @@ h1 span{color:var(--accent)}
   text-transform:uppercase;letter-spacing:.05em}
 .meal h3 small{font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:11px;
   letter-spacing:0;text-transform:none;color:var(--ink-3);margin-left:6px}
-.plate{border:1.5px solid var(--gold);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+.plate{border:1.5px solid var(--gold)}
 .plate > header{align-items:center;background:var(--gold-soft)}
 .plate > header > div{min-width:0}
 .plate h3 small{display:block;margin:3px 0 0;line-height:1.35}
@@ -153,9 +142,8 @@ ul.items li{border-top:1px solid var(--line-soft)}
   font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;text-align:right}
 .kc em{display:block;font-style:normal;font-size:10px;color:var(--ink-3);
   font-family:"IBM Plex Sans",sans-serif;font-weight:400}
-.plus{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:600;
-  color:var(--accent);width:28px;height:28px;display:grid;place-items:center;line-height:1;
-  border:1px solid var(--line);border-radius:var(--r-s)}
+.plus{font-size:18px;color:#fff;background:var(--blue);width:30px;height:30px;display:grid;place-items:center;
+  line-height:1;border-radius:50%}
 .bpill{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);
   border:1px solid var(--accent);border-radius:var(--r-xs);padding:0 4px;margin-left:5px}
 
@@ -164,13 +152,15 @@ ul.items li{border-top:1px solid var(--line-soft)}
   justify-content:center;padding:max(28px,env(safe-area-inset-top)) 0 0;overflow:auto;z-index:20;overscroll-behavior:contain}
 html:has(.sheet:not([hidden])){overflow:hidden}
 .sheet[hidden]{display:none}
-.card2{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;
+.card2{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;
   width:100%;max-width:520px;padding:18px 18px 0;margin-top:auto;
   padding-bottom:env(safe-area-inset-bottom)}
 @media (min-width:560px){
   .sheet{padding:40px 16px}
   .card2{border-radius:var(--r);margin:auto}
 }
+.card2::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--line);margin:-8px auto 12px}
+@media (min-width:560px){.card2::before{display:none}}
 .card2 h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;margin:0 0 2px;
   text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
 .card2 p.sub{margin:0 0 13px;font-size:12.5px;color:var(--ink-2)}
@@ -202,8 +192,9 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 .diets input{width:auto;margin:0}
 .btns{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:14px -18px 0;
   padding:12px 18px 16px;position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line-soft)}
-.btn{appearance:none;font:inherit;font-size:14px;padding:9px 16px;border-radius:var(--r-s);cursor:pointer;
-  border:1px solid var(--ink);background:var(--ink);color:var(--card)}
+.btn{appearance:none;font:inherit;font-size:14px;padding:9px 16px;border-radius:var(--pill);cursor:pointer;
+  border:1px solid var(--blue);background:var(--blue);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#0f2233}
 .btn.ghost{background:transparent;color:var(--ink-2);border-color:transparent}
 @media (hover:hover){.btn.ghost:hover{color:var(--ink)}}
 .btn:active{transform:translateY(1px)}
@@ -251,9 +242,9 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   font:inherit;font-size:13px;width:28px;height:28px;border-radius:var(--r-s);cursor:pointer}
 .empty{font-size:13px;color:var(--ink-3);padding:14px 0}
 
-.vstat{font-size:11.5px;color:var(--flag);border:1px solid var(--flag);border-radius:var(--r-xs);
-  padding:1px 6px;white-space:nowrap}
-.vstat.on{color:var(--ok);border-color:var(--ok)}
+.vstat{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--flag);white-space:nowrap}
+.vstat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.vstat.on{color:var(--ok)}
 .nowpill{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--card);
   background:var(--blue);border-radius:var(--r-xs);padding:1px 5px;margin-left:6px;vertical-align:2px}
 .skipbtn{appearance:none;font:inherit;font-size:13px;margin:0 6px 6px 0;padding:6px 10px;
@@ -284,25 +275,26 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   border:1px solid var(--accent);border-radius:var(--r-xs);padding:0 4px;margin-left:5px;white-space:nowrap}
 
 /* sticky tally */
-.bar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));height:4px;background:rgba(255,255,255,.16);z-index:3}
-.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:0 3px 3px 0;transition:width .18s ease}
-.bar b{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.55)}
 .total{position:fixed;left:0;right:0;bottom:0;background:var(--tally);color:var(--tally-ink);z-index:3;
   border:0;border-top:1px solid var(--line);width:100%;text-align:left;font:inherit;cursor:pointer;display:block}
 .total .inner{max-width:600px;margin:0 auto;
-  padding:9px 16px calc(11px + env(safe-area-inset-bottom));
-  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 12px}
+  padding:11px 16px calc(12px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px}
+.ring{width:48px;height:48px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:rgba(255,255,255,.15)}
+.ring .fl{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray .25s ease}
+.total .mid{min-width:0;flex:1}
 .total .big{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:29px;line-height:1;
   font-variant-numeric:tabular-nums}
-.total .big span{color:var(--gold)}
 .total .big small{font-size:11.5px;font-weight:600;letter-spacing:.08em;opacity:.6;margin-left:5px}
-.tallylbl{flex-basis:100%;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;
+.tallylbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.macros{display:flex;gap:11px;font-variant-numeric:tabular-nums}
+.macros{display:flex;gap:12px;margin-left:auto;font-variant-numeric:tabular-nums}
 .macros div{text-align:right}
 .macros .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;line-height:1}
 .macros .l{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;opacity:.6;margin-top:2px}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.ring .fl{transition:none}}
 .btn.danger{background:var(--flag);border-color:var(--flag);color:#fff}
 /* add to home screen */
 .a2hs{background:var(--card);border:1.5px solid var(--blue);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow)}
@@ -329,12 +321,14 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 
 <div class="wrap">
   <header class="head">
-    <div class="brand"><img src="icons/bear.svg" alt="" width="40" height="40"><h1>Bruin <span>Swipe</span></h1></div>
+    <svg class="royce" viewBox="0 0 240 90" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M0 88H240"/><path d="M14 88V58L37 49L60 58"/><path d="M180 58L203 49L226 58V88"/><path d="M60 88V22H84V88"/><path d="M60 22Q72 6 84 22"/><path d="M156 88V22H180V88"/><path d="M156 22Q168 6 180 22"/><path d="M84 88V46L120 34L156 46V88"/><path d="M94 88V72A6 6 0 0 1 106 72V88"/><path d="M114 88V70A6 6 0 0 1 126 70V88"/><path d="M134 88V72A6 6 0 0 1 146 72V88"/><path d="M68 40V33A4 4 0 0 1 76 33V40"/><path d="M164 40V33A4 4 0 0 1 172 33V40"/><path d="M68 62V55A4 4 0 0 1 76 55V62"/><path d="M164 62V55A4 4 0 0 1 172 55V62"/><circle cx="120" cy="52" r="5"/><path d="M24 74H50M190 74H216"/></svg>
+    <div><h1><b>b</b>Swipe</h1><div class="tagline">UCLA dining</div></div>
     <div class="headbtns">
       <button class="who" id="weightBtn" type="button">Weight</button>
       <button class="who" id="who" type="button">…</button>
     </div>
   </header>
+  <div class="stripe"></div>
 
   <div class="a2hs" id="a2hs" hidden></div>
 
@@ -347,10 +341,9 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   <div class="gaps" id="gaps" hidden></div>
 
   <div class="deckbar" role="tablist" aria-label="Kind of place">
-    <button type="button" role="tab" id="deck0">All you can eat</button>
-    <button type="button" role="tab" id="deck1">Pickup, trucks &amp; to go</button>
+    <button type="button" role="tab" id="deck0">Dining halls</button>
+    <button type="button" role="tab" id="deck1">Grab &amp; go</button>
   </div>
-  <div class="swipehint">swipe sideways to switch</div>
 
   <div class="deck" id="deck">
     <section class="pane" id="pane0">
@@ -383,7 +376,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
     <div id="itemNut"></div>
     <div class="btns">
       <button class="btn ghost" id="itemClose" type="button">Close</button>
-      <button class="btn" id="itemAdd" type="button">Add to today</button>
+      <button class="btn gold" id="itemAdd" type="button">Add to today</button>
     </div>
   </div>
 </div>
@@ -413,7 +406,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
         <label for="wVal">Today (lb)</label>
         <input id="wVal" type="number" inputmode="decimal" min="50" max="700" step="0.1" placeholder="lb">
       </div>
-      <button class="btn" id="wSave" type="button">Log</button>
+      <button class="btn gold" id="wSave" type="button">Log</button>
     </div>
     <div id="wOut"></div>
     <div class="btns">
@@ -474,12 +467,12 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   <button class="btn ghost" id="askSame" type="button">Same meal</button>
   <button class="btn" id="askNew" type="button">Second swipe</button>
 </div>
-<div class="bar"><i id="barFill"></i><b id="barMark"></b></div>
 <button class="total" id="total" type="button">
   <div class="inner">
-    <div class="tallylbl" id="tallyLbl">Today · tap to edit</div>
-    <div>
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="19"/><circle class="fl" id="ringFill" cx="24" cy="24" r="19" stroke-dasharray="0 200"/></svg>
+    <div class="mid">
       <div class="big"><span id="tKcal">0</span><small>/ <span id="tGoal">2,000</span> KCAL</small></div>
+      <div class="tallylbl" id="tallyLbl">Today · tap to edit</div>
     </div>
     <div class="macros">
       <div><div class="v" id="tP">0g</div><div class="l">Protein</div></div>
@@ -497,7 +490,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-01c";
+var BUILD = "2026-12-01d";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -1473,7 +1466,7 @@ function plateCard(v, meal, rows){
         '<span class="kc">' + Math.round(p.v[0] * q) + '</span><span class="plus">+</span></button></li>';
     }).join("") + '</ul>' +
     '<div class="plateacts"><button type="button" class="btn ghost" data-shuffle="' + key + '">Different plate</button>' +
-    '<button type="button" class="btn" data-logplate="' + key + '">Log the plate</button></div>';
+    '<button type="button" class="btn gold" data-logplate="' + key + '">Log the plate</button></div>';
 
   sec.querySelector("[data-shuffle]").onclick = function(){
     plateSeed[key] = seed + 1;
@@ -1532,6 +1525,8 @@ function renderDeck(di){
     b.addEventListener("click", function(){ sel[di] = i; day[di] = null; renderDeck(di); });
     tabs.appendChild(b);
   });
+  var on = tabs.querySelector('[aria-selected="true"]');
+  if (on) tabs.scrollLeft = Math.max(0, on.offsetLeft - 14);   // keep the open place in the chip row's view
 
   var v = list[sel[di]];
   h2.textContent = v.n;
@@ -1905,8 +1900,9 @@ function tally(){
   document.getElementById("tP").textContent = Math.round(get(v, "protein")) + "g";
   document.getElementById("tF").textContent = Math.round(get(v, "fat")) + "g";
   document.getElementById("tC").textContent = Math.round(get(v, "carb")) + "g";
-  document.getElementById("barFill").style.width = Math.min(100, v[0] / goal * 100) + "%";
-  document.getElementById("barMark").style.left = "100%";
+  var arc = 2 * Math.PI * 19;
+  document.getElementById("ringFill").setAttribute("stroke-dasharray",
+    (Math.min(1, v[0] / goal) * arc).toFixed(1) + " " + arc.toFixed(1));
   renderGaps();
   var n = todayLog().length;
   document.getElementById("tallyLbl").textContent =
@@ -2189,12 +2185,7 @@ renderA2hs();
 
 /* ------------------------------------------------------------------ deck swipe */
 
-var deck = document.getElementById("deck");
-function setDeck(i){
-  deckIdx = i;
-  deck.scrollTo({left: i * deck.clientWidth, behavior: "smooth"});
-  syncDeckBar();
-}
+function setDeck(i){ deckIdx = i; syncDeckBar(); window.scrollTo({top: 0}); }
 function syncDeckBar(){
   document.getElementById("deck0").setAttribute("aria-selected", deckIdx === 0 ? "true" : "false");
   document.getElementById("deck1").setAttribute("aria-selected", deckIdx === 1 ? "true" : "false");
@@ -2203,10 +2194,6 @@ function syncDeckBar(){
 }
 document.getElementById("deck0").onclick = function(){ setDeck(0); };
 document.getElementById("deck1").onclick = function(){ setDeck(1); };
-deck.addEventListener("scroll", function(){
-  var i = Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth));
-  if (i !== deckIdx) { deckIdx = i; syncDeckBar(); }
-}, {passive: true});
 
 /* clicks on any item row, wherever it is */
 document.addEventListener("click", function(ev){

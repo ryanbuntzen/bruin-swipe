@@ -623,7 +623,8 @@ def main():
                     rec["note"] = ((rec["note"] + " ") if rec.get("note") else "") + (f"UCLA lists one serving as {rec['g']:.0f} g / {round(rec['v'][0])} kcal. "
                                    f"What goes on is a scoop, so this is sized to {label}, same recipe per gram.")
                     rec["v"] = [round_sig(x * g / rec["g"]) for x in rec["v"]]
-                rec.update({"g": g, "s": label, "p": [0, "", "", "whole"]})
+                unit = label.split()[1]                      # "1 ladle (½ cup)" -> ladle
+                rec.update({"g": g, "s": label, "p": [g, unit, unit + "s", "count"]})
                 rec.pop("batch", None)
                 break
 

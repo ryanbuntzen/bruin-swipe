@@ -1,4 +1,4 @@
-# Bruin Swipe Card
+# bSwipe
 
 Track what you eat at UCLA dining. Log an item and you get its full panel: calories,
 macros and 39 micronutrients, for every item at every dining location on campus.
