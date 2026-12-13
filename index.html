@@ -530,7 +530,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-12i";
+var BUILD = "2026-12-12j";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -629,6 +629,9 @@ DIETS.forEach(function(d){ DIET_BY_KEY[d.k] = d; });
 function swipeToClose(sheet, close, canClose){
   var card = sheet.querySelector(".card2"), y0 = null, dy = 0, live = false, trail = [];
   var SLOP = 10;
+  // tall sheets need proportionally more: a fixed cap let a full-screen sheet go at a third of its height
+  function seen(){ return Math.min(card.offsetHeight, window.innerHeight); }   // a scrolling sheet: what's on screen
+  function need(){ return Math.max(160, seen() * 0.4); }
   card.addEventListener("touchstart", function(e){
     y0 = (e.touches.length === 1 && sheet.scrollTop <= 0) ? e.touches[0].clientY : null;
     dy = 0; live = false; trail = [];
@@ -644,6 +647,8 @@ function swipeToClose(sheet, close, canClose){
     }
     dy = Math.max(0, d - SLOP);
     card.style.transform = "translateY(" + dy + "px)";
+    // the backdrop clears as the card nears its close point: feedback for how far is far enough
+    sheet.style.backgroundColor = "rgba(10,16,22," + (0.5 * Math.max(0.15, 1 - dy / need())).toFixed(3) + ")";
     trail.push({y: dy, t: e.timeStamp});
     while (trail.length > 2 && e.timeStamp - trail[0].t > 100) trail.shift();
   }, {passive: false});
@@ -651,16 +656,21 @@ function swipeToClose(sheet, close, canClose){
     if (y0 == null) return;
     y0 = null;
     if (!live) return;
-    var h = card.offsetHeight;
+    var h = seen();
     // a flick is judged on the last 100ms, so a quick but short swipe doesn't count;
     // ordinary phone swipes run ~1 px/ms, the old 0.6 closed on almost any drag
     var a = trail[0], z = trail[trail.length - 1];
     var v = a && z.t > a.t ? (z.y - a.y) / (z.t - a.t) : 0;
-    var flick = dy > 100 && v > 1.5;
-    var far = dy > Math.max(160, Math.min(280, h * 0.4));
+    var flick = dy > Math.max(100, h * 0.2) && v > 1.5;
+    var far = dy > need();
     var go = (flick || far) && (!canClose || canClose());
     card.style.transition = "transform .25s ease-out";
-    if (!go) { card.style.transform = ""; return; }
+    if (!go) {
+      card.style.transform = "";
+      sheet.style.transition = "background-color .25s"; sheet.style.backgroundColor = "";
+      setTimeout(function(){ sheet.style.transition = ""; }, 250);
+      return;
+    }
     card.style.transform = "translateY(" + (h + 40) + "px)";
     sheet.style.transition = "background-color .25s";
     sheet.style.backgroundColor = "transparent";
