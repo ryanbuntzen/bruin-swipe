@@ -10,7 +10,7 @@ macros and 39 micronutrients, for every item at every dining location on campus.
 - **Logs the day.** Tap an item, pick how many servings, add it. The bar at the bottom runs
   your day's total against your calorie target, and tapping it opens the full panel, where you
   can also take things back off. The day rolls over at 5am instead of midnight, so a 2am plate
-  counts against the night before. Each person keeps two weeks of history, stored on the device.
+  counts against the night before. Each person keeps two weeks of history, saved to their account.
 - **39 micronutrients.** UCLA publishes 19 of them per item. The other 20, including magnesium,
   zinc, selenium, copper, manganese, the B vitamins, E, K and the omega-3s, are worked out from
   the ingredient list instead. Anything worked out that way is marked `est`.
@@ -24,8 +24,8 @@ macros and 39 micronutrients, for every item at every dining location on campus.
   are behind on, names the place that fixes them fastest, and flags the best items at whatever
   place you open.
 - **Search** across all 1,285 items.
-- **Per person.** Name, calorie target, and diet restrictions (vegetarian, no pork, no red meat,
-  no dairy), which hide the items that match.
+- **Per person.** Name, calorie target, meal plan and diet restrictions (vegetarian, vegan,
+  halal, gluten-free, no nuts and more), which hide the items that match.
 
 ## Where the numbers come from
 
@@ -67,22 +67,38 @@ python3 tools/usda.py   FoodData_Central_sr_legacy_food_json_2018-04.json   # ->
 python3 tools/overrides.py FoodData_Central_sr_legacy_food_json_2018-04.json
 python3 tools/estimate.py             # the fit for the missing micros
 python3 tools/build_app_data.py       # -> data/foods.json, what the page loads
-node tools/test_logic.mjs             # checks the maths against the bundle
+python3 tools/test_build.py           # checks the panel fixes on hand-made records
+node tools/test_logic.mjs             # checks the app's logic against the bundle
 ```
+
+The nightly job in `.github/workflows/refresh-menus.yml` runs the full chain, including
+hours, trucks and the hand-built items.
 
 Only `data/foods.json`, `data/ing_map.json` and `data/vocab.json` are committed. The
 multi-megabyte intermediates can be regenerated and are gitignored.
 
 ## Running it
 
-One HTML file plus one JSON file. No build step and no dependencies beyond two Google Fonts.
-It fetches its data, so serve the directory rather than opening the file:
+Static files, no build step and no dependencies beyond two Google Fonts. It fetches its data,
+so serve the directory rather than opening the file:
 
 ```sh
 python3 -m http.server
 ```
 
-State lives in `localStorage`. Nothing is sent anywhere and there are no accounts.
+| File | What it does |
+|---|---|
+| `js/clock.js` | the eating day (rolls over at 5am), meal periods, hall hours |
+| `js/nutrition.js` | nutrient vectors, daily targets, what the day is short on, portions |
+| `js/diet.js` | diet filters and what stays on the tray |
+| `js/swipes.js` | the meal plan ledger: swipes left, today's share |
+| `js/plate.js` | the suggested plate and which hall to send you to |
+| `js/app.js` | state, account sync and rendering |
+| `api/worker.js` | accounts: a Cloudflare Worker with a D1 database |
+
+The logic files take the profile and the time as arguments and never touch the page, so
+`tools/test_logic.mjs` loads them as they are and runs them against the real data. Data lives
+in `localStorage` and syncs to an email-and-password account through `api/`.
 
 ## Known gaps
 

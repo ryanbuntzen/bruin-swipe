@@ -135,7 +135,7 @@ function focusMeal(v, keys){
 // UCLA posts a dated menu for every day a place is open (Feast skips weekends, Covel
 // Saturdays, finals week thins things out), so a day inside the scraped week with no menu
 // for a place means it is closed. Undated menus (the counters, the trucks) can't tell.
-// ponytail: published hours are too patchy to use for this -- De Neve has none some weekdays.
+// Published hours are too patchy to use for this -- De Neve has none some weekdays.
 function closedToday(v){
   var t = dayKey(), ds = D.dates || [];
   return !!v && !v.menu.standing && ds.length > 0 && t >= ds[0] && t <= ds[ds.length - 1] && !v.menu[t];

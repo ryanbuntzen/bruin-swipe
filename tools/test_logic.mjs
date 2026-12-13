@@ -222,8 +222,8 @@ const find = n => Object.values(db.items).find(v => v.n === n);
   const burger = find("Bruin Cheeseburger");
   assert.deepEqual(Array.from(L.leftOnTray(burger, owner)), Array.from(burger.rm));
   assert.deepEqual(Array.from(L.leftOnTray(burger, [])), []);
-  const sour = Object.values(db.items).find(v => /sourdough/i.test(v.n) && (v.rm || []).length);
-  if (sour) assert.deepEqual(Array.from(L.leftOnTray(sour, owner)), [], `${sour.n}: sourdough is eaten`);
+  assert.deepEqual(Array.from(L.leftOnTray({ n: "Turkey on Sourdough", rm: ["bread"] }, owner)), [],
+                   "sourdough is eaten");
 }
 
 // 13. the swipe budget: a 19 Regular with 4 left on Saturday gets 2 today, not 3

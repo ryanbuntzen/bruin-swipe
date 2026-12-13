@@ -94,7 +94,7 @@ var recIds = {};              // item ids the recommender is pushing right now
 var allMeals = false;         // show every meal period, not just the one you could walk into
 
 // localStorage is the working copy; the account (api/worker.js) is the backup that survives
-// iOS wiping site storage.  ponytail: whole-blob last-write-wins by timestamp, so two devices
+// iOS wiping site storage.  Known limit: whole-blob last-write-wins by timestamp, so two devices
 // edited offline at once keep only the later one; per-day merge if that ever bites.
 var API = "https://bswipe-api.floppyfishdashboard.workers.dev";
 var auth = null;              // {u, token}

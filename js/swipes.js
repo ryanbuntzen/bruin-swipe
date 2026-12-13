@@ -32,7 +32,7 @@ function swipesOn(p, k){
 // Swipes left in the current week (Regular) or quarter (Premier), and how many of them
 // today can have. If the plan's meals-a-day would overspend what is left, today gets its
 // fair share of the remainder instead -- 4 left over two 3-meal days is 2 a day.
-// ponytail: the weekly reset is assumed to be Monday 5am; UCLA does not publish the day.
+// Known limit: the weekly reset is assumed to be Monday 5am; UCLA does not publish the day.
 function budget(p, now){
   var plan = planOf(p), today = dayKey(now);
   var used = swipesOn(p, today), L = Math.max(0, mealsOn(p, today) - used);
