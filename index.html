@@ -522,7 +522,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-12f";
+var BUILD = "2026-12-12g";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -1955,6 +1955,7 @@ document.getElementById("itemAdd").onclick = function(){
   itemSheet.hidden = true;
 };
 itemSheet.onclick = function(ev){ if (ev.target === itemSheet) itemSheet.hidden = true; };
+swipeToClose(itemSheet, function(){ itemSheet.hidden = true; });
 
 /* ------------------------------------------------------------------ today sheet */
 
