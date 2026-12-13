@@ -8,3 +8,4 @@ data/usda.json
 
 # python bytecode
 __pycache__/
+.wrangler/

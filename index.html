@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-html{touch-action:pan-x pan-y}   /* no pinch or double-tap zoom; Safari ignores user-scalable=no */
+html{touch-action:pan-x pan-y;   /* no pinch or double-tap zoom; Safari ignores user-scalable=no */
+  min-height:calc(100% + env(safe-area-inset-top))}   /* iOS home-screen apps lift fixed bottom bars by the status bar height when the page is shorter than the screen */
 :root{
   --paper:#f2f5f8; --card:#ffffff; --card-2:#f5f8fb;
   --ink:#0f2233; --ink-2:#4d6378; --ink-3:#8297a8;
@@ -416,11 +417,32 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   </div>
 </div>
 
+<!-- account -->
+<div class="sheet" id="acct" hidden>
+  <div class="card2" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
+    <h2 id="acctTitle">Your bSwipe account</h2>
+    <p class="sub">Your log, profiles and weights save to your account, so they follow you to any device.</p>
+    <div class="fld">
+      <label for="aUser">Username</label>
+      <input id="aUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username">
+    </div>
+    <div class="fld">
+      <label for="aPass">Password</label>
+      <input id="aPass" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+    </div>
+    <p class="sub" id="aErr" role="alert"></p>
+    <div class="btns">
+      <button class="btn ghost" id="aSignup" type="button">Create account</button>
+      <button class="btn" id="aLogin" type="button">Log in</button>
+    </div>
+  </div>
+</div>
+
 <!-- profiles -->
 <div class="sheet" id="setup" hidden>
   <div class="card2" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
     <h2 id="setupTitle">Who's eating?</h2>
-    <p class="sub">Saved on this device only. Nothing leaves your browser.</p>
+    <p class="sub" id="acctLine"></p>
     <div class="people" id="people"></div>
     <div class="fld">
       <label for="fName">Name</label>
@@ -457,6 +479,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
     </div>
     <div class="btns">
       <button class="btn ghost" id="setupDel" type="button">Delete</button>
+      <button class="btn ghost" id="setupOut" type="button">Log out</button>
       <button class="btn" id="setupSave" type="button">Save</button>
     </div>
   </div>
@@ -490,7 +513,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-01d";
+var BUILD = "2026-12-12a";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -590,19 +613,81 @@ var deckIdx = 0;
 var recIds = {};              // item ids the recommender is pushing right now
 var allMeals = false;         // show every meal period, not just the one you could walk into
 
+// localStorage is the working copy; the account (api/worker.js) is the backup that survives
+// iOS wiping site storage.  ponytail: whole-blob last-write-wins by timestamp, so two devices
+// edited offline at once keep only the later one; per-day merge if that ever bites.
+var API = "https://bswipe-api.floppyfishdashboard.workers.dev";
+var auth = null;              // {u, token}
+var updated = 0;              // when the local state last changed
+var syncErr = "", syncTimer = null;
+
 function load(){
   try {
     var raw = JSON.parse(localStorage.getItem("bruinswipe") || "{}");
-    people = raw.people || {};
-    who = raw.who || null;
-    allMeals = !!raw.allMeals;
-    if (who && !people[who]) who = null;
+    applyState(raw);
+    updated = raw.updated || 0;
   } catch (e) { people = {}; who = null; }
+  try { auth = JSON.parse(localStorage.getItem("bswipe-auth") || "null"); } catch (e) { auth = null; }
+}
+function applyState(raw){
+  people = raw.people || {};
+  who = raw.who || null;
+  allMeals = !!raw.allMeals;
+  if (who && !people[who]) who = null;
+}
+function state(){ return {people:people, who:who, allMeals:allMeals}; }
+function store(){
+  var o = state(); o.updated = updated;
+  try { localStorage.setItem("bruinswipe", JSON.stringify(o)); } catch (e) {}
 }
 function save(){
-  try { localStorage.setItem("bruinswipe", JSON.stringify({people:people, who:who, allMeals:allMeals})); }
-  catch (e) {}
+  updated = Date.now();
+  store();
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(push, 800);
 }
+
+function api(method, path, body){
+  var h = {"Content-Type": "application/json"};
+  if (auth) h.Authorization = "Bearer " + auth.token;
+  return fetch(API + path, {method: method, headers: h, body: body ? JSON.stringify(body) : undefined})
+    .then(function(r){
+      return r.json().then(function(o){
+        if (r.status === 401 && path !== "/login") { loggedOut(); throw new Error("logged out"); }
+        if (!r.ok) throw new Error(o.error || ("HTTP " + r.status));
+        return o;
+      });
+    });
+}
+function setSync(err){
+  syncErr = err;
+  if (err) console.error("bSwipe sync:", err);
+  whoLabel();
+}
+function push(){
+  if (!auth) return;
+  api("PUT", "/data", {data: state(), updated: updated})
+    .then(function(){ setSync(""); }, function(e){ setSync(e.message); });
+}
+// newer side wins: take the server's copy, or send ours up
+function pull(){
+  if (!auth) return;
+  api("GET", "/data").then(function(o){
+    if (o.data && o.updated > updated) {
+      applyState(o.data); updated = o.updated; store();
+      if (D) { if (!who) openSetup(); else afterProfile(); }
+    } else if (updated > o.updated) push();
+    setSync("");
+  }, function(e){ setSync(e.message); });
+}
+function loggedOut(){
+  auth = null;
+  try { localStorage.removeItem("bswipe-auth"); } catch (e) {}
+  people = {}; who = null; updated = 0; store();
+  openAccount();
+}
+window.addEventListener("online", pull);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) pull(); });
 function me(){ return people[who] || {goal:2000, diets:[], log:{}, rules:[]}; }
 // omega balance is part of the owner diet, not a choice; the rest are per-profile checkboxes
 function hasRule(k){ return k === "omega" ? isOwner(who) : (me().rules || []).indexOf(k) >= 0; }
@@ -2014,6 +2099,7 @@ function openSetup(name){
   fillPlan(p);
   disarmDel();
   document.getElementById("setupDel").hidden = !editing;
+  document.getElementById("acctLine").textContent = auth ? "Logged in as " + auth.u + ". Saved to your account." : "";
   setupEl.hidden = false;
 }
 function setDiets(list){
@@ -2079,9 +2165,65 @@ document.getElementById("who").onclick = function(){ openSetup(who); };
 setupEl.onclick = function(ev){ if (ev.target === setupEl && who) setupEl.hidden = true; };
 
 function afterProfile(){
-  document.getElementById("who").textContent = who ? who + " · " + (me().goal || 3100) : "set up";
+  whoLabel();
   renderDeck(0); renderDeck(1); tally();
 }
+function whoLabel(){
+  var b = document.getElementById("who");
+  b.textContent = (who ? who + " · " + (me().goal || 3100) : "set up") + (syncErr ? " · not saved" : "");
+  b.title = syncErr ? "Not saved to your account: " + syncErr : "";
+}
+
+/* ------------------------------------------------------------------ account */
+
+var acctEl = document.getElementById("acct"), aErr = document.getElementById("aErr");
+function openAccount(){
+  aErr.textContent = "";
+  document.getElementById("aPass").value = "";
+  setupEl.hidden = true;
+  acctEl.hidden = false;
+}
+function signedIn(o){
+  auth = {u: o.u, token: o.token};
+  try { localStorage.setItem("bswipe-auth", JSON.stringify(auth)); } catch (e) {}
+  acctEl.hidden = true;
+}
+function afterSignIn(){ if (!who) openSetup(); else afterProfile(); }
+document.getElementById("aSignup").onclick = function(){
+  var u = document.getElementById("aUser").value, p = document.getElementById("aPass").value;
+  aErr.textContent = "";
+  // whatever is already on this device becomes the new account's data
+  api("POST", "/signup", {u: u, p: p, data: Object.keys(people).length ? state() : null})
+    .then(function(o){ signedIn(o); afterSignIn(); }, function(e){ aErr.textContent = e.message; });
+};
+document.getElementById("aLogin").onclick = function(){
+  var u = document.getElementById("aUser").value, p = document.getElementById("aPass").value;
+  aErr.textContent = "";
+  api("POST", "/login", {u: u, p: p}).then(function(o){
+    signedIn(o);
+    // the account wins, but profiles only this device has are kept, not thrown away
+    var local = people, localWho = who, added = false;
+    if (o.data) {
+      applyState(o.data); updated = o.updated;
+      Object.keys(local).forEach(function(n){ if (!people[n]) { people[n] = local[n]; added = true; } });
+      if (!who && localWho && people[localWho]) who = localWho;
+    }
+    if (added || !o.data) save(); else store();
+    afterSignIn();
+  }, function(e){ aErr.textContent = e.message; });
+};
+document.getElementById("aPass").addEventListener("keydown", function(ev){
+  if (ev.key === "Enter") document.getElementById("aLogin").click();
+});
+document.getElementById("setupOut").onclick = function(){
+  clearTimeout(syncTimer);
+  // send anything unsaved first; logging out clears this device
+  var done = function(){ api("POST", "/logout").catch(function(){}).then(loggedOut); };
+  api("PUT", "/data", {data: state(), updated: updated}).then(done, function(e){
+    setSync(e.message);
+    document.getElementById("acctLine").textContent = "Can't reach your account (" + e.message + "), so logging out now would lose unsaved changes.";
+  });
+};
 
 /* ------------------------------------------------------------------ weight
 
@@ -2230,7 +2372,8 @@ fetch("build.json", {cache: "no-store"})
   decks[1] = D.venues.filter(function(v){ return v.kind !== "ayce" && outTonight(v); });
   load();
   syncDeckBar();
-  if (!who) openSetup(); else afterProfile();
+  if (!auth) openAccount();
+  else { if (!who) openSetup(); else afterProfile(); pull(); }
   renderDeck(0); renderDeck(1); tally();
 }).catch(function(e){
   document.querySelector(".deck").innerHTML =

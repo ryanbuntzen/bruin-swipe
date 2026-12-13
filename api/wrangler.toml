@@ -1,0 +1,8 @@
+name = "bswipe-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bswipe"
+database_id = "246536c3-c2b7-4a30-a584-eba708bd9e7b"
