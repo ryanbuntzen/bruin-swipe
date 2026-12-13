@@ -28,8 +28,9 @@ jobs:
           unzip -oq FoodData_Central_sr_legacy_food_json_2018-04.zip
       - name: Rebuild
         run: |
-          # Halls are closed over breaks and the scrapers fail on empty pages. Add ranges as needed.
-          BREAKS="2026-12-12:2027-01-03"
+          # Halls close over winter + spring break and the scrapers fail on empty pages. Each range ends
+          # the day before reopening: the cron really fires in the LA afternoon, so that run loads the menus.
+          BREAKS="2026-12-12:2027-01-02 2027-03-20:2027-03-26"
           TODAY=$(TZ=America/Los_Angeles date +%F)
           for r in $BREAKS; do
             if [[ ! "$TODAY" < "${r%:*}" && ! "$TODAY" > "${r#*:}" ]]; then echo "On break ($r), skipping"; exit 0; fi
