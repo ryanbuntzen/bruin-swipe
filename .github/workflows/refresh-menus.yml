@@ -46,6 +46,7 @@ jobs:
           python3 tools/removals.py $U
           python3 tools/estimate.py
           python3 tools/build_app_data.py
+          python3 tools/test_build.py
           node tools/test_logic.mjs
       - name: Commit if the menus changed
         run: |

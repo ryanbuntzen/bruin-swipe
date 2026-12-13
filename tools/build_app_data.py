@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
-"""Compact everything into data/foods.json for the app."""
+"""Compact everything into data/foods.json for the app.
+
+UCLA's scrape (data/ucla_full.json) becomes venues and item records, then the passes in
+PANEL_FIXES correct what UCLA published wrong, in that order. Most passes skip a record an
+earlier one already corrected (it carries a "note"). Corrections for single items sit
+together under "Per-item corrections"; the recipe rebuilds they point to are in
+manual_venues.py.
+"""
 import json, re
+from datetime import date, datetime
 from pathlib import Path
 from collections import defaultdict
 
@@ -81,14 +89,13 @@ PORTION = [
 ]
 
 def portion_for(name, grams):
-    import re as _r
     # a dish that only mentions an egg or a sausage (soup, stew, "x, y and polenta") is
     # served by the spoon, not counted in eggs or links
-    if _r.search(r"curry|polenta|casserole|pasta|,|\band\b", name, _r.I) and \
-       not _r.search(PORTION[0][0] + r"|soup|chowder|bisque|\bstew\b|chili\b", name, _r.I):
+    if re.search(r"curry|polenta|casserole|pasta|,|\band\b", name, re.I) and \
+       not re.search(PORTION[0][0] + r"|soup|chowder|bisque|\bstew\b|chili\b", name, re.I):
         return [120, "scoop", "scoops", "plain"] if grams else None
     for pat, unit, sing, plur, style in PORTION:
-        if _r.search(pat, name, _r.I):
+        if re.search(pat, name, re.I):
             if style in ("whole", "piece"):      # counted as-is, no unit weight needed
                 return [0, sing, plur, style]
             if not grams or not unit:
@@ -120,10 +127,64 @@ def round_sig(x):
     a = abs(x)
     return round(x, 3 if a < 1 else (2 if a < 10 else (1 if a < 100 else 0)))
 
-def main():
-    items = json.loads((DATA / "ucla_full.json").read_text())
+# ---------------------------------------------------------------- per-item corrections
 
-    # ---- venues and their menus
+# Servings UCLA publishes for something other than what you're handed: the panel is
+# replaced with the item rebuilt from its own recipe card (manual_venues.json extras,
+# keyed "fix-<id>"), and the note says what UCLA's number was.
+EST = "UCLA published incorrect data for this item, so these are estimates."
+FIX = {
+    "8197": "UCLA's number is the whole plate with rice. This is the wrap alone, estimated.",
+    "2031": EST, "6527": EST, "6553": EST, "7056": EST, "7361": EST, "7362": EST, "7225": EST,
+    "5611": EST, "1627": EST, "1631": EST, "5610": EST, "1643": EST, "1642": EST,
+    "7226": "UCLA lists 0 g of carbs for chocolate chips, so these are USDA's numbers.",
+    "251": "UCLA lists this roll as 6 oz / 547 kcal, denser than any baked bread. "
+           "It's a 6-inch sub roll, about 75 g; this is a French roll from USDA, estimated.",
+    "7658": "UCLA's panel is about half of what part-skim mozzarella is, so these are USDA's numbers.",
+    "195": "UCLA lists this as 1 lb / 45 kcal. This is 3 oz of roast top round from USDA, estimated.",
+    "7629": "UCLA's numbers are the sauce alone, without the battered chicken. "
+            "This is fried chicken thigh plus the honey glaze, estimated.",
+    "112": "UCLA's panel has more fat than the dressing weighs, so these are USDA's numbers.",
+    "8115": "UCLA lists this as 0 kcal, so these are USDA's numbers for chocolate fudge sauce.",
+    "518": "UCLA's panel is more than twice what feta is, so these are USDA's numbers.",
+}
+# Servings UCLA weighs as several of what you're handed. The per-gram panel is fine;
+# the serving is cut down to one piece, so a serving in the app is what's on the plate.
+PIECE = {
+    "Hawaiian BBQ Chicken": (85, "1 piece (about 3 oz)", [0, "piece", "pieces", "piece"],
+        "UCLA lists one serving as {g:.0f} g / {k} kcal -- about four of the 3 oz pieces "
+        "Rieber actually serves. Same recipe per gram, sized to one piece."),
+    "Japanese Karaage Popcorn Chicken": (72, "about 6 pieces", [12, "piece", "pieces", "count"],
+        "UCLA lists one serving as {g:.0f} g / {k} kcal, but what's handed out is 5-6 small "
+        "pieces (~12 g each). Same recipe per gram, sized to 6 pieces -- and UCLA's recipe "
+        "counts a lot of spicy mayo, which is most of the fat."),
+    # build-your-own components UCLA lists as the whole pan
+    "Balsamic Tomato Sauce": (125, "1/2 cup", [0, "", "", "whole"],
+        "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole batch. Same recipe per gram, sized to 1/2 cup."),
+    "Barbecue Shreds": (85, "1 portion (3 oz)", [0, "portion", "portions", "piece"],
+        "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole pan. Same recipe per gram, sized to 3 oz."),
+    "Korean Eggplant": (100, "1 portion (3.5 oz)", [0, "portion", "portions", "piece"],
+        "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole pan. Same recipe per gram, sized to one side."),
+    "Oat Crumble": (28, "1 oz", [0, "", "", "whole"],
+        "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole tray. Same recipe per gram, sized to a 1 oz topping."),
+}
+# Impossible panels the automatic limits in fix_impossible() don't catch
+BROKEN = {"2457", "3057", "3052", "321", "480",   # caught by eye, under the automatic limits
+          "8816", "4256", "9676"}                 # battered pickles, macadamia flatbread, sausage & pancakes
+BROKEN_TWIN = {"480": "9205"}                     # the same dish elsewhere, used per gram
+# Bruin Plate's eggs: same 3.29 oz scoop as De Neve's, whose panel is fine
+SAME_SCOOP = {"506": "6542", "989": "9742"}
+# all-zero panels with a sibling of the same brand and base
+ZERO_TWIN = {"7659": ("7660", "UCLA lists this as 0 kcal, so it uses Unreal Roast Beef's numbers (same brand, same base).")}
+# soft serve UCLA got wrong by half or double: the same machine's sibling flavour, per gram
+SOFT_SERVE_TWIN = {"6834": "6838", "8121": "8120"}
+# portions read better in another unit
+PORTION_FIX = {"2031": [20, "link", "links", "count"]}     # cooked link, so 1 serving reads "2 links"
+
+
+# ---------------------------------------------------------------- venues
+
+def build_venues(items):
     menus = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))   # venue>day>meal>station
     stations = defaultdict(lambda: defaultdict(set))
     for rid, v in items.items():
@@ -182,8 +243,18 @@ def main():
             for rows in ms.values():
                 if bar and not any(yog(r) for r in rows):
                     rows.extend(bar)
+    return venues
 
-    # ---- items
+
+def menu_ids(venues, ayce):
+    """Every item id on any menu at the halls (ayce=True) or everywhere else."""
+    return {r[1] for v in venues if (v["kind"] == "ayce") == ayce for ms in v["menu"].values()
+            for rows in ms.values() for r in rows}
+
+
+# ---------------------------------------------------------------- items
+
+def build_items(items):
     out = {}
     for rid, v in items.items():
         if "kcal" not in v and not v.get("build_groups") or "kcal" in v and not v["kcal"] and v.get("grams", 0) < 5:
@@ -242,7 +313,10 @@ def main():
             if al:
                 rec["a"] = al
         out[rid] = rec
+    return out
 
+
+def add_trucks(out, venues):
     # venues UCLA publishes nothing for (the trucks), reconstructed in manual_venues.py
     mp = DATA / "manual_items.json"
     if mp.exists():
@@ -270,7 +344,6 @@ def main():
             slots = " / ".join(dict.fromkeys(x[2] for x in s))
             return f"At {spots} {', '.join(x[1] for x in s)}, {slots.rstrip('.')}."
         def nights(name):                  # "Wed Nov 4" -> ISO, in the year nearest today
-            from datetime import date, datetime
             today, out_ = date.today(), []
             for _, d, _ in sched.get(key(name), []):
                 cands = [datetime.strptime(f"{d.split(' ', 1)[1]} {y}", "%b %d %Y").date()
@@ -284,6 +357,8 @@ def main():
                            "note": (v.get("note", "") + " " + when(v["n"])).strip(),
                            "menu": {"standing": {"All day": v["rows"]}}})
 
+
+def fold_yogurt_bars(out, venues):
     # every yogurt bar has squeezable honey; UCLA lists it at none of them
     if "m-honey" in out:
         for rec in out.values():
@@ -314,6 +389,11 @@ def main():
             out["bp-yogurt-bar"] = {"n": "Yogurt Bar", "b": [base, [c for c in parts if c not in base]]}
 
 
+# ---------------------------------------------------------------- panel fixes
+# Each pass takes the item records, UCLA's raw items and the venues, and corrects
+# records in place. PANEL_FIXES at the bottom is the order they run in.
+
+def rescale_rice(out, items, venues):
     # Cooked rice is 100-130 kcal per 100 g and dry rice about 360. Plain rice (rice, water,
     # salt, garlic or saffron) that comes out denser than cooked rice of its kind -- by more
     # than a quarter -- was worked out from rice that wasn't fully cooked; anything above ~280,
@@ -339,45 +419,8 @@ def main():
                        f"is about {ref}, so it was calculated from uncooked or part-cooked rice. "
                        f"Scaled to cooked rice of the same weight.")
 
-    # Servings UCLA publishes for something other than what you're handed: the panel is
-    # replaced with the item rebuilt from its own recipe card (manual_venues.json extras,
-    # keyed "fix-<id>"), and the note says what UCLA's number was.
-    EST = "UCLA published incorrect data for this item, so these are estimates."
-    FIX = {
-        "8197": "UCLA's number is the whole plate with rice. This is the wrap alone, estimated.",
-        "2031": EST, "6527": EST, "6553": EST, "7056": EST, "7361": EST, "7362": EST, "7225": EST,
-        "5611": EST, "1627": EST, "1631": EST, "5610": EST, "1643": EST, "1642": EST,
-        "7226": "UCLA lists 0 g of carbs for chocolate chips, so these are USDA's numbers.",
-        "251": "UCLA lists this roll as 6 oz / 547 kcal, denser than any baked bread. "
-               "It's a 6-inch sub roll, about 75 g; this is a French roll from USDA, estimated.",
-        "7658": "UCLA's panel is about half of what part-skim mozzarella is, so these are USDA's numbers.",
-        "195": "UCLA lists this as 1 lb / 45 kcal. This is 3 oz of roast top round from USDA, estimated.",
-        "7629": "UCLA's numbers are the sauce alone, without the battered chicken. "
-                "This is fried chicken thigh plus the honey glaze, estimated.",
-        "112": "UCLA's panel has more fat than the dressing weighs, so these are USDA's numbers.",
-        "8115": "UCLA lists this as 0 kcal, so these are USDA's numbers for chocolate fudge sauce.",
-        "518": "UCLA's panel is more than twice what feta is, so these are USDA's numbers.",
-    }
-    # Servings UCLA weighs as several of what you're handed. The per-gram panel is fine;
-    # the serving is cut down to one piece, so a serving in the app is what's on the plate.
-    PIECE = {
-        "Hawaiian BBQ Chicken": (85, "1 piece (about 3 oz)", [0, "piece", "pieces", "piece"],
-            "UCLA lists one serving as {g:.0f} g / {k} kcal -- about four of the 3 oz pieces "
-            "Rieber actually serves. Same recipe per gram, sized to one piece."),
-        "Japanese Karaage Popcorn Chicken": (72, "about 6 pieces", [12, "piece", "pieces", "count"],
-            "UCLA lists one serving as {g:.0f} g / {k} kcal, but what's handed out is 5-6 small "
-            "pieces (~12 g each). Same recipe per gram, sized to 6 pieces -- and UCLA's recipe "
-            "counts a lot of spicy mayo, which is most of the fat."),
-        # build-your-own components UCLA lists as the whole pan
-        "Balsamic Tomato Sauce": (125, "1/2 cup", [0, "", "", "whole"],
-            "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole batch. Same recipe per gram, sized to 1/2 cup."),
-        "Barbecue Shreds": (85, "1 portion (3 oz)", [0, "portion", "portions", "piece"],
-            "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole pan. Same recipe per gram, sized to 3 oz."),
-        "Korean Eggplant": (100, "1 portion (3.5 oz)", [0, "portion", "portions", "piece"],
-            "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole pan. Same recipe per gram, sized to one side."),
-        "Oat Crumble": (28, "1 oz", [0, "", "", "whole"],
-            "UCLA lists one serving as {g:.0f} g / {k} kcal, the whole tray. Same recipe per gram, sized to a 1 oz topping."),
-    }
+
+def size_pieces(out, items, venues):
     for rec in out.values():
         if rec["n"] in PIECE and rec.get("g"):
             g, serving, p, note = PIECE[rec["n"]]
@@ -386,6 +429,27 @@ def main():
             rec.update({"g": g, "s": serving, "p": p})
             rec.pop("batch", None)
 
+
+def size_takeout_whole(out, items, venues):
+    hall_ids, other_ids = menu_ids(venues, True), menu_ids(venues, False)
+    # a takeout item is bought whole -- a smoothie is one smoothie, not "5 scoops"
+    for rid in other_ids - hall_ids:
+        rec = out.get(rid)
+        if rec and rec.get("p"):                # "1 medium" is only for a piece of fruit
+            fruit = re.fullmatch(r"(fuji |granny smith |pink lady )?(apple|banana|oranges?|pear|peach|kiwi)", rec["n"], re.I)
+            rec["p"] = [0, "medium", "medium", "whole"] if fruit else [0, "", "", "whole"]
+
+
+MIXED_DISH = re.compile(r"sandwich|bao|burger|wrap|burrito|taco|torta|hot ?dog|corn ?dog|panini|\bsub\b|"
+                        r"slider|quesadilla|flatbread|pizza|calzone|bowl|salad|soup|pasta|fettuccine|"
+                        r"alfredo|lasagna|rice|noodle|ramen|nachos|chilaquiles|polenta|marinara|pancake|"
+                        r"benedict|egg roll|dumpling|\bbun\b|\bbar\b|stew|curry|chili|casserole|pot pie|"
+                        r"\bmac\b|loco moco|omelet|scramble|hash|sukiyaki|vegan|tofu|plant|beyond", re.I)
+MEAT = re.compile(r"chicken|pork|beef|steak|lamb|turkey|salmon|fish|cod|tilapia|shrimp|\bribs?\b|"
+                  r"drumstick|thigh|wings?|katsu|tenderloin|brisket|carnitas", re.I)
+
+
+def size_hall_portions(out, items, venues):
     # The same pattern, everywhere else: a hall hands out one portion, while some of UCLA's
     # "servings" are several. The yardstick is the FDA's reference amount for one portion
     # (21 CFR 101.12): 85 g of cooked meat or fish, about 130 g of it on the bone, 140 g
@@ -393,26 +457,10 @@ def main():
     # sandwich, so a real burger is left alone) is cut to one portion; the panel per gram
     # stays UCLA's. Mixed dishes -- pasta, bowls, stews and so on -- have no clean
     # yardstick and are left as published.
-    hall_ids = {r[1] for v in venues if v["kind"] == "ayce" for ms in v["menu"].values()
-                for rows in ms.values() for r in rows}
-    other_ids = {r[1] for v in venues if v["kind"] != "ayce" for ms in v["menu"].values()
-                 for rows in ms.values() for r in rows}
-    # a takeout item is bought whole -- a smoothie is one smoothie, not "5 scoops"
-    for rid in other_ids - hall_ids:
-        rec = out.get(rid)
-        if rec and rec.get("p"):                # "1 medium" is only for a piece of fruit
-            fruit = re.fullmatch(r"(fuji |granny smith |pink lady )?(apple|banana|oranges?|pear|peach|kiwi)", rec["n"], re.I)
-            rec["p"] = [0, "medium", "medium", "whole"] if fruit else [0, "", "", "whole"]
+    hall_ids, other_ids = menu_ids(venues, True), menu_ids(venues, False)
     # the filling of a build-your-own is one portion too -- a sandwich gets 3 oz of
     # carnitas, not the 17 oz pan UCLA's recipe card is written for
     comp_ids = {c for rec in out.values() for g in rec.get("b", []) for c in g}
-    MIXED_DISH = re.compile(r"sandwich|bao|burger|wrap|burrito|taco|torta|hot ?dog|corn ?dog|panini|\bsub\b|"
-                            r"slider|quesadilla|flatbread|pizza|calzone|bowl|salad|soup|pasta|fettuccine|"
-                            r"alfredo|lasagna|rice|noodle|ramen|nachos|chilaquiles|polenta|marinara|pancake|"
-                            r"benedict|egg roll|dumpling|\bbun\b|\bbar\b|stew|curry|chili|casserole|pot pie|"
-                            r"\bmac\b|loco moco|omelet|scramble|hash|sukiyaki|vegan|tofu|plant|beyond", re.I)
-    MEAT = re.compile(r"chicken|pork|beef|steak|lamb|turkey|salmon|fish|cod|tilapia|shrimp|\bribs?\b|"
-                      r"drumstick|thigh|wings?|katsu|tenderloin|brisket|carnitas", re.I)
     BONE = re.compile(r"\bribs?\b|drumstick|wings?|bone.?in", re.I)
     HAND = re.compile(r"sandwich|\bbao\b|burger|wrap|burrito|torta|panini|\bsub\b|quesadilla", re.I)
     for rid, rec in out.items():
@@ -437,11 +485,14 @@ def main():
         rec.update({"g": ref, "s": f"1 portion ({ref} g)", "p": [0, "portion", "portions", "piece"]})
         rec.pop("batch", None)
 
+
+I_FAT = [ORDER.index(k) for k in ("fat", "satfat", "mufa", "pufa", "omega3_ala", "omega6", "vit_e", "vit_k")]
+
+
+def fix_impossible(out, items, venues):
     # Impossible UCLA panels. Almost all are recipes that count several times the "Olive Oil
     # Blend" that goes in: protein and carbs look right, the fat does not. Fixed below, in order:
     # a hand rebuild (FIX), the same dish elsewhere per gram, or the extra oil taken back out.
-    BROKEN = {"2457", "3057", "3052", "321", "480",   # caught by eye, under the automatic limits
-              "8816", "4256", "9676"}                          # battered pickles, macadamia flatbread, sausage & pancakes
     FATTY = re.compile(r"oil|butter|\bnuts?\b|almond|peanut|pecan|walnut|cashew|seed|chip|mayo|aioli|dressing|"
                        r"vinaigrette|fried garlic|fried shallot|bacon|chocolate|cookie|praline|granola|spread|pesto|tahini|ghee|lard|chicharr", re.I)
     OILY_OK = re.compile(r"cheese|cream|sausage|chorizo|salami|pepperoni|avocado|olive|coconut|fudge|"
@@ -460,11 +511,10 @@ def main():
     for rid, rec in out.items():
         by_name[rec["n"]].append(rid)
     DRESSY = re.compile(r"vinaigrette|dressing|mayo|aioli", re.I)
-    I_FAT = [ORDER.index(k) for k in ("fat", "satfat", "mufa", "pufa", "omega3_ala", "omega6", "vit_e", "vit_k")]
     bad = [rid for rid, rec in out.items() if rid not in FIX and impossible(rid, rec)]
     for rid in bad:
         rec = out[rid]
-        twin = {"480": "9205"}.get(rid) or next((t for t in by_name[rec["n"]] if t != rid and t not in bad
+        twin = BROKEN_TWIN.get(rid) or next((t for t in by_name[rec["n"]] if t != rid and t not in bad
                                                 and out[t].get("g") and out[t].get("v")), None)
         if twin:                                   # the same dish at another venue, per gram
             rec["v"] = [round_sig(x * rec["g"] / out[twin]["g"]) for x in out[twin]["v"]]
@@ -480,22 +530,32 @@ def main():
             rec["bad"] = 1
             continue
         rec["note"], rec["e"] = EST, 1
-    # Bruin Plate's eggs: same 3.29 oz scoop as De Neve's, whose panel is fine
-    for rid, twin in {"506": "6542", "989": "9742"}.items():
+
+
+def use_same_scoop(out, items, venues):
+    for rid, twin in SAME_SCOOP.items():
         if rid in out and twin in out and abs(out[rid]["g"] - out[twin]["g"]) < 2:
             out[rid]["note"] = "UCLA's numbers for this were broken, so it uses De Neve's (same scoop)."
             out[rid]["v"] = list(out[twin]["v"])
             out[rid].pop("e", None)
-    # Unreal Turkey's panel is all zeros; its sibling, same brand and base, is not
-    if "7659" in out and "7660" in out and not out["7659"]["v"][0]:
-        out["7659"]["v"] = list(out["7660"]["v"])
-        out["7659"]["note"] = "UCLA lists this as 0 kcal, so it uses Unreal Roast Beef's numbers (same brand, same base)."
+
+
+def use_zero_twins(out, items, venues):
+    for rid, (twin, note) in ZERO_TWIN.items():
+        if rid in out and twin in out and not out[rid]["v"][0]:
+            out[rid]["v"] = list(out[twin]["v"])
+            out[rid]["note"] = note
+
+
+def flag_missing_panels(out, items, venues):
     for rid, rec in out.items():                   # custom recipes, or a 0 with no panel behind it
         raw = items.get(rid, {})
         if rec.get("v") is not None and not rec["v"][0] and not rec.get("note") and \
            ("Custom Recipe" in (raw.get("ingredients_raw") or "") or raw.get("protein") is None):
             rec["note"], rec["bad"] = "UCLA doesn't post nutrition for this one.", 1
 
+
+def apply_recipe_fixes(out, items, venues):
     for rid, note in FIX.items():
         fix = out.pop("fix-" + rid, None)
         if rid in out and fix:
@@ -503,28 +563,33 @@ def main():
             rec["note"] = note
             rec.update({"v": fix["v"], "g": fix["g"], "s": fix["s"], "src": "recipe", "e": 1})
             rec.pop("bad", None)
-    # Ceilings per kind of food. A panel denser than its kind can physically be was worked out
-    # from too much oil (veg, flatbreads: the extra fat comes back out) or from the wrong weight
-    # (soups, cooked grains and beans, soft serve: the whole panel is scaled down to the ceiling).
-    # Ceilings sit well above normal, so only the broken ones move.
-    VEG = (r"^(?!.*\b(fried|tempura|crispy|chips?|fritter|cheese|gratin|casserole|pesto|dip|spread|hummus|"
-           r"bread|cake|bar|pasta|penne|lasagna|pizza|flatbread|taco|bowl|rice|quinoa|couscous|bulgur|"
-           r"polenta|tofu|seitan|slider|sausage|chicken|beef|pork|butter|soup|chowder|bisque)\b)"
-           r".*\b(broccoli|broccolini|kale|spinach|cauliflower|brussels|asparagus|zucchini|squash|"
-           r"green beans?|carrots?|beets?|cabbage|bok choy|eggplant|mushrooms?|vegetables|greens|collards|chard)\b")
-    CEIL = [
-        (VEG, 150, "fat", "cooked vegetables"),
-        (r"vinaigrette|dressing", 480, "fat", "a dressing"),
-        (r"cream cheese|spread", 380, "fat", "a cream-cheese spread"),
-        (r"pizza|flatbread", 330, "fat", "a pizza or flatbread"),
-        (r"pancakes?|waffles?", 330, "fat", "pancakes or waffles"),
-        (r"\bchips\b|crisps", 540, "fat", "chips"),
-        (r"soup|chowder|bisque", 110, "scale", "a soup"),
-        (r"\bchili\b|\bstew\b", 200, "scale", "a chili or stew"),
-        (r"^(farro|quinoa|couscous|bulgur|barley|freekeh|.*\blentils?|.*\bbeans|garbanzo beans|chickpeas)$",
-         180, "scale", "cooked grains or beans"),
-        (r"soft serve|frozen yogurt|dole whip", 230, "scale", "soft serve"),
-    ]
+
+
+# Ceilings per kind of food. A panel denser than its kind can physically be was worked out
+# from too much oil (veg, flatbreads: the extra fat comes back out) or from the wrong weight
+# (soups, cooked grains and beans, soft serve: the whole panel is scaled down to the ceiling).
+# Ceilings sit well above normal, so only the broken ones move.
+VEG = (r"^(?!.*\b(fried|tempura|crispy|chips?|fritter|cheese|gratin|casserole|pesto|dip|spread|hummus|"
+       r"bread|cake|bar|pasta|penne|lasagna|pizza|flatbread|taco|bowl|rice|quinoa|couscous|bulgur|"
+       r"polenta|tofu|seitan|slider|sausage|chicken|beef|pork|butter|soup|chowder|bisque)\b)"
+       r".*\b(broccoli|broccolini|kale|spinach|cauliflower|brussels|asparagus|zucchini|squash|"
+       r"green beans?|carrots?|beets?|cabbage|bok choy|eggplant|mushrooms?|vegetables|greens|collards|chard)\b")
+CEIL = [
+    (VEG, 150, "fat", "cooked vegetables"),
+    (r"vinaigrette|dressing", 480, "fat", "a dressing"),
+    (r"cream cheese|spread", 380, "fat", "a cream-cheese spread"),
+    (r"pizza|flatbread", 330, "fat", "a pizza or flatbread"),
+    (r"pancakes?|waffles?", 330, "fat", "pancakes or waffles"),
+    (r"\bchips\b|crisps", 540, "fat", "chips"),
+    (r"soup|chowder|bisque", 110, "scale", "a soup"),
+    (r"\bchili\b|\bstew\b", 200, "scale", "a chili or stew"),
+    (r"^(farro|quinoa|couscous|bulgur|barley|freekeh|.*\blentils?|.*\bbeans|garbanzo beans|chickpeas)$",
+     180, "scale", "cooked grains or beans"),
+    (r"soft serve|frozen yogurt|dole whip", 230, "scale", "soft serve"),
+]
+
+
+def apply_ceilings(out, items, venues):
     I_KCAL, I_FAT0 = 0, ORDER.index("fat")
     for rid, rec in out.items():
         if not rec.get("v") or not rec.get("g") or rec.get("src") in ("recipe", "reconstructed"):
@@ -552,16 +617,21 @@ def main():
             rec["e"] = 1
             rec.pop("bad", None)
             break
-    # soft serve UCLA got wrong by half or double: the same machine's sibling flavour, per gram
-    for rid, twin in {"6834": "6838", "8121": "8120"}.items():
+
+
+def use_soft_serve_twins(out, items, venues):
+    for rid, twin in SOFT_SERVE_TWIN.items():
         if rid in out and twin in out and out[twin].get("g") and out[rid].get("g"):
             out[rid]["v"] = [round_sig(x * out[rid]["g"] / out[twin]["g"]) for x in out[twin]["v"]]
             out[rid]["note"] = f"UCLA's numbers for this are off, so it uses {out[twin]['n']} per gram."
             out[rid]["e"] = 1
 
+
+def size_batches(out, items, venues):
     # Batch yields still left at a hall (a 12 kg pork tenderloin, a 4.5 kg bean salad): sized to
     # what one person takes -- a portion of meat, a slice of a loaf, a scoop of anything else.
     LOAF = re.compile(r"bread|cake|pie\b|loaf|bar\b|brownie|cobbler|crisp\b|pudding", re.I)
+    hall_ids = menu_ids(venues, True)
     for rid, rec in out.items():
         if not rec.get("batch") or rid not in hall_ids or not rec.get("v") or not rec.get("g"):
             continue
@@ -575,9 +645,14 @@ def main():
                    [ref, "slice", "slices", "count"] if ref == 70 else [120, "scoop", "scoops", "plain"]
         rec.pop("batch", None)
 
-    if "2031" in out:
-        out["2031"]["p"] = [20, "link", "links", "count"]     # cooked link, so 1 serving reads "2 links"
 
+def apply_portion_fixes(out, items, venues):
+    for rid, pf in PORTION_FIX.items():
+        if rid in out:
+            out[rid]["p"] = pf
+
+
+def size_toppings(out, items, venues):
     # Toppings go on with a scoop, not by the ounce: UCLA's granola is "2 oz / 219 kcal" and
     # nobody is handed that. Components of the yogurt, froyo and acai bars (and Café 1919's
     # topping counter) are resized to the scoop that goes on, same recipe per gram. Anything
@@ -628,11 +703,19 @@ def main():
                 rec.pop("batch", None)
                 break
 
+
+PANEL_FIXES = [rescale_rice, size_pieces, size_takeout_whole, size_hall_portions, fix_impossible,
+               use_same_scoop, use_zero_twins, flag_missing_panels, apply_recipe_fixes,
+               apply_ceilings, use_soft_serve_twins, size_batches, apply_portion_fixes, size_toppings]
+
+
+# ---------------------------------------------------------------- extras
+
+def removals_for(out, items):
     # parts you can leave on the tray, attached to the items whose names imply them
     rp = DATA / "removals.json"
     removals = {}
     if rp.exists():
-        import re as _re
         spec = json.loads(rp.read_text())
         for key, r in spec.items():
             removals[key] = {"label": r["label"],
@@ -640,13 +723,16 @@ def main():
         for rid, rec in out.items():
             if rec.get("src") == "reconstructed":
                 continue
-            keys = [k for k, r in spec.items() if _re.search(r["match"], rec["n"], _re.I)]
+            keys = [k for k, r in spec.items() if re.search(r["match"], rec["n"], re.I)]
             ing = " ".join(items.get(rid, {}).get("ingredients") or []).lower()
             if "naan" in ing:                  # a naan wrap has no tortilla to take off
                 keys = [k for k in keys if k != "tortilla"]
             if keys:
                 rec["rm"] = keys
+    return removals
 
+
+def attach_hours(venues):
     # real service windows from dining.ucla.edu/hours/
     hp = DATA / "hours.json"
     if hp.exists():
@@ -663,6 +749,18 @@ def main():
                 missing.append(v["n"])
         if missing:
             print("  no published hours for: " + ", ".join(missing))
+
+
+def main():
+    items = json.loads((DATA / "ucla_full.json").read_text())
+    venues = build_venues(items)
+    out = build_items(items)
+    add_trucks(out, venues)
+    fold_yogurt_bars(out, venues)
+    for fix in PANEL_FIXES:
+        fix(out, items, venues)
+    removals = removals_for(out, items)
+    attach_hours(venues)
 
     payload = {
         "nutrients": ORDER,
