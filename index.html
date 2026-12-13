@@ -162,11 +162,11 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 }
 .card2::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--line);margin:-8px auto 12px}
 @media (min-width:560px){.card2::before{display:none}}
+#acct .card2::before{display:none}   /* the login sheet can't be swiped away */
 .card2 h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;margin:0 0 2px;
   text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
 .card2 p.sub{margin:0 0 13px;font-size:12.5px;color:var(--ink-2)}
 .fld{margin-bottom:12px}
-.grab{width:38px;height:5px;border-radius:3px;background:var(--ink-2);opacity:.35;margin:-4px auto 12px}
 .fldlink{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent)}
 .fld label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
   color:var(--ink-3);margin-bottom:4px}
@@ -178,7 +178,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 .mealsgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .mealsgrid label{text-align:center;margin:0}
 .mealsgrid input{padding:6px 2px;text-align:center}
-.swiperow{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:14px}
+.swiperow{display:flex;align-items:center;gap:8px;margin:2px 0 4px;font-size:14px}
 .swiperow span{flex:1}
 .swiperow .btn{padding:4px 12px}
 .askbar{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;
@@ -221,7 +221,8 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600;
   padding:9px 0 3px;border-bottom:1px solid var(--line)}
 .ntab td{padding:3px 0;font-size:13.5px;border-bottom:1px solid var(--line-soft)}
-.ntab td.v{text-align:right;white-space:nowrap;font-weight:500}
+.ntab td.v{text-align:right;white-space:nowrap;font-weight:500;padding-right:10px}
+.ntab th.dv{text-align:right}
 .ntab td.dv{text-align:right;width:54px;color:var(--ink-2);font-size:12.5px}
 .ntab tr.major td{font-weight:600}
 .est{color:var(--accent);font-size:9.5px;vertical-align:super;margin-left:2px}
@@ -244,6 +245,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 .logrow .x{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-3);
   font:inherit;font-size:13px;width:28px;height:28px;border-radius:var(--r-s);cursor:pointer}
 .empty{font-size:13px;color:var(--ink-3);padding:14px 0}
+#logList .empty{padding:6px 0 4px}
 
 .vstat{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--flag);white-space:nowrap}
 .vstat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -443,7 +445,6 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 <!-- profiles -->
 <div class="sheet" id="setup" hidden>
   <div class="card2" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-    <div class="grab" aria-hidden="true"></div>
     <h2 id="setupTitle">Who's eating?</h2>
     <p class="sub" id="acctLine"></p>
     <div class="people" id="people"></div>
@@ -518,7 +519,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-12d";
+var BUILD = "2026-12-12e";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
@@ -607,6 +608,54 @@ var DIETS = [
    deny:/(broccoli|kale|spinach|cauliflower|brussels|asparagus|zucchini|eggplant|mushroom|arugula|chard|collard|cabbage|celery|cucumber|lettuce|tomato|avocado|olive|quinoa|lentil|chickpea|garbanzo|hummus|tofu|seitan|tempeh|\bbeans?\b|\bpeas?\b|\bcorn\b|pasta|noodle|ramen|spaghetti|penne|lasagna|macaroni|fettuccine|linguine|rigatoni|ravioli|gnocchi|orzo|udon|soba|bread|bagel|\bbun\b|toast|muffin|cookie|cake|pie\b|brownie|blondie|donut|doughnut|pastry|croissant|danish|fritter|scone|tart|cobbler|crisp\b|pudding|eclair|waffle|pancake|crepe|\boat|granola|cereal|pizza|calzone|stromboli|sandwich|panini|\bsub\b|wrap|burrito|quesadilla|soup|chowder|bisque|stew|curry|chili|pilaf|couscous|farro|barley|bulgur|dressing|vinaigrette|boba|vegan|vegetarian|beyond|impossible|chips|cupcake|frosting|churro|flan|turnover|fudge|veggie|plant|strudel|parfait|compote|jam|syrup|sorbet|gelato|mousse|almond|peanut|cashew|walnut|pecan|pistachio|hazelnut|macadamia|tahini|sesame|nutella|gianduja|praline|marzipan|granola|seed|sunflower|pumpkin seed|chia|flax|hemp|dressing|aioli|pesto|salsa|chutney|relish|marinade|glaze|gravy|broth|stock|puree|sauce|mochi|cacao|dulce|caramel|ice cream|soft serve|pearl|popping|crouton|cracker|pretzel|ziti|dumpling|nachos|pita|pho\b|sinigang|spanakopita|chilaquiles|cream of wheat|wheat berr|special k|speical k|boba|spritzer|horchata|latte|mocha|frappe|shake|soy)/i}];
 var DIET_BY_KEY = {};
 DIETS.forEach(function(d){ DIET_BY_KEY[d.k] = d; });
+
+/* ------------------------------------------------------------------ sheets
+
+   Drag a sheet down from its top to close it.  The card follows the finger 1:1 (the page
+   is kept from scrolling under it), ignores the first few px so taps stay taps, and on
+   release either slides the rest of the way off or springs back.  */
+
+function swipeToClose(sheet, close, canClose){
+  var card = sheet.querySelector(".card2"), y0 = null, t0 = 0, dy = 0, live = false;
+  var SLOP = 10;
+  card.addEventListener("touchstart", function(e){
+    y0 = (e.touches.length === 1 && sheet.scrollTop <= 0) ? e.touches[0].clientY : null;
+    t0 = e.timeStamp; dy = 0; live = false;
+  }, {passive: true});
+  card.addEventListener("touchmove", function(e){
+    if (y0 == null) return;
+    var d = e.touches[0].clientY - y0;
+    if (d < 0 && !live) { y0 = null; return; }          // moving up: an ordinary scroll
+    if (e.cancelable) e.preventDefault();               // at the top, a pull down only moves the card
+    if (!live) {
+      if (d < SLOP) return;
+      live = true; card.style.transition = "none";
+    }
+    dy = Math.max(0, d - SLOP);
+    card.style.transform = "translateY(" + dy + "px)";
+  }, {passive: false});
+  function end(e){
+    if (y0 == null) return;
+    y0 = null;
+    if (!live) return;
+    var h = card.offsetHeight;
+    var flick = dy > 50 && dy / Math.max(1, e.timeStamp - t0) > 0.6;
+    var far = dy > Math.max(120, Math.min(220, h * 0.3));
+    var go = (flick || far) && (!canClose || canClose());
+    card.style.transition = "transform .25s ease-out";
+    if (!go) { card.style.transform = ""; return; }
+    card.style.transform = "translateY(" + (h + 40) + "px)";
+    sheet.style.transition = "background-color .25s";
+    sheet.style.backgroundColor = "transparent";
+    setTimeout(function(){
+      close();
+      card.style.transition = card.style.transform = "";
+      sheet.style.transition = sheet.style.backgroundColor = "";
+    }, 250);
+  }
+  card.addEventListener("touchend", end);
+  card.addEventListener("touchcancel", end);
+}
 
 /* ------------------------------------------------------------------ state */
 
@@ -881,7 +930,7 @@ function nutTable(vec, opts){
   var anyEst = false;
   var html = '<table class="ntab">';
   SECTIONS.forEach(function(sec){
-    html += '<tr><th colspan="2">' + sec[0] + '</th><th class="dv">%DV</th></tr>';
+    var rows = "";
     sec[1].forEach(function(k){
       if (NUT.indexOf(k) < 0) return;
       var val = get(vec, k);
@@ -890,7 +939,7 @@ function nutTable(vec, opts){
       var pct = dv ? Math.round(val / dv * 100) : null;
       var est = opts.allEst || isEstimated(k);
       if (est) anyEst = true;
-      html += '<tr' + (MAJOR[k] ? ' class="major"' : '') + '>' +
+      rows += '<tr' + (MAJOR[k] ? ' class="major"' : '') + '>' +
         '<td>' + LABEL[k] + (est ? '<span class="est" title="estimated from ingredients">est</span>' : '') + '</td>' +
         '<td class="v">' + fmt(val, UNIT[k]) + '</td>' +
         '<td class="dv">' + (pct == null ? "—" : pct + "%") +
@@ -898,6 +947,7 @@ function nutTable(vec, opts){
             '" style="width:' + Math.min(100, pct) + '%"></i></div>') +
         '</td></tr>';
     });
+    if (rows) html += '<tr><th colspan="2">' + sec[0] + '</th><th class="dv">%DV</th></tr>' + rows;
   });
   // omega-3 to omega-6 balance: a ratio, so it needs its own row rather than a %DV
   var o3 = get(vec, "omega3_ala") + get(vec, "omega3_epa") + get(vec, "omega3_dha");
@@ -1955,6 +2005,7 @@ function openLog(){
   logSheet.hidden = false;
 }
 document.getElementById("logClose").onclick = function(){ disarmClear(); logSheet.hidden = true; };
+swipeToClose(logSheet, function(){ disarmClear(); logSheet.hidden = true; });
 // clearing wipes the whole day, so the first tap only asks
 var clearArm = null, clearBtn = document.getElementById("logClear");
 function disarmClear(){
@@ -2172,24 +2223,7 @@ delBtn.onclick = function(){
 };
 document.getElementById("who").onclick = function(){ openSetup(who); };
 setupEl.onclick = function(ev){ if (ev.target === setupEl && who) setupEl.hidden = true; };
-// drag the sheet down from the top to close it without saving, like tapping outside
-(function(){
-  var card = setupEl.querySelector(".card2"), y0 = null, dy = 0;
-  card.addEventListener("touchstart", function(e){
-    y0 = setupEl.scrollTop <= 0 ? e.touches[0].clientY : null;
-    dy = 0; card.style.transition = "none";
-  }, {passive: true});
-  card.addEventListener("touchmove", function(e){
-    if (y0 == null) return;
-    dy = Math.max(0, e.touches[0].clientY - y0);
-    card.style.transform = dy ? "translateY(" + dy + "px)" : "";
-  }, {passive: true});
-  card.addEventListener("touchend", function(){
-    if (y0 == null) return;
-    y0 = null; card.style.transition = "transform .2s"; card.style.transform = "";
-    if (dy > 90 && who) setupEl.hidden = true;
-  });
-})();
+swipeToClose(setupEl, function(){ setupEl.hidden = true; }, function(){ return !!who; });
 
 function afterProfile(){
   whoLabel();
@@ -2316,6 +2350,7 @@ document.getElementById("wSave").onclick = function(){
   save(); renderWeight();
 };
 document.getElementById("wClose").onclick = function(){ weightSheet.hidden = true; };
+swipeToClose(weightSheet, function(){ weightSheet.hidden = true; });
 weightSheet.onclick = function(ev){ if (ev.target === weightSheet) weightSheet.hidden = true; };
 
 /* ------------------------------------------------------------------ add to home screen
