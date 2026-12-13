@@ -18,15 +18,16 @@ function grab(name, kind = "function") {
 const consts = ["DAY_START_HOUR", "OWNER", "DV", "UNIT", "LABEL", "SECTIONS", "MAJOR", "CHASE"]
   .map(n => src.match(new RegExp(`\\nvar ${n} =[\\s\\S]*?\\n\\};?\\n|\\nvar ${n} =[^\\n]*\\n`))[0]).join("\n");
 const fns = ["dayKey", "zero", "vecOf", "sumVecs", "get", "fmt", "isEstimated", "targets",
-             "hasRule", "isOwner", "scoreItem"].map(n => grab(n)).join("\n");
+             "hasRule", "ownerAccount", "isOwner", "scoreItem"].map(n => grab(n)).join("\n");
 
 const db = JSON.parse(readFileSync(new URL("../data/foods.json", import.meta.url), "utf8"));
-let PROFILE = { name: "ryanbuntzen", goal: 3100, diets: [], rules: [], log: {} };
+let PROFILE = { name: "Me", owner: true, goal: 3100, diets: [], rules: [], log: {} };
 
 const sandbox = `
 ${consts}
 var D = DB, NUT = D.nutrients, MEASURED = D.measured;
 var who = PROFILE.name;
+var auth = {u: OWNER}, people = {}; people[who] = PROFILE;
 function me(){ return PROFILE; }
 ${fns}
 RESULT = { dayKey, vecOf, sumVecs, get, fmt, targets, scoreItem, isEstimated, zero };
@@ -226,9 +227,10 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
   const dbk = src.slice(src.indexOf("var DIET_BY_KEY"),
                         src.indexOf("DIETS.forEach(function(d){ DIET_BY_KEY[d.k] = d; });") + 52);
   const bs = src.match(/\nfunction blocked\([\s\S]*?\n\}/)[0];
+  const ownerFns = grab("ownerAccount") + grab("isOwner");
   const blocked = new Function("DIETS", "PROFILE",
-    'var who = "ryanbuntzen", OWNER = "ryanbuntzen", OWNER_DIETS = ["animalfruit"];\n'
-    + 'function isOwner(n){return (n||"").trim().toLowerCase()===OWNER;}\n'
+    'var who = "Me", OWNER = "ryanbuntzen@g.ucla.edu", OWNER_DIETS = ["animalfruit"];\n'
+    + 'var auth = {u: OWNER}, people = {Me: {owner: true}};\n' + ownerFns + "\n"
     + dbk + "\nfunction me(){return PROFILE;}" + bs + "\nreturn blocked;")(
       DIETS, { diets: [] });          // nothing ticked: it applies on its own
   const find = n => Object.values(db.items).find(v => v.n === n);
@@ -261,11 +263,11 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
   }
   // and the diet is owner-only: same items, a different name, nothing hidden
   const notOwner = new Function("DIETS", "PROFILE",
-    'var who = "someone", OWNER = "ryanbuntzen", OWNER_DIETS = ["animalfruit"];\n'
-    + 'function isOwner(n){return (n||"").trim().toLowerCase()===OWNER;}\n'
+    'var who = "Me", OWNER = "ryanbuntzen@g.ucla.edu", OWNER_DIETS = ["animalfruit"];\n'
+    + 'var auth = {u: "someone@g.ucla.edu"}, people = {Me: {owner: true}};\n' + ownerFns + "\n"
     + dbk + "\nfunction me(){return PROFILE;}" + bs + "\nreturn blocked;")(
-      DIETS, { diets: ["animalfruit"] });   // even ticked, it must not apply
-  assert.equal(notOwner(find("Almond Butter")), false, "the allowlist diet is owner-only");
+      DIETS, { diets: ["animalfruit"] });   // owner box ticked and the diet ticked, wrong account
+  assert.equal(notOwner(find("Almond Butter")), false, "the allowlist diet is owner-account-only");
 }
 
 // 13. the swipe budget: a 19 Regular with 4 left on Saturday gets 2 today, not 3

@@ -166,6 +166,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
 .card2 p.sub{margin:0 0 13px;font-size:12.5px;color:var(--ink-2)}
 .fld{margin-bottom:12px}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--ink-2);opacity:.35;margin:-4px auto 12px}
 .fldlink{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent)}
 .fld label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
   color:var(--ink-3);margin-bottom:4px}
@@ -442,6 +443,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 <!-- profiles -->
 <div class="sheet" id="setup" hidden>
   <div class="card2" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="grab" aria-hidden="true"></div>
     <h2 id="setupTitle">Who's eating?</h2>
     <p class="sub" id="acctLine"></p>
     <div class="people" id="people"></div>
@@ -473,6 +475,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
     <div class="fld">
       <label>Diet</label>
       <div class="diets" id="fDiets"></div>
+      <div id="fOwnerWrap" hidden><div class="diets"><label><input type="checkbox" id="fOwner"> My diet: meat, eggs, dairy, fruit</label></div></div>
     </div>
     <div class="fld">
       <label>Options</label>
@@ -515,16 +518,18 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-12c";
+var BUILD = "2026-12-12d";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
 // The diet is not an option anyone ticks -- it applies automatically to this profile
 // and is invisible to every other one, which sees the ordinary options and plain FDA
 // Daily Values. Change the string to hand it to someone else.
-var OWNER = "ryanbuntzen";
+var OWNER = "ryanbuntzen@g.ucla.edu";   // the account the owner diet belongs to
 var OWNER_DIETS = ["animalfruit"];
-function isOwner(name){ return (name || "").trim().toLowerCase() === OWNER; }
+function ownerAccount(){ return !!auth && auth.u === OWNER; }
+// a profile on the owner's account with the owner box ticked
+function isOwner(name){ return ownerAccount() && !!(people[name] && people[name].owner); }
 
 // FDA Daily Values (2016 label rules), adult.  Calories come from the profile instead.
 var DV = {
@@ -738,10 +743,9 @@ function todayLog(){
 
 var PLANS = [
   {k:"none", n:"No meal plan"},
-  {k:"19R", n:"19 Regular", week:19}, {k:"14R", n:"14 Regular", week:14},
-  {k:"11R", n:"11 Regular", week:11},
-  {k:"19P", n:"19 Premier", quarter:215}, {k:"14P", n:"14 Premier", quarter:158},
-  {k:"11P", n:"11 Premier", quarter:128},
+  {k:"19P", n:"19 Premier", quarter:215}, {k:"19R", n:"19 Regular", week:19},
+  {k:"14P", n:"14 Premier", quarter:158}, {k:"14R", n:"14 Regular", week:14},
+  {k:"11P", n:"11 Premier", quarter:128}, {k:"11R", n:"11 Regular", week:11},
   {k:"BMP", n:"Bruin Meal Plan (off campus)", quarter:84}
 ];
 var PLAN_END = "2026-12-11";   // Fall 2026's last contracted meal; editable per profile
@@ -2087,7 +2091,7 @@ function openSetup(name){
   });
   var add = document.createElement("button");
   add.type = "button"; add.textContent = "+ new";
-  add.onclick = function(){ editing = null; fName.value = ""; fGoal.value = ""; setDiets([]); fillPlan(null); };
+  add.onclick = function(){ editing = null; fName.value = ""; fGoal.value = ""; setDiets([]); fillPlan(null); document.getElementById("fOwner").checked = false; };
   peopleEl.appendChild(add);
 
   var p = editing ? people[editing] : null;
@@ -2098,6 +2102,8 @@ function openSetup(name){
   setDiets(p ? (p.diets || []) : []);
   setRules(p ? (p.rules || []) : []);
   document.getElementById("fAllMeals").checked = allMeals;
+  document.getElementById("fOwnerWrap").hidden = !ownerAccount();   // only on the owner's account
+  document.getElementById("fOwner").checked = !!(p && p.owner);
   fillPlan(p);
   disarmDel();
   document.getElementById("setupDel").hidden = !editing;
@@ -2134,7 +2140,8 @@ document.getElementById("setupSave").onclick = function(){
     meals[+i.getAttribute("data-day")] = isNaN(n) ? 3 : Math.max(0, Math.min(5, n));
   });
   var rec = {goal: goal, diets: diets, rules: rules, log: old.log || {}, swipes: old.swipes || [], weights: old.weights || {},
-             plan: fPlan.value, meals: meals, planEnd: fEnd.value || PLAN_END};
+             plan: fPlan.value, meals: meals, planEnd: fEnd.value || PLAN_END,
+             owner: ownerAccount() ? document.getElementById("fOwner").checked : !!old.owner};
   // the typed count is the truth as of now; blank means count from the plan's full allowance
   var left = parseInt(fLeft.value, 10);
   if (!isNaN(left)) rec.left = {n: Math.max(0, left), at: Date.now()};
@@ -2165,6 +2172,24 @@ delBtn.onclick = function(){
 };
 document.getElementById("who").onclick = function(){ openSetup(who); };
 setupEl.onclick = function(ev){ if (ev.target === setupEl && who) setupEl.hidden = true; };
+// drag the sheet down from the top to close it without saving, like tapping outside
+(function(){
+  var card = setupEl.querySelector(".card2"), y0 = null, dy = 0;
+  card.addEventListener("touchstart", function(e){
+    y0 = setupEl.scrollTop <= 0 ? e.touches[0].clientY : null;
+    dy = 0; card.style.transition = "none";
+  }, {passive: true});
+  card.addEventListener("touchmove", function(e){
+    if (y0 == null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    card.style.transform = dy ? "translateY(" + dy + "px)" : "";
+  }, {passive: true});
+  card.addEventListener("touchend", function(){
+    if (y0 == null) return;
+    y0 = null; card.style.transition = "transform .2s"; card.style.transform = "";
+    if (dy > 90 && who) setupEl.hidden = true;
+  });
+})();
 
 function afterProfile(){
   whoLabel();
