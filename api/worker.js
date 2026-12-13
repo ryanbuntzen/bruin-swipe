@@ -1,4 +1,6 @@
-// bSwipe accounts: username + password, one JSON blob of app state per account.
+// bSwipe accounts: email + password, one JSON blob of app state per account.
+// The emails are collected on purpose: list them with
+//   npx wrangler d1 execute bswipe --remote --command "SELECT u AS email, datetime(created/1000, 'unixepoch') AS joined FROM users"
 // Deploy: cd api && npx wrangler deploy.  Schema: schema.sql (D1 "bswipe").
 
 const ORIGINS = ["https://ryanbuntzen.github.io", "http://localhost:8000"];
@@ -40,16 +42,16 @@ async function handle(req, env, path) {
   if (req.method === "POST" && (path === "/signup" || path === "/login")) {
     const { u: rawU, p, data } = await req.json();
     const u = String(rawU || "").trim().toLowerCase();
-    if (!/^[a-z0-9_.-]{3,32}$/.test(u)) return json({ error: "Username: 3-32 letters, numbers, . _ or -" }, 400);
+    if (u.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)) return json({ error: "Enter a valid email" }, 400);
     if (typeof p !== "string" || p.length < 8 || p.length > 200) return json({ error: "Password must be at least 8 characters" }, 400);
 
     if (path === "/signup") {
-      if (await env.DB.prepare("SELECT 1 FROM users WHERE u = ?").bind(u).first()) return json({ error: "That username is taken" }, 409);
+      if (await env.DB.prepare("SELECT 1 FROM users WHERE u = ?").bind(u).first()) return json({ error: "That email already has an account. Log in instead." }, 409);
       const body = data == null ? null : JSON.stringify(data);
       if (body && body.length > MAX_DATA) return json({ error: "Data too large" }, 413);
       const salt = rand(16);
-      await env.DB.prepare("INSERT INTO users (u, salt, hash, data, updated) VALUES (?, ?, ?, ?, ?)")
-        .bind(u, salt, await pbkdf2(p, salt), body, body ? Date.now() : 0).run();
+      await env.DB.prepare("INSERT INTO users (u, salt, hash, data, updated, created) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(u, salt, await pbkdf2(p, salt), body, body ? Date.now() : 0, Date.now()).run();
       return json({ u, token: await newSession(env, u) });
     }
 
@@ -61,7 +63,7 @@ async function handle(req, env, path) {
         await env.DB.prepare("UPDATE users SET fails = ?, locked_until = ? WHERE u = ?")
           .bind(fails >= MAX_FAILS ? 0 : fails, fails >= MAX_FAILS ? Date.now() + LOCK_MS : 0, u).run();
       }
-      return json({ error: "Wrong username or password" }, 401);
+      return json({ error: "Wrong email or password" }, 401);
     }
     await env.DB.prepare("UPDATE users SET fails = 0, locked_until = 0 WHERE u = ?").bind(u).run();
     return json({ u, token: await newSession(env, u), data: row.data ? JSON.parse(row.data) : null, updated: row.updated });

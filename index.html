@@ -421,10 +421,10 @@ html:has(.sheet:not([hidden])){overflow:hidden}
 <div class="sheet" id="acct" hidden>
   <div class="card2" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
     <h2 id="acctTitle">Your bSwipe account</h2>
-    <p class="sub">Your log, profiles and weights save to your account, so they follow you to any device.</p>
+    <p class="sub">Your email is your login. Your log, profiles and weights save to your account, so they follow you to any device.</p>
     <div class="fld">
-      <label for="aUser">Username</label>
-      <input id="aUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username">
+      <label for="aUser">Email</label>
+      <input id="aUser" type="email" inputmode="email" autocomplete="username email" autocapitalize="none" spellcheck="false" placeholder="you@g.ucla.edu">
     </div>
     <div class="fld">
       <label for="aPass">Password</label>
@@ -513,7 +513,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-12a";
+var BUILD = "2026-12-12b";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
