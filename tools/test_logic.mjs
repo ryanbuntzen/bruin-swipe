@@ -1,43 +1,35 @@
-// Pulls the pure functions out of index.html and runs them against the real data file.
+// Runs the app's logic modules (js/*.js, everything but app.js) against the real data file.
 // node tools/test_logic.mjs
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import assert from "node:assert/strict";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const src = html.match(/<script>([\s\S]*)<\/script>/)[1];
-
-// take the constant block plus the functions that touch no DOM
-function grab(name, kind = "function") {
-  const re = kind === "function"
-    ? new RegExp(`\\nfunction ${name}\\([\\s\\S]*?\\n\\}`, "m")
-    : new RegExp(`\\nvar ${name} = [\\s\\S]*?;\\n`, "m");
-  const m = src.match(re);
-  assert.ok(m, `could not extract ${name}`);
-  return m[0];
-}
-const consts = ["DAY_START_HOUR", "OWNER", "DV", "UNIT", "LABEL", "SECTIONS", "MAJOR", "CHASE"]
-  .map(n => src.match(new RegExp(`\\nvar ${n} =[\\s\\S]*?\\n\\};?\\n|\\nvar ${n} =[^\\n]*\\n`))[0]).join("\n");
-const fns = ["dayKey", "zero", "vecOf", "sumVecs", "get", "fmt", "isEstimated", "targets",
-             "hasRule", "ownerAccount", "isOwner", "scoreItem"].map(n => grab(n)).join("\n");
-
 const db = JSON.parse(readFileSync(new URL("../data/foods.json", import.meta.url), "utf8"));
-let PROFILE = { name: "Me", owner: true, goal: 3100, diets: [], rules: [], log: {} };
+const FILES = ["clock", "nutrition", "diet", "swipes", "plate"].map(f =>
+  [f + ".js", readFileSync(new URL(`../js/${f}.js`, import.meta.url), "utf8")]);
 
-const sandbox = `
-${consts}
-var D = DB, NUT = D.nutrients, MEASURED = D.measured;
-var who = PROFILE.name;
-var auth = {u: OWNER}, people = {}; people[who] = PROFILE;
-function me(){ return PROFILE; }
-${fns}
-RESULT = { dayKey, vecOf, sumVecs, get, fmt, targets, scoreItem, isEstimated, zero };
-`;
-let RESULT;
-const DB = db;
-RESULT = new Function("DB", "PROFILE", sandbox + "\nreturn RESULT;")(DB, PROFILE);
-const { vecOf, sumVecs, get, targets, scoreItem, dayKey } = RESULT;
+// Load the modules the way the page does: classic scripts sharing one global scope, with
+// the food database in place. `now` freezes the clock for the functions that read it.
+// Arrays made inside come from another realm, so compare them through Array.from.
+function load(now, data = db) {
+  const ctx = vm.createContext({});
+  if (now) {
+    const Real = Date, t = now.getTime();
+    ctx.Date = class extends Real {
+      constructor(...a) { super(...(a.length ? a : [t])); }
+      static now() { return t; }
+    };
+  }
+  for (const [name, src] of FILES) vm.runInContext(src, ctx, { filename: name });
+  ctx.D = data; ctx.NUT = data.nutrients; ctx.MEASURED = data.measured;
+  return ctx;
+}
+const at = (y, mo, d, h) => new Date(y, mo - 1, d, Math.floor(h), Math.round((h % 1) * 60));
 
+const L = load();
+const { vecOf, sumVecs, get, targets, scoreItem, dayKey } = L;
 const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
+const find = n => Object.values(db.items).find(v => v.n === n);
 
 // 1. a plain item's vector is UCLA's own panel, untouched
 {
@@ -67,30 +59,19 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
 
 // 3. a day rolls over at 05:00, not midnight
 {
-  const at = h => { const d = new Date(2026, 8, 29, h, 30); return dayKey(d); };
-  assert.equal(at(4), "2026-09-28", "4:30am still counts as the night before");
-  assert.equal(at(5), "2026-09-29", "5:30am is the new day");
-  assert.equal(at(23), "2026-09-29");
+  assert.equal(dayKey(at(2026, 9, 29, 4.5)), "2026-09-28", "4:30am still counts as the night before");
+  assert.equal(dayKey(at(2026, 9, 29, 5.5)), "2026-09-29", "5:30am is the new day");
+  assert.equal(dayKey(at(2026, 9, 29, 23.5)), "2026-09-29");
 }
 
 // 4. targets scale with the calorie goal only when the rule is on, and ceilings never move
 {
-  PROFILE.rules = [];
-  const plain = targets();
-  assert.equal(plain.protein, 50);
-  PROFILE.rules = ["scale"];
-  const scaled = targets();
+  assert.equal(targets({ goal: 3100, rules: [] }).protein, 50);
+  const scaled = targets({ goal: 3100, rules: ["scale"] });
   assert.ok(Math.abs(scaled.protein - 50 * 3100 / 2000) < 1e-9, "protein scales 1.55x");
   assert.equal(scaled.sodium, 2300, "sodium ceiling does not scale");
   assert.equal(scaled.satfat, 20, "saturated fat ceiling does not scale");
   assert.equal(scaled.kcal, 3100);
-
-  // ... for anyone who ticks it, not just the owner
-  const other = new Function("DB", "PROFILE", sandbox + "\nreturn RESULT;")(
-    DB, { name: "someone else", goal: 3100, diets: [], rules: ["scale"], log: {} });
-  assert.ok(Math.abs(other.targets().protein - 50 * 3100 / 2000) < 1e-9, "anyone can scale targets");
-
-  PROFILE.rules = [];
 }
 
 // 5. every stored vector is the right length and free of NaN
@@ -107,7 +88,6 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
 {
   const gl = [{ k: "vit_c", frac: 0.1, missing: 80, target: 90 },
               { k: "calcium", frac: 0.2, missing: 900, target: 1300 }];
-  const [, orange] = byName("Orange Juice") || [];
   let finite = true, n = 0;
   for (const [, it] of Object.entries(db.items)) {
     if (!it.v) continue;
@@ -117,6 +97,7 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
   }
   assert.ok(finite, "all scores finite and non-negative");
   assert.ok(n > 800, "scored the corpus");
+  const orange = find("Orange Juice");
   if (orange) assert.ok(scoreItem(orange, gl) > 0, "vitamin C item scores on a vitamin C gap");
 }
 
@@ -129,79 +110,64 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
 
 // 8. the meal-of-day clock: 4pm is dinner, 2am is the late counter
 {
-  const fnSrc = n => src.match(new RegExp(`\\nfunction ${n}\\([\\s\\S]*?\\n\\}`))[0];
-  const Real = Date;
-  const at = h => new Function("Real", "H", `var DAY_START_HOUR = 5;
-    function Date(){ return new Real(2026, 8, 29, Math.floor(H), Math.round((H % 1) * 60)); }
-    ${fnSrc("mealAt")} ${fnSrc("currentMeal")} ${fnSrc("mealMatchesNow")}
-    return { currentMeal, mealMatchesNow };`)(Real, h);
-  assert.equal(at(8).currentMeal(), "Breakfast");
-  assert.equal(at(12).currentMeal(), "Lunch");
-  assert.equal(at(16.45).currentMeal(), "Dinner", "4:27pm is not breakfast");
-  assert.equal(at(22).currentMeal(), "Late");
-  assert.equal(at(2).currentMeal(), "Late", "2am belongs to the night before");
-  assert.equal(at(16.45).mealMatchesNow("Breakfast"), false);
-  assert.equal(at(16.45).mealMatchesNow("Dinner"), true);
+  const meal = h => load(at(2026, 9, 29, h)).currentMeal();
+  assert.equal(meal(8), "Breakfast");
+  assert.equal(meal(12), "Lunch");
+  assert.equal(meal(16.45), "Dinner", "4:27pm is not breakfast");
+  assert.equal(meal(22), "Late");
+  assert.equal(meal(2), "Late", "2am belongs to the night before");
+  const C = load(at(2026, 9, 29, 16.45));
+  assert.equal(C.mealMatchesNow("Breakfast"), false);
+  assert.equal(C.mealMatchesNow("Dinner"), true);
 }
 
 // 9. slot targets count real units, not UCLA servings
 {
-  const fnSrc = n => src.match(new RegExp(`\\nfunction ${n}\\([\\s\\S]*?\\n\\}`))[0];
-  const M = new Function(`${["cups","portionText","unitsPerServing","servingsForUnits"].map(fnSrc).join("\n")}
-    return { portionText, unitsPerServing, servingsForUnits };`)();
-  const eggs = byName("Scrambled Eggs")[1];
+  const eggs = find("Scrambled Eggs");
   // one UCLA serving of scrambled eggs is already about two eggs, so asking for five
   // must not hand back five servings
-  assert.equal(M.unitsPerServing(eggs), 2);
-  const q = M.servingsForUnits(eggs, 5);
+  assert.equal(L.unitsPerServing(eggs), 2);
+  const q = L.servingsForUnits(eggs, 5);
   assert.ok(q <= 3, `five eggs should be at most 3 servings, got ${q}`);
-  assert.ok(!/\b(9|10|11|12)\b/.test(M.portionText(eggs, q)), "no ten-egg plates");
+  assert.ok(!/\b(9|10|11|12)\b/.test(L.portionText(eggs, q)), "no ten-egg plates");
   // and counting is per serving then multiplied, so it does not drift
-  const fried = byName("Fried Eggs")[1];
-  const per = M.unitsPerServing(fried);
-  assert.equal(M.portionText(fried, 5), (per * 5) + " eggs");
+  const fried = find("Fried Eggs");
+  assert.equal(L.portionText(fried, 5), (L.unitsPerServing(fried) * 5) + " eggs");
 }
 
 // 10. published service hours beat the clock heuristic
 {
-  const fnSrc = n => src.match(new RegExp(`\\nfunction ${n}\\([\\s\\S]*?\\n\\}`))[0];
-  const Real = Date;
-  // fake a weekday that is in the scraped hours: weekend brunch hours break the 8am checks
-  const [Y, Mo, D] = Object.keys(db.venues.find(v => v.n === "De Neve").hours).sort()
-    .find(k => new Real(k + "T12:00").getDay() % 6).split("-").map(Number);
-  const at = (h, day = [Y, Mo, D]) => new Function("Real", "H", "D", `var DAY_START_HOUR = 5;
-    function Date(){ return new Real(${day[0]}, ${day[1] - 1}, ${day[2]}, Math.floor(H), Math.round((H % 1) * 60)); }
-    Date.now = function(){ return new Real(${day[0]}, ${day[1] - 1}, ${day[2]}, Math.floor(H), Math.round((H % 1) * 60)).getTime(); };
-    ${["closedToday","dayKey","mealAt","currentMeal","mealMatchesNow","nowMins","clock","windowsFor",
-       "mealWindow","servingNow","venueStatus","focusMeal"].map(fnSrc).join("\n")}
-    return { venueStatus, servingNow, focusMeal };`)(Real, h, db);
+  // a weekday that is in the scraped hours: weekend brunch hours break the 8am checks
+  const day = Object.keys(db.venues.find(v => v.n === "De Neve").hours).sort()
+    .find(k => new Date(k + "T12:00").getDay() % 6).split("-").map(Number);
+  const C = (h, d = day) => load(at(d[0], d[1], d[2], h));
   const deneve = db.venues.find(v => v.n === "De Neve");
   assert.ok(deneve.hours, "De Neve has published hours");
 
   // the clock alone calls 4:27pm dinner; the hall does not open until five
-  assert.equal(at(16.45).servingNow(deneve, "Dinner"), false, "dinner is not served at 4:27");
-  assert.match(at(16.45).venueStatus(deneve), /Closed .*Dinner at 5pm/);
-  assert.equal(at(17.5).servingNow(deneve, "Dinner"), true);
-  assert.match(at(17.5).venueStatus(deneve), /Dinner now/);
-  assert.match(at(20.9).venueStatus(deneve), /closes in \d+ min/);
+  assert.equal(C(16.45).servingNow(deneve, "Dinner"), false, "dinner is not served at 4:27");
+  assert.match(C(16.45).venueStatus(deneve), /Closed .*Dinner at 5pm/);
+  assert.equal(C(17.5).servingNow(deneve, "Dinner"), true);
+  assert.match(C(17.5).venueStatus(deneve), /Dinner now/);
+  assert.match(C(20.9).venueStatus(deneve), /closes in \d+ min/);
   // a dated hall with no menu on a day inside the scraped week is closed, whatever hours say
   const shut = db.venues.find(v => v.kind === "ayce" && db.dates.some(d => !v.menu[d]));
   if (shut) {
     const off = db.dates.find(d => !shut.menu[d]).split("-").map(Number);
-    assert.equal(at(12, off).venueStatus(shut), "Closed today", `${shut.n} has no menu that day`);
-    assert.equal(at(12, off).servingNow(shut, "Lunch"), false);
+    assert.equal(C(12, off).venueStatus(shut), "Closed today", `${shut.n} has no menu that day`);
+    assert.equal(C(12, off).servingNow(shut, "Lunch"), false);
   }
-  assert.equal(at(8).servingNow(deneve, "Breakfast"), true);
+  assert.equal(C(8).servingNow(deneve, "Breakfast"), true);
 
   // a hall closed for the night has no meal to walk into -- not tomorrow's breakfast
   const plate = db.venues.find(v => v.n === "Bruin Plate");
   const keys = ["Breakfast", "Lunch", "Dinner"];
-  assert.equal(at(8).focusMeal(plate, keys), "Breakfast");
-  assert.equal(at(9.5).focusMeal(plate, keys), "Lunch", "between meals, the next one");
-  assert.equal(at(21.5).focusMeal(plate, keys), null, "9:30pm: closed, no breakfast eggs");
+  assert.equal(C(8).focusMeal(plate, keys), "Breakfast");
+  assert.equal(C(9.5).focusMeal(plate, keys), "Lunch", "between meals, the next one");
+  assert.equal(C(21.5).focusMeal(plate, keys), null, "9:30pm: closed, no breakfast eggs");
   const sproul = db.venues.find(v => v.n === "Sproul");     // no published hours: the clock
-  assert.equal(at(21.5).focusMeal(sproul, keys), null);
-  assert.equal(at(12).focusMeal(sproul, keys), "Lunch");
+  assert.equal(C(21.5).focusMeal(sproul, keys), null);
+  assert.equal(C(12).focusMeal(sproul, keys), "Lunch");
 }
 
 // 11. leaving the bun behind comes off the total, and scales with servings
@@ -222,19 +188,8 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
 
 // 12. the allowlist diet: staples survive, and the things it exists to exclude do not
 {
-  const i = src.indexOf("var DIETS = ["), j = src.indexOf("/i}];", i) + 5;
-  const DIETS = new Function(src.slice(i, j) + "\nreturn DIETS;")();
-  const dbk = src.slice(src.indexOf("var DIET_BY_KEY"),
-                        src.indexOf("DIETS.forEach(function(d){ DIET_BY_KEY[d.k] = d; });") + 52);
-  const bs = src.match(/\nfunction blocked\([\s\S]*?\n\}/)[0];
-  const ownerFns = grab("ownerAccount") + grab("isOwner");
-  const blocked = new Function("DIETS", "PROFILE",
-    'var who = "Me", OWNER = "ryanbuntzen@g.ucla.edu", OWNER_DIETS = ["animalfruit"];\n'
-    + 'var auth = {u: OWNER}, people = {Me: {owner: true}};\n' + ownerFns + "\n"
-    + dbk + "\nfunction me(){return PROFILE;}" + bs + "\nreturn blocked;")(
-      DIETS, { diets: [] });          // nothing ticked: it applies on its own
-  const find = n => Object.values(db.items).find(v => v.n === n);
-
+  const owner = L.activeDiets({ diets: [] }, true);          // nothing ticked: it applies on its own
+  assert.deepEqual(Array.from(owner), ["animalfruit"]);
   for (const n of ["Fried Eggs", "Scrambled Eggs", "Sticky Rice", "Bruin Cheeseburger",
                    "Bruin Burger", "Pork Sausage", "Bacon", "Cantaloupe", "Banana",
                    "Lowfat Milk", "Low Fat Greek Yogurt", "Sweet Potato Fries",
@@ -247,7 +202,7 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
                    "Roasted Brussels Sprouts", "Roasted Broccoli", "Roasted Broccoli w/ Garlic",
                    "Sauteed Kale", "Roasted Kale", "Sautéed Spinach", "Wilted Collard Greens"]) {
     const it = find(n);
-    if (it) assert.equal(blocked(it), false, `${n} should be on the diet`);
+    if (it) assert.equal(L.blocked(it, owner), false, `${n} should be on the diet`);
   }
   for (const n of ["Almond Butter", "Peanut Butter", "Chocolate Peanut Butter",
                    "Garlicky Green Beans", "Oatmeal", "Chicken Tortilla Soup",
@@ -259,88 +214,104 @@ const byName = n => Object.entries(db.items).find(([, v]) => v.n === n);
                    "Chicken Noodle Soup", "Chicken & Sundried Tomato Pizza", "Pepperoni and Cheese Calzone", "Vegan Chicken Caesar Sandwich",
                    'Roasted Garden "Salmon" Sandwich', "Wheat Berry"]) {
     const it = find(n);
-    if (it) assert.equal(blocked(it), true, `${n} should be off the diet`);
+    if (it) assert.equal(L.blocked(it, owner), true, `${n} should be off the diet`);
   }
-  // and the diet is owner-only: same items, a different name, nothing hidden
-  const notOwner = new Function("DIETS", "PROFILE",
-    'var who = "Me", OWNER = "ryanbuntzen@g.ucla.edu", OWNER_DIETS = ["animalfruit"];\n'
-    + 'var auth = {u: "someone@g.ucla.edu"}, people = {Me: {owner: true}};\n' + ownerFns + "\n"
-    + dbk + "\nfunction me(){return PROFILE;}" + bs + "\nreturn blocked;")(
-      DIETS, { diets: ["animalfruit"] });   // owner box ticked and the diet ticked, wrong account
-  assert.equal(notOwner(find("Almond Butter")), false, "the allowlist diet is owner-account-only");
+  // and the diet is owner-only: ticking it on someone else's profile does nothing
+  assert.deepEqual(Array.from(L.activeDiets({ diets: ["animalfruit"] }, false)), [], "owner diets are never ticked");
+  // the bun stays on the tray for the owner, never for anyone else, and sourdough is eaten
+  const burger = find("Bruin Cheeseburger");
+  assert.deepEqual(Array.from(L.leftOnTray(burger, owner)), Array.from(burger.rm));
+  assert.deepEqual(Array.from(L.leftOnTray(burger, [])), []);
+  const sour = Object.values(db.items).find(v => /sourdough/i.test(v.n) && (v.rm || []).length);
+  if (sour) assert.deepEqual(Array.from(L.leftOnTray(sour, owner)), [], `${sour.n}: sourdough is eaten`);
 }
 
 // 13. the swipe budget: a 19 Regular with 4 left on Saturday gets 2 today, not 3
 {
-  const pick = n => src.match(new RegExp(`\\nfunction ${n}\\([\\s\\S]*?\\n\\}`))[0];
-  const plan = src.slice(src.indexOf("var PLANS = ["), src.indexOf("function keyDate"));
-  const body = ["dayKey", "keyDate", "addDays", "weekdayOf", "planOf", "mealsOn", "swipesOn", "budget"]
-    .map(pick).join("\n");
-  const at = (d, h) => new Date(2026, 9, d, h).getTime();      // Oct 2026: the 3rd is a Saturday
-  function run(profile, nowD, nowH) {
-    const RealDate = Date;
-    class FakeDate extends RealDate {
-      constructor(...a) { super(...(a.length ? a : [at(nowD, nowH)])); }
-      static now() { return at(nowD, nowH); }
-    }
-    return new Function("PROFILE", "Date", "var DAY_START_HOUR = 5;\n" + plan + body +
-      "\nfunction me(){ return PROFILE; }\nreturn budget();")(profile, FakeDate);
-  }
+  const t = (d, h) => new Date(2026, 9, d, h).getTime();      // Oct 2026: the 3rd is a Saturday
   // 15 swipes Mon 9/28 - Fri 10/2, three meals planned every day
   const swipes = [];
   for (let d = 28; d <= 32; d++) for (const h of [9, 13, 18]) if (swipes.length < 15)
     swipes.push(new Date(2026, 8, d, h).getTime());
-  const b = run({plan: "19R", meals: [3, 3, 3, 3, 3, 3, 3], swipes}, 3, 10);
+  const reg = { plan: "19R", meals: [3, 3, 3, 3, 3, 3, 3], swipes };
+  const b = L.budget(reg, t(3, 10));
   assert.equal(b.left, 4, "19 minus 15");
   assert.equal(b.today, 2, "4 left over Sat+Sun is 2 a day");
-  // a new week resets the count
-  assert.equal(run({plan: "19R", meals: [3, 3, 3, 3, 3, 3, 3], swipes}, 5, 10).left, 19, "Monday resets");
+  assert.equal(L.budget(reg, t(5, 10)).left, 19, "Monday resets");
   // a Premier pot counts down from what was typed in, and plans 2-meal days lightly
-  const p = run({plan: "19P", meals: [2, 2, 2, 2, 2, 2, 2], planEnd: "2026-12-11",
-                 left: {n: 150, at: at(1, 8)}, swipes: [at(1, 12), at(2, 12)]}, 3, 10);
+  const p = L.budget({ plan: "19P", meals: [2, 2, 2, 2, 2, 2, 2], planEnd: "2026-12-11",
+                       left: { n: 150, at: t(1, 8) }, swipes: [t(1, 12), t(2, 12)] }, t(3, 10));
   assert.equal(p.left, 148, "typed count minus swipes since");
   assert.equal(p.today, 2, "plenty left: the plan's own meals");
 }
 
 // 14. Café 1919's weekday specials only show on their own day
 {
-  const fnSrc = n => src.match(new RegExp(`\\nfunction ${n}\\([\\s\\S]*?\\n\\}`))[0];
-  const Real = Date;
-  const offToday = new Function("Real", `var DAY_START_HOUR = 5;
-    var WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    var WEEKDAY_ITEM = ${src.match(/var WEEKDAY_ITEM = (.*);/)[1]};
-    function Date(){ return arguments.length ? new Real(...arguments) : new Real(2026, 9, 2, 21, 30); }
-    Date.now = function(){ return new Real(2026, 9, 2, 21, 30).getTime(); };
-    ${src.match(/\nfunction keyDate.*\n/)[0]}${src.match(/\nfunction weekdayOf.*\n/)[0]}
-    ${["dayKey", "offToday"].map(fnSrc).join("\n")}
-    return offToday;`)(Real);                               // Fri Oct 2, 9:30pm
-  assert.equal(offToday({ n: "Tue - Chicken Parmesan" }), true, "no Tuesday special on a Friday");
-  assert.equal(offToday({ n: "Fri - Calzone" }), false, "Friday's is on");
-  assert.equal(offToday({ n: "Chicken Parmesan" }), false, "ordinary items untouched");
+  const C = load(at(2026, 10, 2, 21.5));                       // Fri Oct 2, 9:30pm
+  assert.equal(C.offToday({ n: "Tue - Chicken Parmesan" }), true, "no Tuesday special on a Friday");
+  assert.equal(C.offToday({ n: "Fri - Calzone" }), false, "Friday's is on");
+  assert.equal(C.offToday({ n: "Chicken Parmesan" }), false, "ordinary items untouched");
 }
 
 // 15. an open counter that can't cover the meal loses to the next hall meal
 {
-  const gapPool = new Function(src.match(/\nfunction covers\(.*\n/)[0] +
-    src.match(/\nfunction gapPool\([\s\S]*?\n\}/)[0] + "\nreturn gapPool;")();
+  const names = l => Array.from(L.gapPool(l), x => x.v.n);
   const c = (n, kind, open, kcal, target) => ({ v: { n, kind }, open, plate: { kcal, target } });
   const cafe = c("Bruin Café", "pickup", true, 793, 1940), plate = c("Bruin Plate", "ayce", false, 1900, 1940);
-  assert.deepEqual(gapPool([cafe, plate]).map(x => x.v.n), ["Bruin Plate"], "1,940 needed: wait for the hall");
+  assert.deepEqual(names([cafe, plate]), ["Bruin Plate"], "1,940 needed: wait for the hall");
   const small = c("Bruin Café", "pickup", true, 700, 750);
-  assert.deepEqual(gapPool([small, plate]).map(x => x.v.n), ["Bruin Café"], "a counter that covers it is fine now");
-  assert.deepEqual(gapPool([cafe]).map(x => x.v.n), ["Bruin Café"], "halls shut for the night: best on offer");
+  assert.deepEqual(names([small, plate]), ["Bruin Café"], "a counter that covers it is fine now");
+  assert.deepEqual(names([cafe]), ["Bruin Café"], "halls shut for the night: best on offer");
   const open = c("De Neve", "ayce", true, 1800, 1940);
-  assert.deepEqual(gapPool([cafe, open, plate]).map(x => x.v.n), ["De Neve"], "an open hall wins");
+  assert.deepEqual(names([cafe, open, plate]), ["De Neve"], "an open hall wins");
 }
 
 // 16. plant iron and zinc, and calcium from high-oxalate greens, count at what's absorbed
 {
-  const absorbed = new Function("NUT", src.match(/\nvar PLANT_ONLY = .*\n/)[0] + src.match(/\nvar OXALATE = .*\n/)[0] +
-    src.match(/\nfunction absorbed\([\s\S]*?\n\}/)[0] + "\nreturn absorbed;")(["kcal", "iron", "zinc", "calcium"]);
+  const A = load(null, { ...db, nutrients: ["kcal", "iron", "zinc", "calcium"] });
   const v = [20, 1.8, 1.5, 60];
-  assert.deepEqual(absorbed(v, { n: "Spinach", t: ["vegan"] }).map(x => +x.toFixed(2)), [20, 1, 1, 10], "spinach: plant iron, zinc, oxalate calcium");
-  assert.deepEqual(absorbed(v, { n: "Roasted Brussels Sprouts", t: ["vegan"] }).map(x => +x.toFixed(2)), [20, 1, 1, 60], "sprouts: calcium is fine");
-  assert.deepEqual(absorbed(v, { n: "Grilled Rosemary Chicken Breast" }), v, "animal foods untouched");
+  const r = it => Array.from(A.absorbed(v, it), x => +x.toFixed(2));
+  assert.deepEqual(r({ n: "Spinach", t: ["vegan"] }), [20, 1, 1, 10], "spinach: plant iron, zinc, oxalate calcium");
+  assert.deepEqual(r({ n: "Roasted Brussels Sprouts", t: ["vegan"] }), [20, 1, 1, 60], "sprouts: calcium is fine");
+  assert.deepEqual(r({ n: "Grilled Rosemary Chicken Breast" }), v, "animal foods untouched");
+}
+
+// 17. logging food spends one swipe a meal; only a Premier plan is asked about a second
+{
+  const t = (h, m = 0) => new Date(2026, 9, 6, h, m).getTime();   // Tue Oct 6
+  const reg = { plan: "19R", swipes: [] };
+  assert.equal(L.logMealSwipe(reg, t(12)), "new");
+  assert.equal(reg.swipes.length, 1, "the swipe is recorded");
+  assert.equal(L.logMealSwipe(reg, t(13)), "same", "Regular: one swipe a meal period");
+  assert.equal(L.logMealSwipe(reg, t(18)), "new", "dinner is a new meal");
+  const prem = { plan: "19P", swipes: [] };
+  L.logMealSwipe(prem, t(12));
+  assert.equal(L.logMealSwipe(prem, t(12, 10)), "same", "ten minutes later is the same sitting");
+  assert.equal(L.logMealSwipe(prem, t(13)), "ask", "an hour later might be a second swipe");
+  assert.equal(prem.swipes.length, 1, "asking spends nothing");
+}
+
+// 18. a suggested plate stays on the diet, near its calorie target, and takes the right shape
+{
+  const v = db.venues.find(x => x.kind === "ayce" && Object.values(x.menu).some(m => m.Dinner));
+  assert.ok(v, "some hall has a dinner menu");
+  const rows = Object.values(v.menu).find(m => m.Dinner).Dinner;
+  const day = (diets, owner) => ({ gaps: [], diets, owner, target: 1200, eaten: L.zero(),
+                                   T: targets({ goal: 3200, rules: [] }), left: 2 });
+  const own = L.suggestPlate(rows, 0, "Dinner", v, day(["animalfruit"], true));
+  assert.ok(own && own.picks.length, `${v.n} dinner makes an owner plate`);
+  own.picks.forEach(p => assert.equal(L.blocked(p.it, ["animalfruit"]), false, `${p.it.n} is on the diet`));
+  assert.equal(own.picks[0].slot.n, "meat", "the owner's plate starts with meat");
+  assert.ok(own.kcal <= 1200 * 1.25, `owner plate ${Math.round(own.kcal)} kcal is not far over 1,200`);
+  const any = L.suggestPlate(rows, 0, "Dinner", v, day([], false));
+  assert.ok(any && any.picks.some(p => p.slot.n === "protein"), "everyone else gets MyPlate's protein slot");
+  // the same seed gives the same plate; the shuffle button changes the seed
+  const again = L.suggestPlate(rows, 0, "Dinner", v, day(["animalfruit"], true));
+  assert.deepEqual(Array.from(again.picks, p => p.id), Array.from(own.picks, p => p.id), "plates are stable");
+  // a day already short on something steers the plate's gaps, not just its calories
+  const log = [{ id: byName("Fried Eggs")[0], q: 3 }];
+  assert.ok(L.gaps(log, targets({ goal: 3200, rules: [] }), false).some(g => g.k === "vit_c"),
+            "eggs alone leave vitamin C short");
 }
 
 console.log("all logic checks passed");
