@@ -165,6 +165,7 @@ const find = n => Object.values(db.items).find(v => v.n === n);
   assert.equal(C(8).focusMeal(plate, keys), "Breakfast");
   assert.equal(C(9.5).focusMeal(plate, keys), "Lunch", "between meals, the next one");
   assert.equal(C(21.5).focusMeal(plate, keys), null, "9:30pm: closed, no breakfast eggs");
+  assert.equal(C(0.5, [day[0], day[1], day[2] + 1]).focusMeal(plate, keys), null, "12:30am: the night before, no breakfast yet");
   const sproul = db.venues.find(v => v.n === "Sproul");     // no published hours: the clock
   assert.equal(C(21.5).focusMeal(sproul, keys), null);
   assert.equal(C(12).focusMeal(sproul, keys), "Lunch");
@@ -312,6 +313,22 @@ const find = n => Object.values(db.items).find(v => v.n === n);
   const log = [{ id: byName("Fried Eggs")[0], q: 3 }];
   assert.ok(L.gaps(log, targets({ goal: 3200, rules: [] }), false).some(g => g.k === "vit_c"),
             "eggs alone leave vitamin C short");
+}
+
+// 19. a closed hall still shows the meals already over, and Extended Dinner reads as unlisted
+{
+  const deneve = db.venues.find(v => v.n === "De Neve");
+  const k = Object.keys(deneve.hours).sort().find(d => (deneve.hours[d]["Extended Dinner"] || [])[0] === 1320);
+  assert.ok(k, "De Neve lists an Extended Dinner from 10pm");
+  const [y, m, d] = k.split("-").map(Number);
+  const C = h => load(at(y, m, d, h));
+  const keys = ["Breakfast", "Lunch", "Dinner"];
+  assert.deepEqual(keys.map(x => C(15).mealOver(deneve, x)), [true, true, false], "3pm: breakfast and lunch are over");
+  assert.deepEqual(keys.map(x => C(22.5).mealOver(deneve, x)), [true, true, true], "10:30pm: all three are over");
+  assert.ok(C(0.5).mealOver(deneve, "Dinner"), "12:30am is still the night before");
+  assert.equal(C(22.5).unlistedWindow(deneve, keys), "Extended Dinner", "open, with no menu posted");
+  assert.equal(C(18).unlistedWindow(deneve, keys), null, "dinner has its menu");
+  assert.equal(C(21.5).unlistedWindow(deneve, keys), null, "between dinner and extended dinner, nothing is open");
 }
 
 console.log("all logic checks passed");

@@ -8,7 +8,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // bump with build.json (and the ?v= in index.html) so open copies reload themselves
-var BUILD = "2026-12-12k";
+var BUILD = "2026-12-12m";
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
 // The diet is not an option anyone ticks -- it applies automatically to this profile
@@ -420,9 +420,21 @@ function renderDeck(di){
 
   // one suggestion per hall, for the meal you could actually walk into
   var focus = focusMeal(v, keys);
-  // today shows only that meal: breakfast from 5am until it ends, then lunch, then dinner
+  var unlisted = d === dayKey() ? unlistedWindow(v, keys) : null;
+  if (unlisted) {
+    noteEl.insertAdjacentHTML("beforeend", " \u00b7 UCLA posts no menu for " + esc(unlisted.toLowerCase()));
+    noteEl.hidden = false;
+  }
+  // today shows the meal you could walk into and the ones already over, so an earlier meal
+  // can still be logged; meals later today wait behind "Show all meals today"
   var periods = d === dayKey() && keys.length > 1;
-  if (periods && !allMeals) keys = focus ? [focus] : [];
+  if (periods && !allMeals) keys = keys.filter(function(m){ return m === focus || mealOver(v, m); });
+  // that meal first, then the ones already over, latest first: dinner is the likeliest to log
+  if (periods) keys.sort(function(a, b){ return rank(a) - rank(b); });
+  function rank(m){
+    var i = order.indexOf(m); if (i < 0) i = 99;
+    return m === focus ? -1 : mealOver(v, m) ? 200 - i : 300 + i;
+  }
 
   keys.forEach(function(meal){
     var byStation = {};
@@ -470,7 +482,7 @@ function renderDeck(di){
   if (periods) {
     var tg = document.createElement("button");
     tg.type = "button"; tg.className = "go";
-    tg.textContent = allMeals ? "Only the current meal" : "Show all meals today";
+    tg.textContent = allMeals ? "Hide later meals" : "Show all meals today";
     tg.onclick = function(){ allMeals = !allMeals; save(); renderDeck(di); };
     menuEl.appendChild(tg);
   }

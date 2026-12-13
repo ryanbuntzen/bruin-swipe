@@ -109,6 +109,27 @@ function venueStatus(v){
   return "Closed for the day";
 }
 
+// minutes into the eating day: 12:30am is 1470, still the night before
+function dayMins(){ var n = nowMins(); return n < DAY_START_HOUR * 60 ? n + 1440 : n; }
+// true once a meal's service is over today: by published hours, else by the clock
+function mealOver(v, meal){
+  var mw = mealWindow(v, meal);
+  if (mw) return dayMins() >= mw.to;
+  var res = [/break|brunch/i, /lunch/i, /dinner/i];
+  function slot(m){ for (var i = 0; i < res.length; i++) if (res[i].test(m)) return i; return -1; }
+  var i = slot(meal), cur = currentMeal();
+  return i >= 0 && (cur === "Late" || i < slot(cur));
+}
+// a service window open now that has no menu of its own: UCLA lists De Neve's Extended
+// Dinner in its hours but never posts what it serves
+function unlistedWindow(v, keys){
+  var w = windowsFor(v), n = nowMins();
+  if (!w || closedToday(v) || keys.some(function(m){ return /all ?day/i.test(m); })) return null;
+  var open = Object.keys(w).filter(function(k){ return n >= w[k][0] && n < w[k][1]; })[0];
+  if (!open) return null;
+  return keys.some(function(m){ var mw = mealWindow(v, m); return mw && mw.key === open; }) ? null : open;
+}
+
 // the meal you could walk into: the one being served, else the next to open today,
 // else null -- a hall that is closed for the night has nothing to walk into
 function focusMeal(v, keys){
@@ -120,7 +141,7 @@ function focusMeal(v, keys){
       return [/break|brunch/i, /lunch/i, /dinner/i].some(function(re, i){ return i > cur && re.test(m); });
     })[0] || null;
   }
-  var soon = null, bestStart = Infinity, n0 = nowMins();
+  var soon = null, bestStart = Infinity, n0 = dayMins();   // past midnight nothing opens before 5am
   var w = windowsFor(v);
   keys.forEach(function(m){
     var mw = mealWindow(v, m);
