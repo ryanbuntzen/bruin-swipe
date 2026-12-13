@@ -166,6 +166,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
   text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
 .card2 p.sub{margin:0 0 13px;font-size:12.5px;color:var(--ink-2)}
 .fld{margin-bottom:12px}
+.fldlink{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent)}
 .fld label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
   color:var(--ink-3);margin-bottom:4px}
 .fld input{width:100%;font:inherit;font-size:15px;padding:7px 9px;border-radius:var(--r-s);
@@ -459,6 +460,7 @@ html:has(.sheet:not([hidden])){overflow:hidden}
     <div class="fld" id="fLeftWrap">
       <label for="fLeft" id="fLeftLbl">Swipes left right now</label>
       <input id="fLeft" type="number" inputmode="numeric" min="0" max="400" step="1">
+      <a class="fldlink" href="https://myhousing.hhs.ucla.edu/shib/swipes" target="_blank" rel="noopener">Check your count on UCLA's swipe tracker ↗</a>
     </div>
     <div class="fld" id="fEndWrap">
       <label for="fEnd">Plan ends</label>
@@ -513,7 +515,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // A day rolls over at 05:00 local, not midnight — a 2am plate belongs to the night before.
-var BUILD = "2026-12-12b";
+var BUILD = "2026-12-12c";
 var DAY_START_HOUR = 5;
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
