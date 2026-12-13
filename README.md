@@ -97,3 +97,7 @@ State lives in `localStorage`. Nothing is sent anywhere and there are no account
   where cooked brown rice is about 123. The scoop looks to be weighed before cooking, so the
   brown-rice halls run roughly ±80 kcal a meal.
 - **Sweet potato fries** are published at 0 kcal, which is broken data on UCLA's side.
+
+## License
+
+All rights reserved. The code is public to view, not to reuse. See [LICENSE](LICENSE).
