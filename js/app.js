@@ -8,7 +8,7 @@ document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 /* ------------------------------------------------------------------ constants */
 
 // bump with build.json (and the ?v= in index.html) so open copies reload themselves
-var BUILD = "2026-12-12m";
+var BUILD = "2026-12-15a";
 
 // The allowlist diet and the personal target rules are one person's, not everyone's.
 // The diet is not an option anyone ticks -- it applies automatically to this profile
@@ -96,7 +96,7 @@ var allMeals = false;         // show every meal period, not just the one you co
 // localStorage is the working copy; the account (api/worker.js) is the backup that survives
 // iOS wiping site storage.  Known limit: whole-blob last-write-wins by timestamp, so two devices
 // edited offline at once keep only the later one; per-day merge if that ever bites.
-var API = "https://bswipe-api.floppyfishdashboard.workers.dev";
+var API = "https://bswipe-api.agnz.workers.dev";
 var auth = null;              // {u, token}
 var updated = 0;              // when the local state last changed
 var syncErr = "", syncTimer = null;
